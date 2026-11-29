@@ -63,7 +63,7 @@ if ! "$python_bin" -c 'import sys; sys.exit(0 if sys.version_info[:2] == (3, 8) 
 fi
 
 # Defaults from config.py
-read -r default_hours default_map < <(PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python "$python_bin" run_main_ga.py --defaults)
+read -r default_hours default_map < <(env -u PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION "$python_bin" run_main_ga.py --defaults)
 hours="${HOURS:-$default_hours}"
 map="${MAP:-$default_map}"
 if ! [[ "$hours" =~ ^[0-9]+([.][0-9]+)?$ ]] || ! awk -v h="$hours" 'BEGIN { exit !(h > 0) }'; then
@@ -143,7 +143,10 @@ for ((repetition = start_repetition; repetition <= end_repetition; repetition++)
     echo "=================================================================="
 
     set +e
-    PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python "$python_bin" run_main_ga.py --output-folder "$output_folder" --hours "$hours" --map "$map" \
+    # DoppelTest runs as published: protobuf's own (C++) implementation, as DoppelTest's environment installs it. The
+    # pure-Python one (PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python, which EVITA's newer environment needs) would make
+    # DoppelTest's record analysis after every scenario many times slower
+    env -u PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION "$python_bin" run_main_ga.py --output-folder "$output_folder" --hours "$hours" --map "$map" \
         2>&1 | tee "$log_file"
     pipeline_status=("${PIPESTATUS[@]}")
     set -e
