@@ -8,10 +8,12 @@ None of it changes a scenario, a search, or DoppelTest's code; it only changes h
 - Waiting for Dreamview (wait_for_dreamview): DoppelTest connects once, right after starting it; Apollo can take tens
   of seconds to be ready, more on a loaded machine.
 - Readiness before a scenario's clock starts (ensure_ready): ApolloContainer.reset() restarts the modules, the bridge
-  and the standalone sim control with `docker exec` calls that return before the processes are ready, and DoppelTest
-  sends a vehicle's routing request once; a request reaching an instance that is not ready is lost (the vehicle never
-  gets a route) and a late sim control leaves a vehicle without localization. ensure_ready waits until every instance
-  publishes localization and planning, re-initializing a late one once.
+  and the standalone sim control with `docker exec` calls that return before the processes are ready; a late sim control
+  leaves a vehicle without localization. ensure_ready waits (up to EVITA_APOLLO_READINESS_TIMEOUT, 20 s) until every
+  instance publishes localization; if some are ready and others are not, the late ones are re-initialized once. Planning
+  cannot be checked: it is driven by prediction, which needs the perceived obstacles, and DoppelTest's message broker only
+  publishes them once the scenario runs. The scenario always proceeds (the health check judges the run).
+  EVITA_APOLLO_READINESS=0 skips the check.
 - CPU pinning (pin_containers): each Apollo container on its own cores (APOLLO_CPUS), so that the instances' real-time
   planning (a 100 ms cycle) does not compete for the same cores.
 - Apollo's logs with failed scenarios (copy_apollo_logs): the cause of a failure (e.g. "Failed to shrink route segment").
@@ -33,7 +35,8 @@ from typing import Callable, List, Sequence
 
 # Seconds to wait for Dreamview to accept connections, and for every instance to publish localization and planning
 DREAMVIEW_WAIT = float(os.environ.get("EVITA_APOLLO_DREAMVIEW_WAIT", 60))
-READINESS_TIMEOUT = float(os.environ.get("EVITA_APOLLO_READINESS_TIMEOUT", 60))
+READINESS_TIMEOUT = float(os.environ.get("EVITA_APOLLO_READINESS_TIMEOUT", 20))
+READINESS_ENABLED = os.environ.get("EVITA_APOLLO_READINESS", "1") != "0"
 POLL_SECONDS = 0.5
 # Lines kept from the end of each Apollo log file
 LOG_TAIL_LINES = 300
@@ -176,9 +179,10 @@ def wait_for_dreamview(dreamview_class, timeout: float = None, poll: float = 2.0
 
 def is_ready(runner) -> bool:
     """
-    An Apollo instance is ready when it publishes localization (sim control) and planning (the planning module)
+    An Apollo instance is ready when it publishes localization (its sim control runs). Planning cannot be checked before
+    the scenario: it needs prediction, which needs the obstacles DoppelTest's message broker publishes once it runs.
     """
-    return getattr(runner, "localization", None) is not None and getattr(runner, "planning", None) is not None
+    return getattr(runner, "localization", None) is not None
 
 def wait_until_ready(runners, timeout: float = None, poll: float = POLL_SECONDS) -> list:
     """
@@ -196,22 +200,22 @@ def wait_until_ready(runners, timeout: float = None, poll: float = POLL_SECONDS)
 
 def ensure_ready(runners, timeout: float = None, log: Callable[[str], None] = print, poll: float = POLL_SECONDS) -> list:
     """
-    Wait until every instance is ready; a late one is re-initialized once and waited for again.
-    The runners still not ready at the end.
+    Wait until every instance publishes localization. If some are ready and others are not, the late ones are
+    re-initialized once (ApolloRunner.initialize) and waited for again; if none is ready, nothing is re-initialized (a
+    systematic absence, not a late instance). The runners still not ready at the end; the caller proceeds either way.
     """
+    if not READINESS_ENABLED or not runners:
+        return []
     late = wait_until_ready(runners, timeout, poll)
-
-    if late:
-        log("Apollo instances not ready after %.0f s, re-initializing: %s" % (READINESS_TIMEOUT if timeout is None else timeout, ", ".join(_name(r) for r in late)))
-    
+    if late and len(late) < len(runners):
+        log("Apollo instances without localization after %.0f s, re-initializing: %s" % (READINESS_TIMEOUT if timeout is None else timeout, ", ".join(_name(r) for r in late)))
         for runner in late:
             runner.initialize()
         late = wait_until_ready(runners, timeout, poll)
-    
     if late:
-        log("Apollo instances still not ready: " + ", ".join(_name(r) for r in late))
-    
+        log("Apollo instances without localization before the scenario (it proceeds): " + ", ".join(_name(r) for r in late))
     return late
+
 
 def _name(runner) -> str:
     container = getattr(runner, "container", None)

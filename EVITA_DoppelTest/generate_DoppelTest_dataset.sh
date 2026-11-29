@@ -36,7 +36,8 @@
 set -euo pipefail
 
 if [[ $# -ne 2 ]]; then
-    echo "Usage: [HOURS=<hours>] [MAP=<map>] $0 <start_repetition> <number_of_repetitions>" >&2
+    echo "Usage: [HOURS=<hours>] [MAP=<map>] [APOLLO_CPUS=<cpu-list>] [CONVERT=0] [COMPRESS_RECORDS=0] [POSTPROCESS_WORKERS=<n>] $0 <start_repetition> <number_of_repetitions>" >&2
+    echo "       (the map comes from MAP or config.py: no map argument)" >&2
     exit 1
 fi
 start_repetition="$1"
