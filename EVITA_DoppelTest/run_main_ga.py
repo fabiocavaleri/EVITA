@@ -13,7 +13,8 @@ This launcher sets the run's values on config before importing anything else fro
 
 MAX_ADC_COUNT and SCENARIO_UPPER_LIMIT stay as in config.py: EVITA takes them from there too, on Apollo.
 
-Each scenario's Apollo ids are saved next to its records (ids_map.json, see record_apollo_ids).
+Apollo's infrastructure is handled as for EVITA's runs (apollo_robustness.py): fresh containers, Dreamview waited for,
+containers pinned to their cores (APOLLO_CPUS), readiness before every scenario's clock. Each scenario's Apollo ids are saved next to its records (ids_map.json, see record_apollo_ids).
 In the output folder: run_parameters.json (the run's values and main_ga.py's GA hyperparameters) and a copy of config.py at the start; 
 main_ga.py's logbook and hall of fame (data/log.bin, data/hof.bin, which every run overwrites) and run_completed.json at the end.
 """
@@ -23,7 +24,6 @@ import sys
 import json
 import shutil
 import argparse
-import subprocess
 
 from datetime import datetime
 from pathlib import Path
@@ -32,6 +32,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import config
+import apollo_robustness
+# These DoppelTest modules copy from config only what this launcher never changes (USE_SIM_CONTROL_STANDALONE,
+# APOLLO_ROOT, STREAM_LOGGING_LEVEL, RuntimeConfig): import here nothing that copies RUN_FOR_HOUR, HD_MAP_PATH or RECORDS_DIR
+from apollo.Dreamview import Dreamview
+from apollo.ApolloContainer import ApolloContainer
 
 def apollo_map() -> str:
     """
@@ -62,6 +67,9 @@ def record_apollo_ids(runner_module) -> None:
 
     def init_scenario(self):
         original_init(self)
+        # Readiness before the scenario's clock starts (as in EVITA's runner): every instance publishes localization
+        # and planning, a late one re-initialized once; DoppelTest cannot skip a scenario, so it then proceeds as it would
+        apollo_robustness.ensure_ready(self._ScenarioRunner__runners)
         current.clear()
         current.update({str(runner.nid): runner.container.container_name for runner in self._ScenarioRunner__runners})
 
@@ -125,6 +133,22 @@ def main(argv) -> int:
                    "scenario_upper_limit": config.SCENARIO_UPPER_LIMIT, "ga": hyperparameters,
                    "python": sys.version.split()[0], "started": started.isoformat(timespec = "seconds")}, f, indent = 2)
     shutil.copy2(os.path.join(HERE, "config.py"), os.path.join(output_folder, "config.py"))
+
+    # Infrastructure, as for EVITA's runs: fresh containers, Dreamview waited for, each container
+    # pinned to its cores (APOLLO_CPUS) when DoppelTest creates it
+    apollo_robustness.remove_containers(config.MAX_ADC_COUNT)
+    apollo_robustness.wait_for_dreamview(Dreamview)
+
+    apollo_cpus = os.environ.get("APOLLO_CPUS", "")
+    if apollo_cpus:
+        original_start_instance = ApolloContainer.start_instance
+
+        def start_instance(self, *args, **kwargs):
+            result = original_start_instance(self, *args, **kwargs)
+            apollo_robustness.pin_container(apollo_cpus, config.MAX_ADC_COUNT, self.container_name)
+            return result
+        
+        ApolloContainer.start_instance = start_instance
 
     from framework.scenario import ScenarioRunner as runner_module
     record_apollo_ids(runner_module)

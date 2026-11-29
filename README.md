@@ -93,6 +93,25 @@ run are removed first (EVITA's and DoppelTest's runs use the same names; a left-
 interrupted run, may refuse Dreamview's connection), so every run starts with fresh containers. DoppelTest's baseline
 script does the same before each repetition. Do not run EVITA and DoppelTest on the same machine at the same time.
 
+### Apollo's infrastructure (both EVITA's runs and DoppelTest's baseline)
+
+`EVITA_DoppelTest/apollo_robustness.py` handles Apollo's containers the same way for EVITA and for DoppelTest, without
+changing any scenario, search, or DoppelTest's code:
+
+- fresh containers for every run, and Dreamview waited for at start-up (up to `EVITA_APOLLO_DREAMVIEW_WAIT`, 60 s);
+- before every scenario's clock starts, every Apollo instance must publish localization and planning (up to
+  `EVITA_APOLLO_READINESS_TIMEOUT`, 60 s; a late instance is re-initialized once). DoppelTest's container reset returns
+  before Apollo's modules are ready, and a vehicle's routing request is sent only once. In EVITA's runs, an instance
+  still not ready stops the run (retried on fresh containers); DoppelTest's runs proceed as DoppelTest would;
+- `APOLLO_CPUS=<cpu-list>` (e.g. `APOLLO_CPUS=2-15`, in every Apollo launcher) splits the cores among Apollo's
+  containers, each pinned to its share; use cores disjoint from `CPUS`;
+- EVITA's runs restart the containers before retrying a failed scenario and every 50 runs (`EVITA_APOLLO_RESTART_EVERY`,
+  0 to disable); the restarts count against the time budget, as DoppelTest's wall-clock budget counts everything (task
+  `simulation.apollo_maintenance` in `task_times.csv`); references in `apollo_robustness.py`;
+- a failed attempt keeps the tails of Apollo's logs in its `apollo_logs/` folder.
+
+Example, 16 cores: `CPUS=0-1 APOLLO_CPUS=2-15 SIMULATOR=apollo bash scripts/Random_replication_custom.sh 1 10 <map>`.
+
 ### Maps
 
 EVITA works on CommonRoad maps. For Apollo, each DoppelTest HD map has a CommonRoad conversion in
@@ -162,7 +181,7 @@ results and log:
 
 | Script | Generator | Results (`<simulator folder>`: none for FrenetiX, `Apollo/` for Apollo) |
 |---|---|---|
-| `EVITA_replication_custom.sh` | EVITA | `results/Ablation-Study/<Frenetix or Apollo>/TotalInts-UniqueInts/EVITA[...]/` |
+| `EVITA_replication_custom.sh` | EVITA | `results/Main-Experiment/<simulator folder>EVITA/` (with `TH_ED` or `N_BINS`: `results/Ablation-Study/<Frenetix or Apollo>/TotalInts-UniqueInts/EVITA[...]/`) |
 | `Random_replication_custom.sh` | Random | `results/Main-Experiment/<simulator folder>Random/` |
 | `TIAV_replication_custom.sh` | (1+1) EA, MaxDanger | `results/Main-Experiment/<simulator folder>TIAV/` |
 | `MaxInteractions_replication_custom.sh` | (1+1) EA, MaxInteractions | `results/Main-Experiment/<simulator folder>MaxInteractions/` |
@@ -293,15 +312,17 @@ same rules as EVITA's runs on Apollo:
 ```bash
 source .venv310/bin/activate
 export PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python
-python scripts/convert_doppeltest_runs.py results/Main-Experiment/Apollo/DoppelTest [--workers N] [--force]
+python scripts/convert_doppeltest_runs.py results [--workers N] [--force]     # any folder: only DoppelTest's runs are converted
 ```
 
 - each scenario gets an id (`00001`, ...; `doppeltest_scenarios.csv` maps it to its generation and scenario), a trace
   from its records, and its CommonRoad scenario rebuilt from DoppelTest's JSON;
-- a scenario that cannot be converted, fails EVITA's Apollo validation, or fails the health check (a vehicle that did
-  not run, lost its planning, or never moved) is invalid: its folder goes to `debug/<id>/` with `reason.txt`;
-- valid scenarios are evaluated with EVITA's evaluator (`<id>/logs/simulation.db`); the run gets `scenario_outcomes.csv`,
-  `performance.csv`, `metadata.csv` and the report;
+- DoppelTest ran as published, so EVITA's validation rules are not applied: a scenario is discarded only if its
+  conversion fails (no or unreadable records, a JSON that cannot be rebuilt on the map, a failed evaluation); its
+  folder goes to `debug/<id>/` with `reason.txt`;
+- every other scenario is evaluated with EVITA's evaluator (`<id>/logs/simulation.db`); EVITA's health check (a
+  vehicle that did not run, lost its planning, or never moved) is recorded for information only, in `<id>/health.txt`
+  and the run's `doppeltest_health.csv`; the run gets `scenario_outcomes.csv`, `performance.csv`, `metadata.csv` and the report;
 - DoppelTest's Apollo ids (random per scenario) come from the `ids_map.json` that `run_main_ga.py` saves, or are
   recovered from the obstacles the vehicles perceived (for runs made before);
 - converted runs are skipped unless `--force`;

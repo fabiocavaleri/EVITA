@@ -28,7 +28,7 @@ NOT_COUNTED_TASKS = {"validation", "debug_plots", "checkpoints"}
 AFTER_BUDGET_TASKS = {"report"}
 
 # Order of the tasks in the output (others follow in alphabetical order)
-APOLLO_RUNNER_PHASES = ["startup", "scenario_loading", "instances", "setup", "scenario", "recorders", "run_scenario", "export"]
+APOLLO_RUNNER_PHASES = ["startup", "scenario_loading", "instances", "readiness", "setup", "scenario", "recorders", "run_scenario", "export"]
 TASK_ORDER = ["generation", "validation", "debug_plots", "execution_preparation", "simulation",
               "simulation.apollo_preparation", "simulation.apollo_runner"]
 TASK_ORDER += [f"simulation.apollo_runner.{phase}" for phase in APOLLO_RUNNER_PHASES]

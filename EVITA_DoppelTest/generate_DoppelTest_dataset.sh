@@ -4,12 +4,14 @@
 #
 # Usage (from anywhere; DoppelTest's Python 3.8 environment active):
 #   source .venv38/bin/activate
-#   [HOURS=<hours>] [MAP=<map>] bash EVITA_DoppelTest/generate_DoppelTest_dataset.sh <start_repetition> <number_of_repetitions>
+#   [HOURS=<hours>] [MAP=<map>] [APOLLO_CPUS=<cpu-list>] bash EVITA_DoppelTest/generate_DoppelTest_dataset.sh <start_repetition> <number_of_repetitions>
 #
 # HOURS (optional) is the duration of each run in hours (default: RUN_FOR_HOUR in config.py; decimals allowed, e.g.
 # HOURS=0.33 for 20 minutes).
 # MAP (optional) is DoppelTest's map, a folder of EVITA_DoppelTest/data/maps (default: the map of HD_MAP_PATH in
 # config.py). It must be the map Apollo loads (--map_dir in Apollo's global_flagfile.txt): checked before every run.
+# APOLLO_CPUS (optional) gives Apollo's containers their own cores, e.g. APOLLO_CPUS=2-15: split among the containers,
+# each pinned to its share when DoppelTest creates it (as for EVITA's runs).
 # MAX_ADC_COUNT and SCENARIO_UPPER_LIMIT stay as in config.py (EVITA takes them from there too, on Apollo).
 #
 # Every repetition gets its own folder, next to EVITA's Apollo results:
@@ -65,6 +67,14 @@ if [[ ! -f "data/maps/$map/base_map.bin" ]]; then
     exit 2
 fi
 
+if [[ -n "${APOLLO_CPUS:-}" ]]; then
+    if ! taskset -c "$APOLLO_CPUS" true 2>/dev/null; then
+        echo "Error: invalid CPU list in APOLLO_CPUS: $APOLLO_CPUS" >&2
+        exit 2
+    fi
+    export APOLLO_CPUS
+fi
+
 output_parent_dir="$repository_root/results/Main-Experiment/Apollo/DoppelTest/$map"
 log_parent_dir="$repository_root/logs/Main-Experiment/Apollo/DoppelTest/$map"
 mkdir -p "$output_parent_dir" "$log_parent_dir"
@@ -104,6 +114,7 @@ for ((repetition = start_repetition; repetition <= end_repetition; repetition++)
     echo "  Map:         ${map}"
     echo "  Repetition:  ${repetition}"
     echo "  Time budget: ${hours}h"
+    echo "  Apollo CPUs: ${APOLLO_CPUS:-not pinned}"
     echo "  Output name: ${output_folder}"
     echo "  Log file:    ${log_file}"
     echo "=================================================================="

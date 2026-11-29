@@ -2,9 +2,12 @@
 set -Eeuo pipefail
 
 # Usage:
-#   [HOURS=<hours>] [CPUS=<cpu-list>] [SIMULATOR=frenetix|apollo] [DELETE_RECORDS=1] [TH_ED=<m>] [N_BINS=<n>] ./run_EVITA.sh <start_repetition> <number_of_repetitions> <map_path1> [map_path2 ...]
+#   [HOURS=<hours>] [CPUS=<cpu-list>] [APOLLO_CPUS=<cpu-list>] [SIMULATOR=frenetix|apollo] [DELETE_RECORDS=1] [TH_ED=<m>] [N_BINS=<n>] ./run_EVITA.sh <start_repetition> <number_of_repetitions> <map_path1> [map_path2 ...]
 #
 # HOURS (optional) is the duration of each run in hours (default 3; decimals allowed, e.g. HOURS=0.33 for 20 minutes).
+#
+# APOLLO_CPUS (optional, SIMULATOR=apollo only) gives Apollo's containers their own cores, e.g. APOLLO_CPUS=2-15: the
+# cores are split among the containers (one share each, contiguous), each pinned to its share; use cores disjoint from CPUS.
 #
 # CPUS (optional) pins every run of this script to the given cores, e.g. CPUS=0-3 or CPUS=0,2,4,6,
 # and limits the numerical libraries to that many threads. Give each terminal its own, disjoint list.
@@ -22,6 +25,12 @@ set -Eeuo pipefail
 # N_BINS (optional) sets the number of bin edges per axis of the interaction map, e.g. N_BINS=20, for the
 # sensitivity analysis (use even values: an odd number of edges puts 0 on an edge and removes the centre cell).
 # Without it, EVITA uses its default (10). With it, runs are stored under EVITA[_ThED_<value>]_NBINS_<value>.
+#
+# Results and logs, as for the other generators:
+#   results/Main-Experiment/EVITA/<map>/...          (FrenetiX)     results/Main-Experiment/Apollo/EVITA/<map>/...  (Apollo)
+#   logs/Main-Experiment/EVITA/<map>/...                            logs/Main-Experiment/Apollo/EVITA/<map>/...
+# With TH_ED or N_BINS (the sensitivity analysis), they go apart, to the ablation study's folders:
+#   results/Ablation-Study/<Frenetix|Apollo>/TotalInts-UniqueInts/EVITA[_ThED_<value>][_NBINS_<value>]/<map>/...
 #
 # Examples:
 #   ./run_EVITA.sh 1 5 ../base-scenarios/DEU_Cologne-79_2_I-1.cr.xml
@@ -79,6 +88,18 @@ case "$simulator" in
     *) echo "Error: SIMULATOR must be frenetix or apollo, not: $simulator" >&2; exit 2 ;;
 esac
 simulator_args=(--simulator "$simulator")
+# Optional cores for Apollo's containers (see APOLLO_CPUS above), read by EVITA's Apollo executor
+if [[ -n "${APOLLO_CPUS:-}" ]]; then
+    if [[ "$simulator" != "apollo" ]]; then
+        echo "Error: APOLLO_CPUS applies only with SIMULATOR=apollo" >&2
+        exit 2
+    fi
+    if ! taskset -c "$APOLLO_CPUS" true 2>/dev/null; then
+        echo "Error: invalid CPU list in APOLLO_CPUS: $APOLLO_CPUS" >&2
+        exit 2
+    fi
+    export APOLLO_CPUS
+fi
 if [[ -n "${DELETE_RECORDS:-}" ]]; then
     if [[ "$DELETE_RECORDS" != "1" || "$simulator" != "apollo" ]]; then
         echo "Error: DELETE_RECORDS=1 applies only with SIMULATOR=apollo" >&2
@@ -139,8 +160,17 @@ if [[ -n "$n_bins" ]]; then
     generator_label="${generator_label}_NBINS_${n_bins}"
 fi
 
-log_parent_dir="./logs/Ablation-Study/${simulator_folder}/TotalInts-UniqueInts/${generator_label}/"
-output_parent_dir="./results/Ablation-Study/${simulator_folder}/TotalInts-UniqueInts/${generator_label}/"
+# Folders: the main experiment's by default (as the other generators); the ablation study's with TH_ED or N_BINS
+if [[ -n "$th_ed" || -n "$n_bins" ]]; then
+    log_parent_dir="./logs/Ablation-Study/${simulator_folder}/TotalInts-UniqueInts/${generator_label}"
+    output_parent_dir="./results/Ablation-Study/${simulator_folder}/TotalInts-UniqueInts/${generator_label}"
+elif [[ "$simulator" == "apollo" ]]; then
+    log_parent_dir="./logs/Main-Experiment/Apollo/EVITA"
+    output_parent_dir="./results/Main-Experiment/Apollo/EVITA"
+else
+    log_parent_dir="./logs/Main-Experiment/EVITA"
+    output_parent_dir="./results/Main-Experiment/EVITA"
+fi
 
 mkdir -p "$log_parent_dir" "$output_parent_dir"
 
@@ -217,6 +247,9 @@ for map_path in "${maps_paths[@]}"; do
         echo "  Output name: ${output_folder}"
         echo "  Log file:    ${log_file}"
         echo "  CPUs:        ${cpus:-all}"
+        if [[ "$simulator" == "apollo" ]]; then
+            echo "  Apollo CPUs: ${APOLLO_CPUS:-not pinned}"
+        fi
         echo "  Th_ED:       ${th_ed:-default (2.5 m)}"
         echo "  n_bins:      ${n_bins:-default (10)}"
         echo "=================================================================="

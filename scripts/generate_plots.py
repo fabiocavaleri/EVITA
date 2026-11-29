@@ -977,7 +977,13 @@ def initialize_effect_size(experiments_folder_paths: list, experiments_labels: l
 # ========== TASK TIMES ==========
  
 # Tasks measured by EVITA's task timer, in pipeline order ("unmeasured" is the time between measured tasks)
-TASK_TIMES_TASKS = ["generation", "validation", "debug_plots", "execution_preparation", "simulation",
+# Apollo's simulation tasks (absent from FrenetiX runs, so zero there): its preparation, the runner (its own time and
+# its phases, as in evita/timing.py), reading the trace, the health check, and the container restarts (budget paused)
+APOLLO_TASKS = (["simulation.apollo_preparation", "simulation.apollo_runner"] +
+                [f"simulation.apollo_runner.{phase}" for phase in ["startup", "scenario_loading", "instances", "readiness", "setup",
+                                                                   "scenario", "recorders", "run_scenario", "export"]] +
+                ["simulation.apollo_trace", "simulation.apollo_health", "simulation.apollo_maintenance"])
+TASK_TIMES_TASKS = ["generation", "validation", "debug_plots", "execution_preparation", "simulation"] + APOLLO_TASKS + [
                     "evaluation", "evaluation.planned_trajectories", "evaluation.frenetix_metrics", "evaluation.danger",
                     "evaluation.interactions", "evaluation.collisions", "evaluation.missed_goals", "evaluation.emergencies",
                     "evaluation.database", "fitness", "checkpoints", "report", "unmeasured"]
@@ -986,7 +992,7 @@ TASK_TIMES_TASKS = ["generation", "validation", "debug_plots", "execution_prepar
 TASK_TIMES_GROUPS = {
     "Generation": ["generation"],
     "Validation": ["validation"],
-    "Simulation": ["execution_preparation", "simulation"],
+    "Simulation": ["execution_preparation", "simulation"] + APOLLO_TASKS,
     "Evaluation": ["evaluation", "evaluation.planned_trajectories", "evaluation.frenetix_metrics", "evaluation.danger",
                    "evaluation.interactions", "evaluation.collisions", "evaluation.missed_goals", "evaluation.emergencies",
                    "evaluation.database", "fitness"],

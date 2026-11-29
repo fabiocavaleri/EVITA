@@ -2,9 +2,12 @@
 set -Eeuo pipefail
 
 # Usage:
-#   [HOURS=<hours>] [CPUS=<cpu-list>] [SIMULATOR=frenetix|apollo] [DELETE_RECORDS=1] ./run_Random.sh <start_repetition> <number_of_repetitions> <map_path1> [map_path2 ...]
+#   [HOURS=<hours>] [CPUS=<cpu-list>] [APOLLO_CPUS=<cpu-list>] [SIMULATOR=frenetix|apollo] [DELETE_RECORDS=1] ./run_Random.sh <start_repetition> <number_of_repetitions> <map_path1> [map_path2 ...]
 #
 # HOURS (optional) is the duration of each run in hours (default 3; decimals allowed, e.g. HOURS=0.33 for 20 minutes).
+#
+# APOLLO_CPUS (optional, SIMULATOR=apollo only) gives Apollo's containers their own cores, e.g. APOLLO_CPUS=2-15: the
+# cores are split among the containers (one share each, contiguous), each pinned to its share; use cores disjoint from CPUS.
 #
 # CPUS (optional) pins every run of this script to the given cores, e.g. CPUS=0-3 or CPUS=0,2,4,6,
 # and limits the numerical libraries to that many threads. Give each terminal its own, disjoint list.
@@ -69,6 +72,18 @@ case "$simulator" in
     *) echo "Error: SIMULATOR must be frenetix or apollo, not: $simulator" >&2; exit 2 ;;
 esac
 simulator_args=(--simulator "$simulator")
+# Optional cores for Apollo's containers (see APOLLO_CPUS above), read by EVITA's Apollo executor
+if [[ -n "${APOLLO_CPUS:-}" ]]; then
+    if [[ "$simulator" != "apollo" ]]; then
+        echo "Error: APOLLO_CPUS applies only with SIMULATOR=apollo" >&2
+        exit 2
+    fi
+    if ! taskset -c "$APOLLO_CPUS" true 2>/dev/null; then
+        echo "Error: invalid CPU list in APOLLO_CPUS: $APOLLO_CPUS" >&2
+        exit 2
+    fi
+    export APOLLO_CPUS
+fi
 if [[ -n "${DELETE_RECORDS:-}" ]]; then
     if [[ "$DELETE_RECORDS" != "1" || "$simulator" != "apollo" ]]; then
         echo "Error: DELETE_RECORDS=1 applies only with SIMULATOR=apollo" >&2
@@ -177,6 +192,9 @@ for map_path in "${maps_paths[@]}"; do
         echo "  Output name: ${output_folder}"
         echo "  Log file:    ${log_file}"
         echo "  CPUs:        ${cpus:-all}"
+        if [[ "$simulator" == "apollo" ]]; then
+            echo "  Apollo CPUs: ${APOLLO_CPUS:-not pinned}"
+        fi
         echo "=================================================================="
 
         # Run the experiment from the repository root.

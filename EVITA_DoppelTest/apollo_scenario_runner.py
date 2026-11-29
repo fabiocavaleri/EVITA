@@ -37,6 +37,7 @@ from framework.scenario.ScenarioRunner import ScenarioRunner
 from config import (APOLLO_ROOT, APOLLO_VEHICLE_LENGTH, APOLLO_VEHICLE_WIDTH, APOLLO_VEHICLE_back_edge_to_center,
                     HD_MAP_PATH, MAX_ADC_COUNT, SCENARIO_UPPER_LIMIT, RuntimeConfig)
 
+import apollo_robustness
 from utils import get_scenario_logger
 from record_export import RecordExportError, build_trace, write_trace
 
@@ -129,15 +130,20 @@ def phase_timings(marks: Dict[str, float], clock: ScenarioClock) -> Dict[str, fl
     - Startup (imports, arguments),
     - Scenario_loading (map, JSON, DoppelTest's checks),
     - Instances (ScenarioRunner, set_scenario, init_scenario),
+    - Readiness (waiting until every instance publishes localization and planning),
     - Setup (run_scenario until the first tick),
     - Scenario (first to last tick),
     - Recorders (last tick until run_scenario),
     - Recorders (last tick until run_scenario returns: stopping the recorders, saving the records),
     - Export (the trace built from the records)
     """
-    timings = {"startup": marks["main"] - PROCESS_START,
-               "scenario_loading": marks["loaded"] - marks["main"],
-               "instances": marks["run"] - marks["loaded"]}
+    timings = {"startup": marks["main"] - PROCESS_START, "scenario_loading": marks["loaded"] - marks["main"]}
+    
+    if "initialized" in marks and "ready" in marks:
+        timings.update(instances = marks["initialized"] - marks["loaded"], readiness = marks["ready"] - marks["initialized"])
+        timings["instances"] += marks["run"] - marks["ready"]
+    else:
+        timings["instances"] = marks["run"] - marks["loaded"]
     
     if clock.first is not None:
         timings.update(setup = clock.first - marks["run"], scenario = clock.last - clock.first, recorders = marks["ran"] - clock.last)
@@ -187,6 +193,15 @@ def main(args) -> int:
     runner = ScenarioRunner(containers)
     runner.set_scenario(apollo_scenario)
     runner.init_scenario()
+    marks["initialized"] = time.time()
+
+    # Readiness before the scenario's clock starts: every instance publishes localization and planning (a late one is
+    # re-initialized once); otherwise the run is not started (the executor retries it with fresh containers)
+    late = apollo_robustness.ensure_ready(getattr(runner, "_ScenarioRunner__runners", []), log = lambda message: print(message, file = sys.stderr))
+    marks["ready"] = time.time()
+    if late:
+        print("Apollo instances not ready: " + ", ".join(r.container.container_name for r in late), file = sys.stderr)
+        return EXIT_UNEXPECTED_ERROR
 
     # DoppelTest's scenario logger, set up by DoppelTest's own function (run_scenario then finds it ready), plus the clock
     clock = ScenarioClock()
