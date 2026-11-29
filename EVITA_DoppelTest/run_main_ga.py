@@ -40,20 +40,21 @@ from apollo.ApolloContainer import ApolloContainer
 
 def apollo_map() -> str:
     """
-    The map Apollo loads (--map_dir in its global_flagfile.txt), or "" if the file cannot be read
+    The map Apollo loads (the last --map_dir in its global_flagfile.txt), or "" if there is none
     """
     flagfile = os.path.join(config.APOLLO_ROOT, "modules", "common", "data", "global_flagfile.txt")
 
+    # A flag given more than once in a gflags flag file: the last value wins
+    found = ""
     try:
         with open(flagfile) as f:
             for line in f:
                 line = line.strip()
                 if line.startswith("--map_dir="):
-                    return os.path.basename(line.split("=", 1)[1].rstrip("/"))
+                    found = os.path.basename(line.split("=", 1)[1].rstrip("/"))
     except OSError:
         pass
-
-    return ""
+    return found
 
 def record_apollo_ids(runner_module) -> None:
     """

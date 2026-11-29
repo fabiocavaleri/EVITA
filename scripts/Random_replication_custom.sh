@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 # Usage:
-#   [HOURS=<hours>] [CPUS=<cpu-list>] [APOLLO_CPUS=<cpu-list>] [SIMULATOR=frenetix|apollo] [DELETE_RECORDS=1] ./run_Random.sh <start_repetition> <number_of_repetitions> <map_path1> [map_path2 ...]
+#   [HOURS=<hours>] [CPUS=<cpu-list>] [APOLLO_CPUS=<cpu-list>] [SIMULATOR=frenetix|apollo] [DELETE_RECORDS=1 | COMPRESS_RECORDS=1] ./run_Random.sh <start_repetition> <number_of_repetitions> <map_path1> [map_path2 ...]
 #
 # HOURS (optional) is the duration of each run in hours (default 3; decimals allowed, e.g. HOURS=0.33 for 20 minutes).
 #
@@ -16,6 +16,8 @@ set -Eeuo pipefail
 # converted map of the HD map Apollo runs (EVITA_DoppelTest/data/converted_maps/<map>/<map>.xml; HD_MAP_PATH in
 # EVITA_DoppelTest/config.py), and the results go to a separate Apollo folder.
 # DELETE_RECORDS=1 (optional, apollo only) deletes each scenario's .record files once its trace is written.
+# COMPRESS_RECORDS=1 (optional, apollo only) keeps them, compressed (about 10x, lossless): after each successful run,
+# scripts/compress_records.py turns every scenario's records into records.tar.xz (--decompress restores them).
 #
 # Examples:
 #   ./run_Random.sh 1 10 ../base-scenarios/CHN_Cho-2_2_I-1-1.cr.xml
@@ -91,6 +93,25 @@ if [[ -n "${DELETE_RECORDS:-}" ]]; then
     fi
     simulator_args+=(--delete-records)
 fi
+# Optional compression of the records after each run (see COMPRESS_RECORDS above)
+compress_records=0
+compress_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/compress_records.py"
+if [[ -n "${COMPRESS_RECORDS:-}" ]]; then
+    if [[ "$COMPRESS_RECORDS" != "1" || "$simulator" != "apollo" ]]; then
+        echo "Error: COMPRESS_RECORDS=1 applies only with SIMULATOR=apollo" >&2
+        exit 2
+    fi
+    if [[ -n "${DELETE_RECORDS:-}" ]]; then
+        echo "Error: COMPRESS_RECORDS=1 and DELETE_RECORDS=1 exclude each other (one keeps the records compressed, the other deletes them)" >&2
+        exit 2
+    fi
+    if [[ ! -f "$compress_script" ]]; then
+        echo "Error: $compress_script not found" >&2
+        exit 2
+    fi
+    compress_records=1
+fi
+overall_compression_failures=0
 
 # Run duration in hours (HOURS, optional; decimals allowed, e.g. HOURS=0.33 for 20 minutes); default 3
 time_budget_hours="${HOURS:-3}"
@@ -226,6 +247,19 @@ for map_path in "${maps_paths[@]}"; do
         else
             completed_runs=$((completed_runs + 1))
             echo "[$(date +"%Y-%m-%d %H:%M:%S")] DONE: ${experiment_name}"
+
+            # The run is over: compress its records with the run's cores (CPUS, or all), before the next repetition
+            if (( compress_records == 1 )); then
+                echo "[$(date +"%Y-%m-%d %H:%M:%S")] Compressing the records of ${experiment_name}" | tee -a "$log_file"
+                set +e
+                "${pin[@]}" python "$compress_script" "$output_folder" --workers "${n_threads:-$(nproc)}" 2>&1 | tee -a "$log_file"
+                compression_status=${PIPESTATUS[0]}
+                set -e
+                if (( compression_status != 0 )); then
+                    overall_compression_failures=$((overall_compression_failures + 1))
+                    echo "[$(date +"%Y-%m-%d %H:%M:%S")] WARNING: compressing the records failed (exit ${compression_status}); they stay uncompressed" | tee -a "$log_file"
+                fi
+            fi
         fi
 
         echo
@@ -251,10 +285,13 @@ echo "  Successful runs:   ${overall_completed_runs}"
 echo "  Skipped runs:      ${overall_skipped_runs}"
 echo "  Failed runs:       ${overall_failed_runs}"
 echo "  Analysis failures: ${overall_analysis_failures}"
+if (( compress_records == 1 )); then
+    echo "  Compression failures: ${overall_compression_failures}"
+fi
 echo "  Planned runs:      ${total_runs}"
 echo "##################################################################"
 
-if (( overall_failed_runs > 0 || overall_analysis_failures > 0 )); then
+if (( overall_failed_runs > 0 || overall_analysis_failures > 0 || overall_compression_failures > 0 )); then
     echo "Finished with errors. Logs saved under: ${log_parent_dir}/" >&2
     exit 1
 fi

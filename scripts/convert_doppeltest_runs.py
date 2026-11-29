@@ -2,7 +2,11 @@
 Converts DoppelTest's own Apollo runs into EVITA run folders, evaluated with EVITA's evaluator, 
 so that analysis.sh compares them with EVITA's runs on Apollo.
 
-    python scripts/convert_doppeltest_runs.py <folder> [<folder> ...] [--map <converted map.xml>] [--force] [--workers N]
+    python scripts/convert_doppeltest_runs.py <folder> [<folder> ...] [--map <converted map.xml>] [--force] [--workers N] [--delete-records]
+
+A run still in progress (run_parameters.json without run_completed.json, from run_main_ga.py) is skipped. With
+--delete-records, a run's DoppelTest record files are deleted once it is converted (its traces keep what the analysis
+needs; c.json and ids_map.json are kept), and records_deleted.json marks it: such a run cannot be converted again.
 
 Every folder is searched for DoppelTest run folders (those with Generation_*/Scenario_* folders).
 Each scenario (DoppelTest's record files and scenario JSON, c.json) gets a sequential id (00001, ...;
@@ -71,6 +75,9 @@ from EVITA_DoppelTest.config import (APOLLO_VEHICLE_LENGTH, APOLLO_VEHICLE_WIDTH
 GENERATOR = "DoppelTest"
 SIMULATOR = "apollo"
 COMPLETED_MARKER = "conversion_completed.json"
+RECORDS_DELETED_MARKER = "records_deleted.json"
+# DoppelTest's record files: <container ...ROUTE_k>.<Scenario_s>[.<chunk>]
+RECORD_FILE = re.compile(r"ROUTE_\d+\.Scenario_\d+(\.\d+)?$")
 MAPPING_FILE = "doppeltest_scenarios.csv"
 REPORT_FILES = ["behavior.csv", "interaction_map.npy", "collision_map.npy", "collision_map_impact_location_and_riv.npy",
                 "collision_map_only_impact_location.npy", "requirements_violations.csv"]
@@ -235,6 +242,21 @@ def rebuild_scenario(base_scenario, base_pps, json_scenario, map_data, config):
 
 # ---------- One run ----------
 
+def delete_records(run):
+    """
+    Delete the run's DoppelTest record files (after its conversion), keep c.json and ids_map.json; mark the run
+    """
+    files, size = 0, 0
+    for path in glob.glob(os.path.join(run, "Generation_*", "Scenario_*", "*")):
+        if RECORD_FILE.search(os.path.basename(path)) and os.path.isfile(path):
+            size += os.path.getsize(path)
+            os.remove(path)
+            files += 1
+    with open(os.path.join(run, RECORDS_DELETED_MARKER), "w") as f:
+        json.dump({"deleted": datetime.now().isoformat(timespec = "seconds"), "files": files, "gb": round(size / 1e9, 2)}, f, indent = 2)
+    print(f"  record files deleted: {files} ({size / 1e9:.1f} GB)")
+
+
 def clear_conversion(run):
     """
     Remove previous conversion of the run (its scenario folders, outcomes, performance, metadata, report)
@@ -396,6 +418,7 @@ def main(argv) -> int:
     default_map = os.path.join(DOPPELTEST, "data", "converted_maps", os.path.basename(os.path.dirname(HD_MAP_PATH)), os.path.basename(os.path.dirname(HD_MAP_PATH)) + ".xml")
     parser.add_argument("--map", default = default_map, help = "Converted map of Apollo's HD map (default: HD_MAP_PATH's)")
     parser.add_argument("--force", action = "store_true", help = "Convert runs again (their previous conversion is removed)")
+    parser.add_argument("--delete-records", action = "store_true", help = "delete each run's record files once it is converted (it cannot be converted again)")
     parser.add_argument("--workers", type = int, default = 5, help = "Scenarios converted in parallel (default 5); each worker needs memory for one trace")
     args = parser.parse_args(argv)
 
@@ -413,8 +436,19 @@ def main(argv) -> int:
     for run in runs:
         print(f"\n== {os.path.relpath(run, ROOT) if run.startswith(ROOT) else run}")
 
+        if os.path.exists(os.path.join(run, "run_parameters.json")) and not os.path.exists(os.path.join(run, "run_completed.json")):
+            print("  still running or interrupted (no run_completed.json): skipped")
+            continue
+        if os.path.exists(os.path.join(run, RECORDS_DELETED_MARKER)):
+            if args.force:
+                print("  its record files were deleted: it cannot be converted again (skipped)")
+            else:
+                print("  already converted, record files deleted")
+            continue
         if os.path.exists(os.path.join(run, COMPLETED_MARKER)) and not args.force:
             print("  already converted (use --force to convert it again)")
+            if args.delete_records:
+                delete_records(run)
             continue
 
         clear_conversion(run)
@@ -424,6 +458,8 @@ def main(argv) -> int:
             total, counts, causes = result
             print(f"  {total} scenarios: {counts['valid']} valid (evaluated), {counts['invalid']} invalid (in debug/)" +
                   "".join(f"\n      {n:4d}  {cause}" for cause, n in sorted(causes.items(), key = lambda item: -item[1])))
+            if args.delete_records and os.path.exists(os.path.join(run, COMPLETED_MARKER)):
+                delete_records(run)
     return 0
 
 if __name__ == "__main__":

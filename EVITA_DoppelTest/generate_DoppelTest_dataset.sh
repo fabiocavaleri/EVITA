@@ -4,7 +4,8 @@
 #
 # Usage (from anywhere; DoppelTest's Python 3.8 environment active):
 #   source .venv38/bin/activate
-#   [HOURS=<hours>] [MAP=<map>] [APOLLO_CPUS=<cpu-list>] bash EVITA_DoppelTest/generate_DoppelTest_dataset.sh <start_repetition> <number_of_repetitions>
+#   [HOURS=<hours>] [MAP=<map>] [APOLLO_CPUS=<cpu-list>] [CONVERT=0] [COMPRESS_RECORDS=0] [POSTPROCESS_WORKERS=<n>] \
+#       bash EVITA_DoppelTest/generate_DoppelTest_dataset.sh <start_repetition> <number_of_repetitions>
 #
 # HOURS (optional) is the duration of each run in hours (default: RUN_FOR_HOUR in config.py; decimals allowed, e.g.
 # HOURS=0.33 for 20 minutes).
@@ -12,6 +13,12 @@
 # config.py). It must be the map Apollo loads (--map_dir in Apollo's global_flagfile.txt): checked before every run.
 # APOLLO_CPUS (optional) gives Apollo's containers their own cores, e.g. APOLLO_CPUS=2-15: split among the containers,
 # each pinned to its share when DoppelTest creates it (as for EVITA's runs).
+# After each successful run, with all cores (the run is over) and EVITA's environment (.venv310):
+#   1. its scenarios are converted for EVITA's evaluation (scripts/convert_doppeltest_runs.py; CONVERT=0 skips it),
+#   2. its record files are compressed, about 10x and lossless (scripts/compress_records.py; COMPRESS_RECORDS=0 skips
+#      it; a run is compressed only once converted, since the conversion reads the raw records).
+# POSTPROCESS_WORKERS sets the parallelism of both (default: all cores). A failure is logged and counted; the next
+# repetitions still run.
 # MAX_ADC_COUNT and SCENARIO_UPPER_LIMIT stay as in config.py (EVITA takes them from there too, on Apollo).
 #
 # Every repetition gets its own folder, next to EVITA's Apollo results:
@@ -75,6 +82,21 @@ if [[ -n "${APOLLO_CPUS:-}" ]]; then
     export APOLLO_CPUS
 fi
 
+# Post-processing after each run (see CONVERT and COMPRESS_RECORDS above)
+convert="${CONVERT:-1}"
+compress_records="${COMPRESS_RECORDS:-1}"
+for value in "$convert" "$compress_records"; do
+    [[ "$value" == "0" || "$value" == "1" ]] || { echo "Error: CONVERT and COMPRESS_RECORDS must be 0 or 1" >&2; exit 2; }
+done
+postprocess_workers="${POSTPROCESS_WORKERS:-$(nproc)}"
+[[ "$postprocess_workers" =~ ^[1-9][0-9]*$ ]] || { echo "Error: POSTPROCESS_WORKERS must be a positive integer" >&2; exit 2; }
+evita_python="$repository_root/.venv310/bin/python"
+if [[ "$convert" == "1" || "$compress_records" == "1" ]] && [[ ! -x "$evita_python" ]]; then
+    echo "Error: the conversion and the compression need EVITA's environment ($evita_python; bash setup.sh)" >&2
+    exit 2
+fi
+postprocess_failures=0
+
 output_parent_dir="$repository_root/results/Main-Experiment/Apollo/DoppelTest/$map"
 log_parent_dir="$repository_root/logs/Main-Experiment/Apollo/DoppelTest/$map"
 mkdir -p "$output_parent_dir" "$log_parent_dir"
@@ -134,6 +156,31 @@ for ((repetition = start_repetition; repetition <= end_repetition; repetition++)
     else
         completed_runs=$((completed_runs + 1))
         echo "[$(date +"%Y-%m-%d %H:%M:%S")] DONE: ${experiment_name}"
+
+        # The run is over: convert it, then compress its records, before the next repetition
+        if [[ "$convert" == "1" ]]; then
+            echo "[$(date +"%Y-%m-%d %H:%M:%S")] Converting ${experiment_name} (${postprocess_workers} workers)" | tee -a "$log_file"
+            set +e
+            PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python "$evita_python" "$repository_root/scripts/convert_doppeltest_runs.py" \
+                "$output_folder" --workers "$postprocess_workers" 2>&1 | tee -a "$log_file"
+            step_status=${PIPESTATUS[0]}
+            set -e
+            if (( step_status != 0 )); then
+                postprocess_failures=$((postprocess_failures + 1))
+                echo "[$(date +"%Y-%m-%d %H:%M:%S")] WARNING: the conversion failed (exit ${step_status}); its records stay uncompressed" | tee -a "$log_file"
+            fi
+        fi
+        if [[ "$compress_records" == "1" ]]; then
+            echo "[$(date +"%Y-%m-%d %H:%M:%S")] Compressing the records of ${experiment_name}" | tee -a "$log_file"
+            set +e
+            "$evita_python" "$repository_root/scripts/compress_records.py" "$output_folder" --workers "$postprocess_workers" 2>&1 | tee -a "$log_file"
+            step_status=${PIPESTATUS[0]}
+            set -e
+            if (( step_status != 0 )); then
+                postprocess_failures=$((postprocess_failures + 1))
+                echo "[$(date +"%Y-%m-%d %H:%M:%S")] WARNING: compressing the records failed (exit ${step_status})" | tee -a "$log_file"
+            fi
+        fi
     fi
     echo
 done
@@ -143,10 +190,11 @@ echo "DoppelTest baseline summary (map ${map}, ${hours}h per run)"
 echo "  Successful runs: ${completed_runs}"
 echo "  Skipped runs:    ${skipped_runs}"
 echo "  Failed runs:     ${failed_runs}"
+echo "  Post-processing failures (conversion, compression): ${postprocess_failures}"
 echo "  Planned runs:    ${number_of_repetitions}"
 echo "##################################################################"
 
-if (( failed_runs > 0 )); then
+if (( failed_runs > 0 || postprocess_failures > 0 )); then
     echo "Finished with errors. Logs saved under: ${log_parent_dir}/" >&2
     exit 1
 fi

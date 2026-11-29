@@ -188,7 +188,7 @@ results and log:
 | `DoppelTest_replication_custom.sh` | DoppelTest's generator, FrenetiX only | `results/Main-Experiment/DoppelTest/` |
 
 ```bash
-[HOURS=<hours>] [CPUS=<cpu-list>] [SIMULATOR=frenetix|apollo] [DELETE_RECORDS=1] \
+[HOURS=<hours>] [CPUS=<cpu-list>] [APOLLO_CPUS=<cpu-list>] [SIMULATOR=frenetix|apollo] [DELETE_RECORDS=1 | COMPRESS_RECORDS=1] \
     bash scripts/<Generator>_replication_custom.sh <start_repetition> <number_of_repetitions> <map_path1> [map_path2 ...]
 ```
 
@@ -196,6 +196,9 @@ results and log:
 - `CPUS`: pins every run to the given cores (e.g. `CPUS=0-1`) and limits the numerical libraries to that many threads;
   give each terminal its own, disjoint list.
 - `SIMULATOR`: `frenetix` (default) or `apollo`; `DELETE_RECORDS=1` (Apollo only) as `--delete-records`.
+- `COMPRESS_RECORDS=1` (Apollo only; not with `DELETE_RECORDS`) keeps every record, compressed: after each successful
+  run, `scripts/compress_records.py` turns each scenario's records into `records.tar.xz` (about 10x, lossless; with the
+  run's cores, before the next repetition). `python scripts/compress_records.py <folder> --decompress` restores them.
 - EVITA's script also takes `TH_ED=<m>` and `N_BINS=<n>` (ablation study).
 
 A repetition whose completed run already exists (same hours, map and repetition) is skipped, and an interrupted one is
@@ -295,6 +298,10 @@ source .venv38/bin/activate
 - `MAP`: DoppelTest's map, a folder of `EVITA_DoppelTest/data/maps` (default: the map of `HD_MAP_PATH`). It must be the
   map Apollo loads (`--map_dir` in Apollo's `modules/common/data/global_flagfile.txt`): checked before every run.
 - `MAX_ADC_COUNT` and `SCENARIO_UPPER_LIMIT` stay as in `config.py` (EVITA takes them from there too, on Apollo).
+- After each successful run, with all cores and EVITA's environment, the run is converted for EVITA's analysis
+  (`scripts/convert_doppeltest_runs.py`, below; `CONVERT=0` skips it) and its records are compressed
+  (`scripts/compress_records.py`; `COMPRESS_RECORDS=0` skips it; only converted runs are compressed).
+  `POSTPROCESS_WORKERS` sets their parallelism (default: all cores).
 - `MAX_PD_COUNT = 0` in `config.py`: no pedestrians, as in EVITA's scenarios (DoppelTest's original setting is 5).
 
 Each repetition gets `results/Main-Experiment/Apollo/DoppelTest/<map>/DoppelTest_RUN_FOR_<h>_HOURS_SCENARIO_MAP_<map>_REPETITION_<k>_<time>/`
