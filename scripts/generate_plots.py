@@ -403,19 +403,24 @@ def load_json_data(file_path: str, aggregate: bool = True) -> dict:
 
     return aggregated_data
 
+# The traffic-rule violations (scenario_violations.json, by scripts/apollo_violations.py)
+VIOLATION_KINDS = ["stop_sign", "traffic_light", "speeding"]
+
+
 def violations_plots(data_map: dict, output_folder_path: str, aggregate: bool = False):
     """
-    Generates the comparison plots between Evita and DoppelTest for the violations metrics
+    Comparison plots of the traffic-rule violations, one per kind, named and placed as the other metrics:
+    <output_folder_path>/<kind>_violations_comparison.png (output_folder_path: aggregated_experiments_plots, one value per
+    run, the run's total; or single_scenarios_plots, one value per scenario). Returns {kind: {map: {pair: effect size}}}.
     """
-
-    # Initialize data structures
-    all_data = []
-    violations = ["stop_sign", "traffic_light", "speeding"]
+    violations = VIOLATION_KINDS
     violations_effect_size_data = {}
 
     # Iterate over each violation type
     for i in range(3):
         violations_effect_size_data[violations[i]] = {}
+        # This kind's values only
+        all_data = []
 
         # Iterate over each map and aggregated metric data paths lists
         for map_name in data_map.keys():
@@ -430,16 +435,18 @@ def violations_plots(data_map: dict, output_folder_path: str, aggregate: bool = 
                 data = load_json_data(file_path, False)
 
                 for val in data.values():
-                    # Count violation occurrences in the scenario
-                    data_sum = sum(val[violations[i]])
-                    all_data.append({"Map": MAP_NAMES_MAPPING.get(map_name, map_name), "Violations": data_sum, "Framework": framework})
+                    # Per run: the run's total; per scenario: each scenario's count
+                    counts = val.get(violations[i], [])
+                    values = [sum(counts)] if aggregate else counts
+                    for value in values:
+                        all_data.append({"Map": MAP_NAMES_MAPPING.get(map_name, map_name), "Violations": value, "Framework": framework})
             
         # Create DataFrame with the collected data for the current violation type
         df = pd.DataFrame(all_data)
 
         if df.empty:
-            print("No data available for the provided data map. Skipping plot generation.")
-            return {}
+            print(f"No {violations[i]} violations data available. Skipping its plot.")
+            continue
 
         # Add a virtual map "All" aggregating all maps for each framework
         if len(df["Map"].unique()) > 1:
@@ -482,7 +489,7 @@ def violations_plots(data_map: dict, output_folder_path: str, aggregate: bool = 
         plt.tight_layout()
 
         # Save boxplot to file
-        fig.savefig(os.path.join(output_folder_path, f"scenario_{violations[i]}_violations_comparison.png"), dpi = 800)
+        fig.savefig(os.path.join(output_folder_path, f"{violations[i]}_violations_comparison.png"), dpi = 800)
         plt.close(fig)
 
 
@@ -1193,11 +1200,17 @@ def generate_comparison_plots(experiments_folder_paths: list, experiments_labels
         files_list = effect_size_data[effect_size_column]
 
         if effect_size_column == "violations":
-            output_path = os.path.join(output_folder_path, "aggregated_experiments_plots")
-            effect_size_aggregated_list = violations_plots(files_list, output_folder_path, True)
-
-            output_path = os.path.join(output_folder_path, "single_scenarios_plots")
-            effect_size_single_list = violations_plots(files_list, output_folder_path, True)
+            # One metric per kind (<kind>_violations), per run and per scenario, as the other metrics
+            effect_size_aggregated_list = violations_plots(files_list, os.path.join(output_folder_path, "aggregated_experiments_plots"), True)
+            effect_size_single_list = violations_plots(files_list, os.path.join(output_folder_path, "single_scenarios_plots"), False)
+            del effect_size_results["violations"]
+            for kind in VIOLATION_KINDS:
+                effect_size_results[f"{kind}_violations"] = {
+                    "aggregated_experiments_plots": effect_size_aggregated_list.get(kind, {}),
+                    "single_scenarios_plots": effect_size_single_list.get(kind, {}),
+                }
+            print("Generated violations comparison plots")
+            continue
         else:
             aggregated_data_load = (effect_size_column in ["unique_interactions", "unique_collisions"])
 

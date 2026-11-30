@@ -4,7 +4,11 @@ Traffic-rule violations of Apollo's scenarios, by DoppelTest's own oracles (the 
 The same rule for every framework: EVITA's Apollo runs and DoppelTest's converted runs.
 
     source .venv38/bin/activate          # DoppelTest's environment: its oracles, its fast protobuf
-    python scripts/apollo_violations.py <folder> [<folder> ...] [--workers N] [--force]
+    env -u PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION python scripts/apollo_violations.py <folder> [<folder> ...] [--workers N] [--force]
+
+--workers defaults to all cores (run it when no experiment runs on the machine). Progress is printed every 10
+scenarios. DoppelTest's oracles decode every planning message: with protobuf's pure-Python implementation
+(PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python, or .venv310's newer protobuf) it is many times slower; the script warns.
 
 Every folder is searched for completed runs: EVITA's (performance.csv) and DoppelTest's converted runs
 (conversion_completed.json). Each usable scenario (<run>/<id>/logs/simulation.db, the ones the analysis reads) gets
@@ -26,6 +30,7 @@ import shutil
 import sys
 import tarfile
 import tempfile
+import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -171,11 +176,21 @@ def detect(job):
 def main(argv) -> int:
     parser = argparse.ArgumentParser(description = "Traffic-rule violations of Apollo's scenarios, by DoppelTest's oracles")
     parser.add_argument("folders", nargs = "+")
-    parser.add_argument("--workers", type = int, default = 1, help = "scenarios analysed in parallel (default 1)")
+    parser.add_argument("--workers", type = int, default = os.cpu_count() or 1, help = "scenarios analysed in parallel (default: all cores)")
     parser.add_argument("--force", action = "store_true", help = "analyse again scenarios that have a scenario_violations.csv")
     args = parser.parse_args(argv)
     if args.workers < 1:
         parser.error("--workers must be at least 1")
+
+    # The decoder: DoppelTest's environment (.venv38) has protobuf's fast C++ implementation
+    try:
+        from google.protobuf.internal import api_implementation
+        if api_implementation.Type() == "python":
+            print("WARNING: protobuf's pure-Python implementation is in use: decoding the records is many times slower. Use DoppelTest's\n"
+                  "         environment without it: env -u PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION .venv38/bin/python scripts/apollo_violations.py ...")
+    except ImportError:
+        pass
+    print(f"{args.workers} worker(s)")
 
     failures = 0
     for run in runs_in(args.folders):
@@ -187,12 +202,26 @@ def main(argv) -> int:
             print(f"done     {os.path.basename(run)}: every usable scenario already analysed")
             continue
         results = []
+        started = time.time()
+        print(f"analysing {os.path.basename(run)}: {len(jobs)} scenario(s)", flush = True)
+
+        def progress():
+            done = len(results)
+            if done % 10 == 0 or done == len(jobs):
+                elapsed = time.time() - started
+                remaining = elapsed / done * (len(jobs) - done)
+                print(f"    {done}/{len(jobs)} scenarios, {elapsed / 60:.1f} min elapsed, ~{remaining / 60:.1f} min left", flush = True)
+
         if args.workers <= 1:
             init_worker()
-            results = [detect(job) for job in jobs]
+            for job in jobs:
+                results.append(detect(job))
+                progress()
         else:
             with ProcessPoolExecutor(max_workers = args.workers, initializer = init_worker) as pool:
-                results = [future.result() for future in as_completed([pool.submit(detect, job) for job in jobs])]
+                for future in as_completed([pool.submit(detect, job) for job in jobs]):
+                    results.append(future.result())
+                    progress()
         found = sum(n for _, n, _ in results if n)
         errors = [(s, e) for s, n, e in results if n is None]
         failures += len(errors)
