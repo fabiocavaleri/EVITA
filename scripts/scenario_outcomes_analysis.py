@@ -27,14 +27,15 @@ import re
 import sys
 from collections import Counter, defaultdict
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from evita.apollo.health import planner_working
+
 USABLE, REFUSED, SKIPPED, NON_INTERESTING, FAILURE = "usable", "refused by validation", "skipped (budget over)", "non-interesting", "simulator failure"
 CATEGORIES = [USABLE, REFUSED, SKIPPED, NON_INTERESTING, FAILURE]
 
 TIMEOUT_MESSAGE = "Timeout is over"
 EXECUTION_ERROR_MESSAGE = "Error during the simulation execution"
 
-# Share of a vehicle's plans that are "not_ready" above which its planner is considered not working
-NOT_READY_SHARE = 0.9
 
 
 def normalise(message: str) -> str:
@@ -48,17 +49,10 @@ def normalise(message: str) -> str:
 
 def planner_state(vehicle) -> str:
     """
-    For a vehicle that never moved: "failing" (no plans, not_ready almost always, or a planning error), else "active"
+    For a vehicle that never moved: "failing" or "active", by the health check's own rule (evita/apollo/health.py:
+    planner_working, a majority of "not ready" or erroneous plans means not working)
     """
-    plans = vehicle.get("planning", [])
-    if not plans:
-        return "failing"
-    decisions = [p.get("main_decision", {}) for p in plans]
-    not_ready = sum(1 for d in decisions if d.get("decision") == "not_ready")
-    errors = any("PLANNING_ERROR" in json.dumps(d.get("details", {})) for d in decisions)
-    if not_ready > NOT_READY_SHARE * len(plans) or errors:
-        return "failing"
-    return "active"
+    return "active" if planner_working([p.get("main_decision", {}) for p in vehicle.get("planning", [])]) else "failing"
 
 
 def never_moved_vehicles(message: str):
@@ -98,7 +92,12 @@ def classify(row, run_folder: str):
                                               ("received no plan", "Apollo: no plan at all")] if text in problems]
         stuck = never_moved_vehicles(message)
         if stuck:
-            kinds = never_moved_kinds(run_folder, row["scenario"], stuck)
+            # The health check's own verdict when it gave one ("planner active: non-interesting" / "planner not
+            # working"); the same rule on the trace for runs before that
+            if "never moved (planner" in message:
+                kinds = ["failing" if "planner not working" in message else "active"]
+            else:
+                kinds = never_moved_kinds(run_folder, row["scenario"], stuck)
             if "failing" in kinds:
                 failures.append("Apollo: never moved, planner not working")
             elif not failures:

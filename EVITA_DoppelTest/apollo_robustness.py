@@ -37,6 +37,10 @@ from typing import Callable, List, Sequence
 DREAMVIEW_WAIT = float(os.environ.get("EVITA_APOLLO_DREAMVIEW_WAIT", 60))
 READINESS_TIMEOUT = float(os.environ.get("EVITA_APOLLO_READINESS_TIMEOUT", 20))
 READINESS_ENABLED = os.environ.get("EVITA_APOLLO_READINESS", "1") != "0"
+# Apollo's modules that must run before a scenario's clock starts (substrings of their command lines: Apollo 7 runs each
+# as `mainboard -d .../<module>.dag`): a routing request reaching an instance whose routing module is not running is lost
+# (DoppelTest sends it once), and the vehicle stays "routing not ready" (Apollo issue 14802)
+MODULE_PATTERNS = [p for p in os.environ.get("EVITA_APOLLO_MODULES", "routing.dag,planning.dag").split(",") if p]
 POLL_SECONDS = 0.5
 # Lines kept from the end of each Apollo log file
 LOG_TAIL_LINES = 300
@@ -198,6 +202,74 @@ def wait_until_ready(runners, timeout: float = None, poll: float = POLL_SECONDS)
     
         time.sleep(poll)
 
+def container_ids(names: Sequence[str]) -> dict:
+    """
+    {container name: full container id} (one docker inspect for all); {} if docker cannot tell
+    """
+    try:
+        result = subprocess.run(["docker", "inspect", "-f", "{{.Name}} {{.Id}}", *names], stdout = subprocess.PIPE,
+                                stderr = subprocess.DEVNULL, text = True, timeout = 20)
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return {}
+    ids = {}
+    for line in result.stdout.splitlines():
+        name, _, cid = line.strip().partition(" ")
+        if cid:
+            ids[name.lstrip("/")] = cid
+    return ids
+
+
+def running_modules(ids: dict, patterns: Sequence[str], proc: str = "/proc") -> dict:
+    """
+    {container name: the patterns found in the command lines of its processes}, from the host's process table (a
+    container's processes carry its id in their cgroup): no docker exec, milliseconds
+    """
+    found = {name: set() for name in ids}
+    for pid in os.listdir(proc):
+        if not pid.isdigit():
+            continue
+        try:
+            with open(os.path.join(proc, pid, "cgroup")) as f:
+                cgroup = f.read()
+            owner = next((name for name, cid in ids.items() if cid in cgroup), None)
+            if owner is None:
+                continue
+            with open(os.path.join(proc, pid, "cmdline"), "rb") as f:
+                command = f.read().replace(b"\0", b" ").decode(errors = "replace")
+        except OSError:
+            continue
+        found[owner].update(p for p in patterns if p in command)
+    return found
+
+
+def wait_for_modules(runners, timeout: float = None, log: Callable[[str], None] = print, poll: float = POLL_SECONDS,
+                     proc: str = "/proc") -> list:
+    """
+    Wait until every instance's modules (MODULE_PATTERNS) run; the runners still missing one at the end. If no process
+    matches in any container during the whole wait, the patterns may not fit this Apollo: logged, and nothing waits.
+    """
+    names = [_name(r) for r in runners]
+    ids = container_ids(names)
+    if not ids or not MODULE_PATTERNS:
+        return []
+    deadline = time.time() + (READINESS_TIMEOUT if timeout is None else timeout)
+    seen_any = False
+    while True:
+        found = running_modules(ids, MODULE_PATTERNS, proc)
+        seen_any = seen_any or any(found.values())
+        late = [r for r in runners if set(MODULE_PATTERNS) - found.get(_name(r), set())]
+        if not late:
+            return []
+        if time.time() >= deadline:
+            if not seen_any:
+                log("Module check: no process matched " + ", ".join(MODULE_PATTERNS) + " in any container (EVITA_APOLLO_MODULES may not fit this Apollo)")
+                return []
+            log("Apollo modules not running before the scenario (it proceeds): " + ", ".join(
+                f"{_name(r)} without {', '.join(sorted(set(MODULE_PATTERNS) - found.get(_name(r), set())))}" for r in late))
+            return late
+        time.sleep(poll)
+
+
 def ensure_ready(runners, timeout: float = None, log: Callable[[str], None] = print, poll: float = POLL_SECONDS) -> list:
     """
     Wait until every instance publishes localization. If some are ready and others are not, the late ones are
@@ -221,7 +293,9 @@ def ensure_ready(runners, timeout: float = None, log: Callable[[str], None] = pr
         late = wait_until_ready(runners, timeout, poll)
     if late:
         log("Apollo instances without localization before the scenario (it proceeds): " + ", ".join(_name(r) for r in late))
-    return late
+    # Then Apollo's routing and planning modules running (the first routing request is sent at the clock's start, once)
+    late_modules = wait_for_modules(runners, timeout, log, poll)
+    return late + [r for r in late_modules if r not in late]
 
 
 def _name(runner) -> str:

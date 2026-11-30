@@ -37,7 +37,7 @@ from ..utils import EVITA_MAIN_LOGGER_NAME, ROOT_DIR
 from ..apollo import trace as tr
 from ..apollo import traffic_control as tc
 from ..apollo import scenario_converter as converter
-from ..apollo.health import health_problems
+from ..apollo.health import health_problems, only_non_interesting
 from ..apollo.map_data import ApolloMapData, MapDataError
 from EVITA_DoppelTest import apollo_robustness
 
@@ -273,6 +273,13 @@ class ApolloScenarioExecution(AbstractScenarioExecutor):
                     return execution
                 
                 message = "Apollo's run is unhealthy: " + "; ".join(problems)
+
+                # Only vehicles waiting with a working planner (e.g. at a red light for the whole scenario): Apollo's own
+                # behaviour, a non-interesting scenario; a retry would only repeat it
+                if only_non_interesting(problems):
+                    self.logger.warning(f"Scenario {generation_id}: {message}. Not retried (non-interesting)")
+                    execution.failure = message
+                    return execution
 
             # A failed attempt: Apollo's logs kept with it
             self._keep_apollo_logs(folder)

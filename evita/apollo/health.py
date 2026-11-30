@@ -17,6 +17,33 @@ from .trace import TraceConversion
 # Seconds without any plan at the end of a vehicle's run, without its mission completed, that mean its planner died.
 PLANNING_STOPPED_LIMIT = 5.0
 
+# A planner that does not work: no plan, or at least this share of its plans "not ready" or with a planning error
+FAILING_PLANNER_SHARE = 0.5
+# Marks a problem of Apollo's own behaviour (a vehicle waiting the whole scenario, e.g. at a red light): the scenario is
+# non-interesting, and retrying it would only repeat it
+NON_INTERESTING = "non-interesting"
+
+
+def planner_working(main_decisions) -> bool:
+    """
+    Whether a vehicle's planner worked, from its plans' main decisions ({"decision": ..., "details": {...}}): not if it
+    produced no plan, or if at least FAILING_PLANNER_SHARE of its plans are "not ready" or carry a planning error. Shared
+    by the health check (whether to retry) and scripts/scenario_outcomes_analysis.py (how to report).
+    """
+    decisions = [d or {} for d in main_decisions]
+    if not decisions:
+        return False
+    failing = sum(1 for d in decisions if d.get("decision") == "not_ready" or "PLANNING_ERROR" in str(d.get("details", {})))
+    return failing < FAILING_PLANNER_SHARE * len(decisions)
+
+
+def only_non_interesting(problems: List[str]) -> bool:
+    """
+    Whether every problem is Apollo's own behaviour (vehicles waiting with a working planner): not worth a retry
+    """
+    return bool(problems) and all(NON_INTERESTING in problem for problem in problems)
+
+
 def health_problems(conversion: TraceConversion, collision_steps = None) -> List[str]:
     """
     Verify if the execution can be used.
@@ -34,7 +61,10 @@ def health_problems(conversion: TraceConversion, collision_steps = None) -> List
 
         collision = collision_steps.get(vehicle_id)
         if vehicle.first_motion_step is None and collision is None:
-            problems.append(f"{name} never moved")
+            if planner_working([plan.main_decision for plan in vehicle.plans]):
+                problems.append(f"{name} never moved (planner active: {NON_INTERESTING})")
+            else:
+                problems.append(f"{name} never moved (planner not working)")
             continue
 
         if vehicle.mission_complete_step is not None:
