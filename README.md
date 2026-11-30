@@ -358,6 +358,20 @@ Every run folder contains, besides the scenario folders:
 
 # Analysis
 
+## Traffic-rule violations (Apollo)
+
+Stop-sign, traffic-light and speeding violations are detected with DoppelTest's own oracles (`StopSignOracle`,
+`TrafficSignalOracle`, `SpeedingOracle`), the same way for every framework, from each usable scenario's records (raw or
+compressed). The launchers do it after each successful Apollo run (before compression; `DETECT_VIOLATIONS=0` skips
+it); by hand, in DoppelTest's environment:
+
+```bash
+env -u PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION .venv38/bin/python scripts/apollo_violations.py results/Main-Experiment/Apollo --workers 8
+```
+
+Each scenario gets `scenario_violations.csv` (vehicle, kind, DoppelTest's oracle, sign/signal/lane, time, details);
+`scripts/analysis.py` counts them (`experiments_analysis/scenario_violations.json`) for the violations plots.
+
 ## Scenario outcomes
 
 Counts of the runs' scenarios by outcome (usable, refused by validation, skipped, non-interesting, simulator failure,

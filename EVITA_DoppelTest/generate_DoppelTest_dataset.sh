@@ -4,7 +4,7 @@
 #
 # Usage (from anywhere; DoppelTest's Python 3.8 environment active):
 #   source .venv38/bin/activate
-#   [HOURS=<hours>] [MAP=<map>] [APOLLO_CPUS=<cpu-list>] [CONVERT=0] [COMPRESS_RECORDS=0] [POSTPROCESS_WORKERS=<n>] \
+#   [HOURS=<hours>] [MAP=<map>] [APOLLO_CPUS=<cpu-list>] [CONVERT=0] [DETECT_VIOLATIONS=0] [COMPRESS_RECORDS=0] [POSTPROCESS_WORKERS=<n>] \
 #       bash EVITA_DoppelTest/generate_DoppelTest_dataset.sh <start_repetition> <number_of_repetitions>
 #
 # HOURS (optional) is the duration of each run in hours (default: RUN_FOR_HOUR in config.py; decimals allowed, e.g.
@@ -15,7 +15,9 @@
 # each pinned to its share when DoppelTest creates it (as for EVITA's runs).
 # After each successful run, with all cores (the run is over) and EVITA's environment (.venv310):
 #   1. its scenarios are converted for EVITA's evaluation (scripts/convert_doppeltest_runs.py; CONVERT=0 skips it),
-#   2. its record files are compressed, about 10x and lossless (scripts/compress_records.py; COMPRESS_RECORDS=0 skips
+#   2. its traffic-rule violations are detected (scripts/apollo_violations.py, DoppelTest's oracles;
+#      DETECT_VIOLATIONS=0 skips it; it needs the converted scenarios),
+#   3. its record files are compressed, about 10x and lossless (scripts/compress_records.py; COMPRESS_RECORDS=0 skips
 #      it; a run is compressed only once converted, since the conversion reads the raw records).
 # POSTPROCESS_WORKERS sets the parallelism of both (default: all cores). A failure is logged and counted; the next
 # repetitions still run.
@@ -36,7 +38,7 @@
 set -euo pipefail
 
 if [[ $# -ne 2 ]]; then
-    echo "Usage: [HOURS=<hours>] [MAP=<map>] [APOLLO_CPUS=<cpu-list>] [CONVERT=0] [COMPRESS_RECORDS=0] [POSTPROCESS_WORKERS=<n>] $0 <start_repetition> <number_of_repetitions>" >&2
+    echo "Usage: [HOURS=<hours>] [MAP=<map>] [APOLLO_CPUS=<cpu-list>] [CONVERT=0] [DETECT_VIOLATIONS=0] [COMPRESS_RECORDS=0] [POSTPROCESS_WORKERS=<n>] $0 <start_repetition> <number_of_repetitions>" >&2
     echo "       (the map comes from MAP or config.py: no map argument)" >&2
     exit 1
 fi
@@ -86,8 +88,9 @@ fi
 # Post-processing after each run (see CONVERT and COMPRESS_RECORDS above)
 convert="${CONVERT:-1}"
 compress_records="${COMPRESS_RECORDS:-1}"
-for value in "$convert" "$compress_records"; do
-    [[ "$value" == "0" || "$value" == "1" ]] || { echo "Error: CONVERT and COMPRESS_RECORDS must be 0 or 1" >&2; exit 2; }
+detect_violations="${DETECT_VIOLATIONS:-1}"
+for value in "$convert" "$compress_records" "$detect_violations"; do
+    [[ "$value" == "0" || "$value" == "1" ]] || { echo "Error: CONVERT, DETECT_VIOLATIONS and COMPRESS_RECORDS must be 0 or 1" >&2; exit 2; }
 done
 postprocess_workers="${POSTPROCESS_WORKERS:-$(nproc)}"
 [[ "$postprocess_workers" =~ ^[1-9][0-9]*$ ]] || { echo "Error: POSTPROCESS_WORKERS must be a positive integer" >&2; exit 2; }
@@ -174,6 +177,18 @@ for ((repetition = start_repetition; repetition <= end_repetition; repetition++)
                 echo "[$(date +"%Y-%m-%d %H:%M:%S")] WARNING: the conversion failed (exit ${step_status}); its records stay uncompressed" | tee -a "$log_file"
             fi
         fi
+        if [[ "$detect_violations" == "1" && "$convert" == "1" ]]; then
+            echo "[$(date +"%Y-%m-%d %H:%M:%S")] Detecting the violations of ${experiment_name}" | tee -a "$log_file"
+            set +e
+            env -u PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION "$python_bin" "$repository_root/scripts/apollo_violations.py" "$output_folder" \
+                --workers "$postprocess_workers" 2>&1 | tee -a "$log_file"
+            step_status=${PIPESTATUS[0]}
+            set -e
+            if (( step_status != 0 )); then
+                postprocess_failures=$((postprocess_failures + 1))
+                echo "[$(date +"%Y-%m-%d %H:%M:%S")] WARNING: violation detection failed (exit ${step_status})" | tee -a "$log_file"
+            fi
+        fi
         if [[ "$compress_records" == "1" ]]; then
             echo "[$(date +"%Y-%m-%d %H:%M:%S")] Compressing the records of ${experiment_name}" | tee -a "$log_file"
             set +e
@@ -194,7 +209,7 @@ echo "DoppelTest baseline summary (map ${map}, ${hours}h per run)"
 echo "  Successful runs: ${completed_runs}"
 echo "  Skipped runs:    ${skipped_runs}"
 echo "  Failed runs:     ${failed_runs}"
-echo "  Post-processing failures (conversion, compression): ${postprocess_failures}"
+echo "  Post-processing failures (conversion, violations, compression): ${postprocess_failures}"
 echo "  Planned runs:    ${number_of_repetitions}"
 echo "##################################################################"
 

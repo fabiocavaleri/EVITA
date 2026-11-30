@@ -425,7 +425,9 @@ def violations_plots(data_map: dict, output_folder_path: str, aggregate: bool = 
                     print(f"Warning: File not found for framework '{framework}' in map '{map_name}'. Expected at: {file_path}")
                     continue
 
-                data = load_json_data(file_path, aggregate)
+                # Per run: {"stop_sign": [...], "traffic_light": [...], "speeding": [...]}, per-scenario counts: loaded as
+                # they are (aggregating would reject the per-run dictionaries)
+                data = load_json_data(file_path, False)
 
                 for val in data.values():
                     # Count violation occurrences in the scenario

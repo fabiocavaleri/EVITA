@@ -16,6 +16,9 @@ set -Eeuo pipefail
 # converted map of the HD map Apollo runs (EVITA_DoppelTest/data/converted_maps/<map>/<map>.xml; HD_MAP_PATH in
 # EVITA_DoppelTest/config.py), and the results go to a separate Apollo folder.
 # DELETE_RECORDS=1 (optional, apollo only) deletes each scenario's .record files once its trace is written.
+# DETECT_VIOLATIONS (apollo only; default 1, 0 to skip): after each successful run, scripts/apollo_violations.py
+# detects the traffic-rule violations (stop sign, traffic light, speeding: DoppelTest's oracles, with .venv38) of every
+# usable scenario (scenario_violations.csv; scripts/analysis.py counts them).
 # COMPRESS_RECORDS=1 (optional, apollo only) keeps them, compressed (about 10x, lossless): after each successful run,
 # scripts/compress_records.py turns every scenario's records into records.tar.xz (--decompress restores them).
 #
@@ -112,6 +115,18 @@ if [[ -n "${COMPRESS_RECORDS:-}" ]]; then
     compress_records=1
 fi
 overall_compression_failures=0
+# Violation detection after each Apollo run (see DETECT_VIOLATIONS above), with DoppelTest's environment
+detect_violations=0
+violations_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/apollo_violations.py"
+python38="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/.venv38/bin/python"
+if [[ "$simulator" == "apollo" && "${DETECT_VIOLATIONS:-1}" != "0" ]]; then
+    if [[ ! -x "$python38" || ! -f "$violations_script" ]]; then
+        echo "Error: violation detection needs DoppelTest's environment ($python38) and $violations_script (DETECT_VIOLATIONS=0 skips it)" >&2
+        exit 2
+    fi
+    detect_violations=1
+fi
+overall_violation_failures=0
 
 # Run duration in hours (HOURS, optional; decimals allowed, e.g. HOURS=0.33 for 20 minutes); default 3
 time_budget_hours="${HOURS:-3}"
@@ -248,6 +263,20 @@ for map_path in "${maps_paths[@]}"; do
             completed_runs=$((completed_runs + 1))
             echo "[$(date +"%Y-%m-%d %H:%M:%S")] DONE: ${experiment_name}"
 
+            # The run is over: detect its violations (before compression), with the run's cores (CPUS, or all)
+            if (( detect_violations == 1 )); then
+                echo "[$(date +"%Y-%m-%d %H:%M:%S")] Detecting the violations of ${experiment_name}" | tee -a "$log_file"
+                set +e
+                "${pin[@]}" env -u PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION "$python38" "$violations_script" "$output_folder" \
+                    --workers "${n_threads:-$(nproc)}" 2>&1 | tee -a "$log_file"
+                violation_status=${PIPESTATUS[0]}
+                set -e
+                if (( violation_status != 0 )); then
+                    overall_violation_failures=$((overall_violation_failures + 1))
+                    echo "[$(date +"%Y-%m-%d %H:%M:%S")] WARNING: violation detection failed (exit ${violation_status})" | tee -a "$log_file"
+                fi
+            fi
+
             # The run is over: compress its records with the run's cores (CPUS, or all), before the next repetition
             if (( compress_records == 1 )); then
                 echo "[$(date +"%Y-%m-%d %H:%M:%S")] Compressing the records of ${experiment_name}" | tee -a "$log_file"
@@ -288,10 +317,13 @@ echo "  Analysis failures: ${overall_analysis_failures}"
 if (( compress_records == 1 )); then
     echo "  Compression failures: ${overall_compression_failures}"
 fi
+if (( detect_violations == 1 )); then
+    echo "  Violation detection failures: ${overall_violation_failures}"
+fi
 echo "  Planned runs:      ${total_runs}"
 echo "##################################################################"
 
-if (( overall_failed_runs > 0 || overall_analysis_failures > 0 || overall_compression_failures > 0 )); then
+if (( overall_failed_runs > 0 || overall_analysis_failures > 0 || overall_compression_failures > 0 || overall_violation_failures > 0 )); then
     echo "Finished with errors. Logs saved under: ${log_parent_dir}/" >&2
     exit 1
 fi
