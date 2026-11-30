@@ -626,7 +626,9 @@ def neutral_plan(apollo_plan: ApolloPlan, dt: float, vehicle_ids_by_apollo_id: D
     if len(rows):
         # Extract trajectory timesteps
         times = rows[:, 0]
-        steps = np.arange(math.ceil(times[0] / dt - 1e-9), math.floor(times[-1] / dt + 1e-9) + 1)
+        # From time step 0 only: Apollo stitches each plan onto the previous one, so a plan published right at the
+        # scenario's start has points before it (negative steps, which CommonRoad rejects: time steps are natural numbers)
+        steps = np.arange(max(math.ceil(times[0] / dt - 1e-9), 0), math.floor(times[-1] / dt + 1e-9) + 1)
         
         if len(steps):
             heading = np.interp(steps * dt, times, np.unwrap(rows[:, 3]))
