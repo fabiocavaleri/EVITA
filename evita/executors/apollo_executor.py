@@ -135,7 +135,18 @@ class ApolloScenarioExecution(AbstractScenarioExecutor):
     # ---------- Start of a run ----------
 
     def _environment(self):
-        return dict(os.environ, PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION = "python")
+        """
+        The runner's environment. With EVITA's own Python (.venv310), protobuf's pure-Python implementation, which its newer
+        protobuf needs for DoppelTest's messages. With another Python (EVITA_APOLLO_PYTHON, e.g. DoppelTest's .venv38), that
+        environment's own protobuf, with its fast C++ decoder: the trace export decodes every recorded message, and the
+        pure-Python decoder makes it many times slower (long enough, on slow machines, to hit the runner's timeout)
+        """
+        environment = dict(os.environ)
+        if os.path.realpath(self.python) == os.path.realpath(sys.executable):
+            environment["PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION"] = "python"
+        else:
+            environment.pop("PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION", None)
+        return environment
 
     def _check_setup(self) -> None:
         """

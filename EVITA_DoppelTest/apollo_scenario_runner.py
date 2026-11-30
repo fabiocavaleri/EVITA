@@ -124,6 +124,17 @@ class ScenarioClock(logging.Handler):
 
             self.last = record.created
 
+def protobuf_implementation() -> str:
+    """
+    protobuf's implementation in this process ("python" decodes many times slower than "cpp" / "upb")
+    """
+    try:
+        from google.protobuf.internal import api_implementation
+        return api_implementation.Type()
+    except ImportError:
+        return "unknown"
+
+
 def phase_timings(marks: Dict[str, float], clock: ScenarioClock) -> Dict[str, float]:
     """
     Seconds of each phase of the run, from the marks taken in main and the scenario's ticks:
@@ -206,6 +217,9 @@ def main(args) -> int:
     marks["run"] = time.time()
     runners = runner.run_scenario(generation_name, scenario_name, True)
     marks["ran"] = time.time()
+    # Progress in runner.log: a slow or hanging call shows where it stopped
+    print(f"[runner] scenario run and records saved after {marks['ran'] - marks['run']:.0f} s; exporting the trace "
+          f"(protobuf: {protobuf_implementation()})", file = sys.stderr, flush = True)
 
     # Build the trace from the record files and the scenario description, and write it to the given file
     records_dir = os.path.join(RuntimeConfig.RECORDS_DIR, generation_name, scenario_name)
@@ -216,6 +230,7 @@ def main(args) -> int:
         return EXIT_RECORD_ERROR
     
     marks["exported"] = time.time()
+    print(f"[runner] trace exported in {marks['exported'] - marks['ran']:.0f} s", file = sys.stderr, flush = True)
 
     # Seconds of each phase, for EVITA's task timer (the trace's scenario section)
     trace["scenario"]["timings"] = phase_timings(marks, clock)
