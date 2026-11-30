@@ -210,6 +210,13 @@ def ensure_ready(runners, timeout: float = None, log: Callable[[str], None] = pr
     if late and len(late) < len(runners):
         log("Apollo instances without localization after %.0f s, re-initializing: %s" % (READINESS_TIMEOUT if timeout is None else timeout, ", ".join(_name(r) for r in late)))
         for runner in late:
+            # DoppelTest's re-initialization closes the old bridge connection but never stops its reading thread, which
+            # then loops on the closed socket forever (a non-daemon thread: the process could never exit) and burns a core.
+            # Clearing its flag ends the loop once the socket is closed (not bridge.stop(): its join could block on a socket
+            # that receives nothing)
+            bridge = getattr(getattr(runner, "container", None), "bridge", None)
+            if bridge is not None and hasattr(bridge, "spinning"):
+                bridge.spinning = False
             runner.initialize()
         late = wait_until_ready(runners, timeout, poll)
     if late:

@@ -266,4 +266,9 @@ def run(argv: List[str]) -> int:
         return EXIT_UNEXPECTED_ERROR
 
 if __name__ == "__main__":
-    sys.exit(run(sys.argv[1:]))
+    code = run(sys.argv[1:])
+    # Exit at once, whatever threads DoppelTest left running: its bridge threads are non-daemon and read their sockets in a
+    # loop, so a leftover one would keep the process alive after its work is done (until the executor's timeout)
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(code)

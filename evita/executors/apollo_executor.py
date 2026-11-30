@@ -46,7 +46,7 @@ RUNNER = os.path.join(DOPPELTEST_ROOT, "apollo_scenario_runner.py")
 STARTUP = os.path.join(DOPPELTEST_ROOT, "apollo_runner_startup.py")
 
 # Seconds one run of the runner may take (DoppelTest's 30 s scenario, plus setting the instances up and writing records)
-EXECUTION_TIMEOUT = 600
+EXECUTION_TIMEOUT = 300
 # Retries of a scenario whose run failed or was unhealthy
 RETRIES = 1
 # Apollo's containers are restarted fresh before a retry and after every RESTART_EVERY runs (0: never), long runs degrade Apollo's instances
@@ -279,8 +279,11 @@ class ApolloScenarioExecution(AbstractScenarioExecutor):
             if attempt <= self.retries:
                 self.logger.warning(f"Scenario {generation_id}, attempt {attempt}: {message}. Retrying")
                 self._keep_failed_attempt(folder, attempt)
-                # The retry on fresh containers
-                self._restart_containers(f"before retrying scenario {generation_id}")
+                # After a runner failure (timeout, error, unreadable records), the retry runs on fresh containers. Not after an
+                # unhealthy run (e.g. a vehicle that never moved): DoppelTest resets every container's modules at each
+                # scenario's start anyway, and fresh containers cost minutes
+                if code != EXIT_EXECUTED:
+                    self._restart_containers(f"before retrying scenario {generation_id}")
 
         self.logger.critical(f"Scenario {generation_id}: {message} (after {self.retries + 1} attempts)")
         if execution is not None:

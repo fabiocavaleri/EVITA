@@ -308,7 +308,7 @@ for map_path in "${maps_paths[@]}"; do
 done
 
 echo "##################################################################"
-echo "Overall DoppelTest experiment summary"
+echo "Overall Random experiment summary"
 echo "  Maps processed:    ${#maps_paths[@]}"
 echo "  Successful runs:   ${overall_completed_runs}"
 echo "  Skipped runs:      ${overall_skipped_runs}"
