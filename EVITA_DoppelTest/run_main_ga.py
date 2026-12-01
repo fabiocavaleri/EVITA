@@ -56,6 +56,38 @@ def apollo_map() -> str:
         pass
     return found
 
+# DoppelTest's mut_ad_section: after five failed mutations it puts the original vehicle back ("mutation kept failing,
+# dont mutate") but then does `pass` instead of `break`, so the loop never ends (a run hangs between generations, at
+# 100% CPU, and never reaches its time check). The launcher fixes that one statement as the comment intends; DoppelTest's
+# file is unchanged
+LOOP_BUG = """            # mutation kept failing, dont mutate
+            ind.add_agent(original_adc)
+            pass
+"""
+LOOP_FIX = """            # mutation kept failing, dont mutate
+            ind.add_agent(original_adc)
+            break
+"""
+
+
+def fix_mutation_loop(main_ga_module) -> bool:
+    """
+    Redefine main_ga.mut_ad_section with `break` instead of the never-ending `pass` (in main_ga's own namespace); nothing
+    is changed if the source is not exactly the published one. Whether it was fixed.
+    """
+    import inspect
+    import textwrap
+    try:
+        source = textwrap.dedent(inspect.getsource(main_ga_module.mut_ad_section))
+    except (OSError, TypeError):
+        source = ""
+    if source.count(LOOP_BUG) != 1:
+        print("Warning: DoppelTest's mut_ad_section is not the published one: its endless-loop fix is not applied", file = sys.stderr)
+        return False
+    exec(compile(source.replace(LOOP_BUG, LOOP_FIX), main_ga_module.__file__, "exec"), main_ga_module.__dict__)
+    return True
+
+
 def record_apollo_ids(runner_module) -> None:
     """
     Save each scenario's Apollo ids next to its records (ids_map.json: {Apollo id: container}), for converting the
@@ -155,6 +187,7 @@ def main(argv) -> int:
     record_apollo_ids(runner_module)
 
     import main_ga
+    fix_mutation_loop(main_ga)
     main_ga.main()
 
     # main_ga.py writes its logbook and hall of fame to data/ (overwritten by every run): keep this run's
