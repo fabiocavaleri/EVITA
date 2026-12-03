@@ -15,7 +15,8 @@ Every folder is searched for completed runs: EVITA's (performance.csv) and Doppe
 <run>/<id>/scenario_violations.csv, one row per violation:
     vehicle_id, container, violation (stop_sign | traffic_light | speeding), oracle (DoppelTest's type), object
     (the sign's or signal's id; for speeding, the lane), time_ns, details
-(no row: no violation). The records are read where they are: EVITA's <id>/records/, DoppelTest's
+(no row: no violation). One row per vehicle, kind and object: the traffic signal oracle reports a violation at every
+message while it lasts, so its repeated entries are merged (the first time kept; their number in details). The records are read where they are: EVITA's <id>/records/, DoppelTest's
 Generation_*/Scenario_*/, raw or compressed (records.tar.xz, extracted temporarily). Scenarios with a
 scenario_violations.csv are skipped unless --force. scripts/analysis.py aggregates them (scenario_violations.json).
 """
@@ -130,6 +131,13 @@ def rows_of(result, vehicle_id, container):
     return [vehicle_id, container, kind, oracle, object_id, t, ""]
 
 
+def violation_time(result) -> int:
+    """
+    The time of an oracle's result: ('speed violation', (position, text, t)) or (kind, object, t)
+    """
+    return result[1][2] if result[0] == "speed violation" else result[2]
+
+
 def detect(job):
     """
     One scenario: (scenario, number of violations or None, error message)
@@ -157,8 +165,21 @@ def detect(job):
         ids = vehicle_ids(scenario)
         rows = []
         for container in sorted(by_container):
-            for result in oracle_violations(by_container[container]):
-                rows.append(rows_of(result, ids.get(container, ""), container))
+            # One violation per vehicle, kind and object (traffic light, stop sign, lane): DoppelTest's traffic signal oracle
+            # records one entry per message while the condition holds (a vehicle on the stop line of a red light), as its
+            # violation tracker keeps one per object; the first time is kept, the number of entries goes in the details
+            first = {}
+            for result in sorted(oracle_violations(by_container[container]), key = violation_time):
+                row = rows_of(result, ids.get(container, ""), container)
+                key = (row[2], row[4])
+                if key in first:
+                    first[key][1] += 1
+                else:
+                    first[key] = [row, 1]
+            for row, entries in first.values():
+                if entries > 1:
+                    row[6] = (row[6] + "; " if row[6] else "") + f"{entries} oracle entries"
+                rows.append(row)
         partial = os.path.join(scenario, OUTPUT + ".partial")
         with open(partial, "w", newline = "") as f:
             writer = csv.writer(f)
