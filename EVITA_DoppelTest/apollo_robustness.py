@@ -156,9 +156,21 @@ def pin_container(cpu_text: str, count: int, name: str, log: Callable[[str], Non
 
 # ---------- Dreamview ----------
 
+def _websocket_errors() -> tuple:
+    """
+    The websocket client's errors (a failed handshake, such as HTTP 404 while Dreamview starts), if the client is installed
+    """
+    try:
+        from websocket import WebSocketException
+        return (WebSocketException,)
+    except ImportError:
+        return ()
+
+
 def wait_for_dreamview(dreamview_class, timeout: float = None, poll: float = 2.0) -> None:
     """
-    Make Dreamview's connection wait until Dreamview accepts it (up to timeout seconds) instead of failing at once
+    Make Dreamview's connection wait until Dreamview accepts it (up to timeout seconds) instead of failing at once: a refused
+    connection or a failed websocket handshake (Dreamview's web server up before its websocket) is retried
     """
     if getattr(dreamview_class.__init__, "_waits_for_dreamview", False):
         return
@@ -171,7 +183,9 @@ def wait_for_dreamview(dreamview_class, timeout: float = None, poll: float = 2.0
         while True:
             try:
                 return original(self, *args, **kwargs)
-            except OSError:
+            except (OSError,) + _websocket_errors():
+                # Refused while Dreamview starts, or answered without its websocket yet (e.g. HTTP 404 from its web
+                # server): wait; a port held by another program keeps failing and raises after the timeout
                 if time.time() >= deadline:
                     raise
                 time.sleep(poll)
