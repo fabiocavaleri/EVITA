@@ -270,6 +270,25 @@ def wait_for_modules(runners, timeout: float = None, log: Callable[[str], None] 
         time.sleep(poll)
 
 
+def reinitialize(runner, log: Callable[[str], None] = print, attempts: int = 2, pause: float = 2.0) -> bool:
+    """
+    Re-initialize a late instance (DoppelTest's ApolloRunner.initialize). Its bridge may not be back yet right after the
+    container's reset (a broken pipe or a refused connection): retried once after a pause; if it still fails, logged and
+    left as it is. This step is ours, so it must never end the caller's run: the scenario proceeds, and the health check
+    judges it. Whether the re-initialization succeeded.
+    """
+    for attempt in range(1, attempts + 1):
+        try:
+            runner.initialize()
+            return True
+        except Exception as exc:                      # BrokenPipeError, ConnectionError, socket errors, ...
+            if attempt < attempts:
+                time.sleep(pause)
+            else:
+                log(f"Re-initializing {_name(runner)} failed ({type(exc).__name__}: {exc}); the scenario proceeds")
+    return False
+
+
 def ensure_ready(runners, timeout: float = None, log: Callable[[str], None] = print, poll: float = POLL_SECONDS) -> list:
     """
     Wait until every instance publishes localization. If some are ready and others are not, the late ones are
@@ -289,7 +308,7 @@ def ensure_ready(runners, timeout: float = None, log: Callable[[str], None] = pr
             bridge = getattr(getattr(runner, "container", None), "bridge", None)
             if bridge is not None and hasattr(bridge, "spinning"):
                 bridge.spinning = False
-            runner.initialize()
+            reinitialize(runner, log)
         late = wait_until_ready(runners, timeout, poll)
     if late:
         log("Apollo instances without localization before the scenario (it proceeds): " + ", ".join(_name(r) for r in late))

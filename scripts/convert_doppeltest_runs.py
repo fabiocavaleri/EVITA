@@ -268,7 +268,9 @@ def clear_conversion(run):
         if os.path.exists(os.path.join(run, name)):
             os.remove(os.path.join(run, name))
 
-# Per process: the HD map (DoppelTest's map parser), the converted map, the configuration and EVITA's validator
+# Per process: the HD map (DoppelTest's map parser), the converted map, the configuration and EVITA's validator, without
+# the two conventions of EVITA's own generator (start away from entry edges, goals at the exits): DoppelTest's scenarios
+# are judged by the rules of a valid Apollo test, not by how EVITA generates
 _WORKER = {}
 
 def init_worker(map_file):
@@ -278,7 +280,7 @@ def init_worker(map_file):
     logging.basicConfig(level = logging.ERROR)
     MapParser(HD_MAP_PATH)
     config = simulators.generation_configuration(simulators.get_simulator(simulators.APOLLO))
-    _WORKER.update(map_file = map_file, map_data = ApolloMapData.load(map_file), config = config, validator = ScenarioValidator(ValidationConfig(), config, apollo = True))
+    _WORKER.update(map_file = map_file, map_data = ApolloMapData.load(map_file), config = config, validator = ScenarioValidator(ValidationConfig(), config, apollo = True, generator_conventions = False))
 
 def convert_scenario(job):
     """
