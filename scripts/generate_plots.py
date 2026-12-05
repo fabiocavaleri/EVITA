@@ -897,6 +897,7 @@ def agents_number_plots(vehicles_data_map: dict, valid_data_map: dict, output_fo
             palette = framework_palette(frameworks),
             dodge = True,
             errorbar = None,
+            width = 0.9,
             ax = ax
         )
 
