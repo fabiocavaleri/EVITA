@@ -82,10 +82,11 @@ def subfolders(path: str):
 
 def accumulate_map(diff_long_index, diff_lat_index, rows: int, cols: int) -> np.ndarray:
     """
-    Interaction map (counts per cell) from the cell indices of interactions.
+    Interaction map (counts per cell) from the cell indices of interactions; interactions with no cell (missing index, Apollo) are skipped.
     """
+    indices = pd.DataFrame({'long': diff_long_index, 'lat': diff_lat_index}).dropna()
     interaction_map = np.zeros((rows, cols), dtype = np.int64)
-    np.add.at(interaction_map, (np.asarray(diff_long_index, dtype = int), np.asarray(diff_lat_index, dtype = int)), 1)
+    np.add.at(interaction_map, (indices['long'].to_numpy(dtype = int), indices['lat'].to_numpy(dtype = int)), 1)
 
     return interaction_map
 
@@ -136,8 +137,16 @@ def extract_scenario(task):
 
     # Extract scenario interactions and collisions, and compute the interaction map indices of the interactions
     interactions = criticality_df[criticality_df['is_interacting'] == 1.0].copy()
-    interactions['interaction_map_index_long'] = np.digitize(interactions['diff_long'].to_numpy(dtype = float), long_bins)
-    interactions['interaction_map_index_lat'] = np.digitize(interactions['diff_lat'].to_numpy(dtype = float), lat_bins)
+
+    # Apollo stores 'None' when an interaction has no position difference: count it as an interaction, but with no map cell
+    for column in ['diff_long', 'diff_lat']:
+        interactions[column] = pd.to_numeric(interactions[column], errors = 'coerce')
+
+    has_cell = interactions['diff_long'].notna() & interactions['diff_lat'].notna()
+    interactions['interaction_map_index_long'] = pd.Series(pd.NA, index = interactions.index, dtype = 'Int64')
+    interactions['interaction_map_index_lat'] = pd.Series(pd.NA, index = interactions.index, dtype = 'Int64')
+    interactions.loc[has_cell, 'interaction_map_index_long'] = np.digitize(interactions.loc[has_cell, 'diff_long'].to_numpy(dtype = float), long_bins)
+    interactions.loc[has_cell, 'interaction_map_index_lat'] = np.digitize(interactions.loc[has_cell, 'diff_lat'].to_numpy(dtype = float), lat_bins)
 
     collisions = criticality_df[criticality_df['has_collided'] == 1.0][COLLISIONS_COLUMNS]
 
