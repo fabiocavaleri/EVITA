@@ -1,0 +1,20 @@
+{
+    "borregas_ave": {
+        "3-Goals": {
+            "Mean": 3.48,
+            "Median": 3
+        },
+        "TotalInts-UniqueInts": {
+            "Mean": 4.16,
+            "Median": 4
+        },
+        "TotalInts": {
+            "Mean": 4.47,
+            "Median": 5
+        },
+        "UniqueInts": {
+            "Mean": 3.57,
+            "Median": 4
+        }
+    }
+}

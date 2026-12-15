@@ -1,0 +1,630 @@
+{
+    "interactions": {
+        "aggregated_experiments_plots": {
+            "borregas_ave": {
+                "DoppelTest_EVITA": [
+                    0.25,
+                    "large",
+                    0.064
+                ],
+                "DoppelTest_Random": [
+                    0.9,
+                    "large",
+                    0.003
+                ],
+                "DoppelTest_TIAV": [
+                    0.88,
+                    "large",
+                    0.005
+                ],
+                "EVITA_Random": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.99,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.2,
+                    "large",
+                    0.026
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "borregas_ave": {
+                "DoppelTest_EVITA": [
+                    0.6053096255847706,
+                    "small",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.9090201829392195,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.8492992636061529,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.8431589831638668,
+                    "large",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.7402935895076088,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.3167115537908007,
+                    "medium",
+                    0.0
+                ]
+            }
+        }
+    },
+    "unique_interactions": {
+        "aggregated_experiments_plots": {
+            "borregas_ave": {
+                "DoppelTest_EVITA": [
+                    0.27,
+                    "medium",
+                    0.088
+                ],
+                "DoppelTest_Random": [
+                    0.535,
+                    "negligible",
+                    0.819
+                ],
+                "DoppelTest_TIAV": [
+                    0.83,
+                    "large",
+                    0.014
+                ],
+                "EVITA_Random": [
+                    0.785,
+                    "large",
+                    0.032
+                ],
+                "EVITA_TIAV": [
+                    0.955,
+                    "large",
+                    0.001
+                ],
+                "Random_TIAV": [
+                    0.89,
+                    "large",
+                    0.003
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "borregas_ave": {
+                "DoppelTest_EVITA": [
+                    0.5859293653198113,
+                    "small",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.8937473565663985,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.8351940486193169,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.8366067483947083,
+                    "large",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.7436781558692516,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.33225295698638296,
+                    "medium",
+                    0.0
+                ]
+            }
+        }
+    },
+    "collisions": {
+        "aggregated_experiments_plots": {
+            "borregas_ave": {
+                "DoppelTest_EVITA": [
+                    0.31,
+                    "medium",
+                    0.156
+                ],
+                "DoppelTest_Random": [
+                    0.325,
+                    "medium",
+                    0.195
+                ],
+                "DoppelTest_TIAV": [
+                    0.485,
+                    "negligible",
+                    0.938
+                ],
+                "EVITA_Random": [
+                    0.595,
+                    "small",
+                    0.494
+                ],
+                "EVITA_TIAV": [
+                    0.715,
+                    "medium",
+                    0.109
+                ],
+                "Random_TIAV": [
+                    0.71,
+                    "medium",
+                    0.118
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "borregas_ave": {
+                "DoppelTest_EVITA": [
+                    0.4964861412838364,
+                    "negligible",
+                    0.007
+                ],
+                "DoppelTest_Random": [
+                    0.5047064596788083,
+                    "negligible",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.5062229052352601,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.5082149774284731,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.5097297020980021,
+                    "negligible",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.5015164455564518,
+                    "negligible",
+                    0.035
+                ]
+            }
+        }
+    },
+    "unique_collisions": {
+        "aggregated_experiments_plots": {
+            "borregas_ave": {
+                "DoppelTest_EVITA": [
+                    0.295,
+                    "medium",
+                    0.125
+                ],
+                "DoppelTest_Random": [
+                    0.29,
+                    "medium",
+                    0.119
+                ],
+                "DoppelTest_TIAV": [
+                    0.525,
+                    "negligible",
+                    0.877
+                ],
+                "EVITA_Random": [
+                    0.57,
+                    "negligible",
+                    0.623
+                ],
+                "EVITA_TIAV": [
+                    0.765,
+                    "large",
+                    0.047
+                ],
+                "Random_TIAV": [
+                    0.85,
+                    "large",
+                    0.009
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "borregas_ave": {
+                "DoppelTest_EVITA": [
+                    0.49649948635997504,
+                    "negligible",
+                    0.007
+                ],
+                "DoppelTest_Random": [
+                    0.5047237310904736,
+                    "negligible",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.506238947928106,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.5082314467053244,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.509746733789326,
+                    "negligible",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.5015186898150821,
+                    "negligible",
+                    0.035
+                ]
+            }
+        }
+    },
+    "stop_sign_violations": {
+        "aggregated_experiments_plots": {
+            "borregas_ave": {
+                "DoppelTest_EVITA": [
+                    0.34,
+                    "small",
+                    0.241
+                ],
+                "DoppelTest_Random": [
+                    0.655,
+                    "small",
+                    0.256
+                ],
+                "DoppelTest_TIAV": [
+                    0.895,
+                    "large",
+                    0.002
+                ],
+                "EVITA_Random": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.93,
+                    "large",
+                    0.001
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "borregas_ave": {
+                "DoppelTest_EVITA": [
+                    0.5072829541306791,
+                    "negligible",
+                    0.002
+                ],
+                "DoppelTest_Random": [
+                    0.5400380286053017,
+                    "negligible",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.5431319256225987,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.5327649081585669,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.5358610646748831,
+                    "negligible",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.5031021411281158,
+                    "negligible",
+                    0.0
+                ]
+            }
+        }
+    },
+    "traffic_light_violations": {
+        "aggregated_experiments_plots": {
+            "borregas_ave": {
+                "DoppelTest_EVITA": [
+                    0.27,
+                    "medium",
+                    0.083
+                ],
+                "DoppelTest_Random": [
+                    0.2,
+                    "large",
+                    0.025
+                ],
+                "DoppelTest_TIAV": [
+                    0.35,
+                    "small",
+                    0.263
+                ],
+                "EVITA_Random": [
+                    0.2,
+                    "large",
+                    0.025
+                ],
+                "EVITA_TIAV": [
+                    0.645,
+                    "small",
+                    0.286
+                ],
+                "Random_TIAV": [
+                    0.7,
+                    "medium",
+                    0.139
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "borregas_ave": {
+                "DoppelTest_EVITA": [
+                    0.5003673288754101,
+                    "negligible",
+                    0.723
+                ],
+                "DoppelTest_Random": [
+                    0.49418319143013373,
+                    "negligible",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.459942739440747,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.4938159142111539,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.45957541056533685,
+                    "negligible",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.4657651811508972,
+                    "negligible",
+                    0.0
+                ]
+            }
+        }
+    },
+    "speeding_violations": {
+        "aggregated_experiments_plots": {
+            "borregas_ave": {
+                "DoppelTest_EVITA": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "DoppelTest_Random": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "EVITA_Random": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "EVITA_TIAV": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "Random_TIAV": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "borregas_ave": {
+                "DoppelTest_EVITA": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "DoppelTest_Random": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "EVITA_Random": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "EVITA_TIAV": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "Random_TIAV": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ]
+            }
+        }
+    },
+    "generation_statistics": {
+        "generated": {
+            "borregas_ave": {
+                "DoppelTest_EVITA": [
+                    0.04,
+                    "large",
+                    0.001
+                ],
+                "DoppelTest_Random": [
+                    0.805,
+                    "large",
+                    0.023
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.12,
+                    "large",
+                    0.005
+                ],
+                "Random_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ]
+            }
+        },
+        "valid": {
+            "borregas_ave": {
+                "DoppelTest_EVITA": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.2,
+                    "large",
+                    0.026
+                ],
+                "DoppelTest_TIAV": [
+                    0.21,
+                    "large",
+                    0.031
+                ],
+                "EVITA_Random": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.92,
+                    "large",
+                    0.002
+                ],
+                "Random_TIAV": [
+                    0.35,
+                    "small",
+                    0.273
+                ]
+            }
+        },
+        "invalid": {
+            "borregas_ave": {
+                "DoppelTest_EVITA": [
+                    0.83,
+                    "large",
+                    0.014
+                ],
+                "DoppelTest_Random": [
+                    0.7,
+                    "medium",
+                    0.14
+                ],
+                "DoppelTest_TIAV": [
+                    0.34,
+                    "small",
+                    0.241
+                ],
+                "EVITA_Random": [
+                    0.07,
+                    "large",
+                    0.001
+                ],
+                "EVITA_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ]
+            }
+        },
+        "skipped": {
+            "borregas_ave": {
+                "DoppelTest_EVITA": [
+                    0.05,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "EVITA_Random": [
+                    0.95,
+                    "large",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.95,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ]
+            }
+        }
+    }
+}

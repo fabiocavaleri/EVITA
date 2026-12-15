@@ -1,0 +1,243 @@
+experiment,metric,plot_type,network,A,B,A12,magnitude,p_raw,p_holm,family_size,sig_raw,sig_holm
+Ablation-Study/Apollo,interactions,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts-UniqueInts,0.18,large,0.017,0.034,3,True,True
+Ablation-Study/Apollo,interactions,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts,0.02,large,0.0,0.0,3,True,True
+Ablation-Study/Apollo,interactions,aggregated_experiments_plots,borregas_ave,3-Goals,UniqueInts,0.81,large,0.021,0.034,3,True,True
+Ablation-Study/Apollo,unique_interactions,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts-UniqueInts,0.285,medium,0.11,0.22,3,False,False
+Ablation-Study/Apollo,unique_interactions,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts,0.075,large,0.001,0.003,3,True,True
+Ablation-Study/Apollo,unique_interactions,aggregated_experiments_plots,borregas_ave,3-Goals,UniqueInts,0.48,negligible,0.909,0.909,3,False,False
+Ablation-Study/Apollo,collisions,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts-UniqueInts,0.465,negligible,0.79,0.912,3,False,False
+Ablation-Study/Apollo,collisions,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts,0.365,small,0.282,0.8459999999999999,3,False,False
+Ablation-Study/Apollo,collisions,aggregated_experiments_plots,borregas_ave,3-Goals,UniqueInts,0.58,small,0.456,0.912,3,False,False
+Ablation-Study/Apollo,unique_collisions,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts-UniqueInts,0.48,negligible,0.894,0.96,3,False,False
+Ablation-Study/Apollo,unique_collisions,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts,0.375,small,0.32,0.96,3,False,False
+Ablation-Study/Apollo,unique_collisions,aggregated_experiments_plots,borregas_ave,3-Goals,UniqueInts,0.58,small,0.456,0.96,3,False,False
+Ablation-Study/Apollo,stop_sign_violations,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts-UniqueInts,0.41,small,0.518,0.848,3,False,False
+Ablation-Study/Apollo,stop_sign_violations,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts,0.23,large,0.044,0.132,3,True,False
+Ablation-Study/Apollo,stop_sign_violations,aggregated_experiments_plots,borregas_ave,3-Goals,UniqueInts,0.39,small,0.424,0.848,3,False,False
+Ablation-Study/Apollo,traffic_light_violations,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts-UniqueInts,0.725,medium,0.089,0.178,3,False,False
+Ablation-Study/Apollo,traffic_light_violations,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts,0.69,medium,0.152,0.178,3,False,False
+Ablation-Study/Apollo,traffic_light_violations,aggregated_experiments_plots,borregas_ave,3-Goals,UniqueInts,0.77,large,0.04,0.12,3,True,False
+Ablation-Study/Apollo,speeding_violations,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts-UniqueInts,0.5,negligible,1.0,1.0,3,False,False
+Ablation-Study/Apollo,speeding_violations,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts,0.5,negligible,1.0,1.0,3,False,False
+Ablation-Study/Apollo,speeding_violations,aggregated_experiments_plots,borregas_ave,3-Goals,UniqueInts,0.5,negligible,1.0,1.0,3,False,False
+Ablation-Study/Apollo,generation_generated,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts-UniqueInts,1.0,large,0.0,0.0,3,True,True
+Ablation-Study/Apollo,generation_generated,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts,1.0,large,0.0,0.0,3,True,True
+Ablation-Study/Apollo,generation_generated,aggregated_experiments_plots,borregas_ave,3-Goals,UniqueInts,0.83,large,0.009,0.009,3,True,True
+Ablation-Study/Apollo,generation_valid,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts-UniqueInts,1.0,large,0.0,0.0,3,True,True
+Ablation-Study/Apollo,generation_valid,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts,0.995,large,0.0,0.0,3,True,True
+Ablation-Study/Apollo,generation_valid,aggregated_experiments_plots,borregas_ave,3-Goals,UniqueInts,0.845,large,0.01,0.01,3,True,True
+Ablation-Study/Apollo,generation_invalid,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts-UniqueInts,0.81,large,0.02,0.04,3,True,True
+Ablation-Study/Apollo,generation_invalid,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts,0.86,large,0.007,0.021,3,True,True
+Ablation-Study/Apollo,generation_invalid,aggregated_experiments_plots,borregas_ave,3-Goals,UniqueInts,0.63,small,0.343,0.343,3,False,False
+Ablation-Study/Apollo,generation_skipped,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts-UniqueInts,0.61,small,0.421,1.0,3,False,False
+Ablation-Study/Apollo,generation_skipped,aggregated_experiments_plots,borregas_ave,3-Goals,TotalInts,0.58,small,0.567,1.0,3,False,False
+Ablation-Study/Apollo,generation_skipped,aggregated_experiments_plots,borregas_ave,3-Goals,UniqueInts,0.515,negligible,0.939,1.0,3,False,False
+Ablation-Study/Frenetix,interactions,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,TotalInts,0.92,large,0.002,0.004,3,True,True
+Ablation-Study/Frenetix,interactions,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,TotalInts-UniqueInts,0.58,small,0.571,0.571,3,False,False
+Ablation-Study/Frenetix,interactions,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,UniqueInts,1.0,large,0.0,0.0,3,True,True
+Ablation-Study/Frenetix,unique_interactions,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,TotalInts,0.87,large,0.006,0.012,3,True,True
+Ablation-Study/Frenetix,unique_interactions,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,TotalInts-UniqueInts,0.775,large,0.04,0.04,3,True,True
+Ablation-Study/Frenetix,unique_interactions,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,UniqueInts,0.9,large,0.003,0.009000000000000001,3,True,True
+Ablation-Study/Frenetix,collisions,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,TotalInts,0.725,medium,0.095,0.19,3,False,False
+Ablation-Study/Frenetix,collisions,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,TotalInts-UniqueInts,0.68,medium,0.184,0.19,3,False,False
+Ablation-Study/Frenetix,collisions,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,UniqueInts,0.85,large,0.009,0.026999999999999996,3,True,True
+Ablation-Study/Frenetix,unique_collisions,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,TotalInts,0.71,medium,0.12,0.24,3,False,False
+Ablation-Study/Frenetix,unique_collisions,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,TotalInts-UniqueInts,0.695,medium,0.15,0.24,3,False,False
+Ablation-Study/Frenetix,unique_collisions,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,UniqueInts,0.845,large,0.01,0.03,3,True,True
+Ablation-Study/Frenetix,generation_generated,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,TotalInts,1.0,large,0.0,0.0,3,True,True
+Ablation-Study/Frenetix,generation_generated,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,TotalInts-UniqueInts,0.93,large,0.001,0.002,3,True,True
+Ablation-Study/Frenetix,generation_generated,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,UniqueInts,0.53,negligible,0.849,0.849,3,False,False
+Ablation-Study/Frenetix,generation_valid,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,TotalInts,1.0,large,0.0,0.0,3,True,True
+Ablation-Study/Frenetix,generation_valid,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,TotalInts-UniqueInts,0.94,large,0.001,0.002,3,True,True
+Ablation-Study/Frenetix,generation_valid,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,UniqueInts,0.525,negligible,0.88,0.88,3,False,False
+Ablation-Study/Frenetix,generation_invalid,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,TotalInts,0.45,negligible,0.368,1.0,3,False,False
+Ablation-Study/Frenetix,generation_invalid,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,TotalInts-UniqueInts,0.5,negligible,1.0,1.0,3,False,False
+Ablation-Study/Frenetix,generation_invalid,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,UniqueInts,0.45,negligible,0.368,1.0,3,False,False
+Ablation-Study/Frenetix,generation_skipped,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,TotalInts,0.48,negligible,0.909,1.0,3,False,False
+Ablation-Study/Frenetix,generation_skipped,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,TotalInts-UniqueInts,0.39,small,0.424,1.0,3,False,False
+Ablation-Study/Frenetix,generation_skipped,aggregated_experiments_plots,USA_US101-15_2_T-1,3-Goals,UniqueInts,0.45,negligible,0.732,1.0,3,False,False
+Main-Experiments/Apollo,interactions,aggregated_experiments_plots,borregas_ave,DoppelTest,EVITA,0.25,large,0.064,0.064,3,False,False
+Main-Experiments/Apollo,interactions,aggregated_experiments_plots,borregas_ave,EVITA,Random,1.0,large,0.0,0.0,3,True,True
+Main-Experiments/Apollo,interactions,aggregated_experiments_plots,borregas_ave,EVITA,TIAV,0.99,large,0.0,0.0,3,True,True
+Main-Experiments/Apollo,unique_interactions,aggregated_experiments_plots,borregas_ave,DoppelTest,EVITA,0.27,medium,0.088,0.088,3,False,False
+Main-Experiments/Apollo,unique_interactions,aggregated_experiments_plots,borregas_ave,EVITA,Random,0.785,large,0.032,0.064,3,True,False
+Main-Experiments/Apollo,unique_interactions,aggregated_experiments_plots,borregas_ave,EVITA,TIAV,0.955,large,0.001,0.003,3,True,True
+Main-Experiments/Apollo,collisions,aggregated_experiments_plots,borregas_ave,DoppelTest,EVITA,0.31,medium,0.156,0.327,3,False,False
+Main-Experiments/Apollo,collisions,aggregated_experiments_plots,borregas_ave,EVITA,Random,0.595,small,0.494,0.494,3,False,False
+Main-Experiments/Apollo,collisions,aggregated_experiments_plots,borregas_ave,EVITA,TIAV,0.715,medium,0.109,0.327,3,False,False
+Main-Experiments/Apollo,unique_collisions,aggregated_experiments_plots,borregas_ave,DoppelTest,EVITA,0.295,medium,0.125,0.25,3,False,False
+Main-Experiments/Apollo,unique_collisions,aggregated_experiments_plots,borregas_ave,EVITA,Random,0.57,negligible,0.623,0.623,3,False,False
+Main-Experiments/Apollo,unique_collisions,aggregated_experiments_plots,borregas_ave,EVITA,TIAV,0.765,large,0.047,0.14100000000000001,3,True,False
+Main-Experiments/Apollo,stop_sign_violations,aggregated_experiments_plots,borregas_ave,DoppelTest,EVITA,0.34,small,0.241,0.241,3,False,False
+Main-Experiments/Apollo,stop_sign_violations,aggregated_experiments_plots,borregas_ave,EVITA,Random,1.0,large,0.0,0.0,3,True,True
+Main-Experiments/Apollo,stop_sign_violations,aggregated_experiments_plots,borregas_ave,EVITA,TIAV,1.0,large,0.0,0.0,3,True,True
+Main-Experiments/Apollo,traffic_light_violations,aggregated_experiments_plots,borregas_ave,DoppelTest,EVITA,0.27,medium,0.083,0.166,3,False,False
+Main-Experiments/Apollo,traffic_light_violations,aggregated_experiments_plots,borregas_ave,EVITA,Random,0.2,large,0.025,0.07500000000000001,3,True,False
+Main-Experiments/Apollo,traffic_light_violations,aggregated_experiments_plots,borregas_ave,EVITA,TIAV,0.645,small,0.286,0.286,3,False,False
+Main-Experiments/Apollo,speeding_violations,aggregated_experiments_plots,borregas_ave,DoppelTest,EVITA,0.5,negligible,1.0,1.0,3,False,False
+Main-Experiments/Apollo,speeding_violations,aggregated_experiments_plots,borregas_ave,EVITA,Random,0.5,negligible,1.0,1.0,3,False,False
+Main-Experiments/Apollo,speeding_violations,aggregated_experiments_plots,borregas_ave,EVITA,TIAV,0.5,negligible,1.0,1.0,3,False,False
+Main-Experiments/Apollo,generation_generated,aggregated_experiments_plots,borregas_ave,DoppelTest,EVITA,0.04,large,0.001,0.002,3,True,True
+Main-Experiments/Apollo,generation_generated,aggregated_experiments_plots,borregas_ave,EVITA,Random,1.0,large,0.0,0.0,3,True,True
+Main-Experiments/Apollo,generation_generated,aggregated_experiments_plots,borregas_ave,EVITA,TIAV,0.12,large,0.005,0.005,3,True,True
+Main-Experiments/Apollo,generation_valid,aggregated_experiments_plots,borregas_ave,DoppelTest,EVITA,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Apollo,generation_valid,aggregated_experiments_plots,borregas_ave,EVITA,Random,1.0,large,0.0,0.0,3,True,True
+Main-Experiments/Apollo,generation_valid,aggregated_experiments_plots,borregas_ave,EVITA,TIAV,0.92,large,0.002,0.002,3,True,True
+Main-Experiments/Apollo,generation_invalid,aggregated_experiments_plots,borregas_ave,DoppelTest,EVITA,0.83,large,0.014,0.014,3,True,True
+Main-Experiments/Apollo,generation_invalid,aggregated_experiments_plots,borregas_ave,EVITA,Random,0.07,large,0.001,0.002,3,True,True
+Main-Experiments/Apollo,generation_invalid,aggregated_experiments_plots,borregas_ave,EVITA,TIAV,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Apollo,generation_skipped,aggregated_experiments_plots,borregas_ave,DoppelTest,EVITA,0.05,large,0.0,0.0,3,True,True
+Main-Experiments/Apollo,generation_skipped,aggregated_experiments_plots,borregas_ave,EVITA,Random,0.95,large,0.0,0.0,3,True,True
+Main-Experiments/Apollo,generation_skipped,aggregated_experiments_plots,borregas_ave,EVITA,TIAV,0.95,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,interactions,aggregated_experiments_plots,USA_US101-15_2_T-1,DoppelTest,EVITA,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,interactions,aggregated_experiments_plots,USA_US101-15_2_T-1,EVITA,Random,1.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,interactions,aggregated_experiments_plots,USA_US101-15_2_T-1,EVITA,TIAV,0.83,large,0.014,0.014,3,True,True
+Main-Experiments/Frenetix,interactions,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,DoppelTest,EVITA,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,interactions,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,EVITA,Random,0.97,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,interactions,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,EVITA,TIAV,0.91,large,0.002,0.002,3,True,True
+Main-Experiments/Frenetix,interactions,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,DoppelTest,EVITA,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,interactions,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,EVITA,Random,0.66,small,0.241,0.424,3,False,False
+Main-Experiments/Frenetix,interactions,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,EVITA,TIAV,0.33,medium,0.212,0.424,3,False,False
+Main-Experiments/Frenetix,interactions,aggregated_experiments_plots,USA_US101-23_1_T-1,DoppelTest,EVITA,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,interactions,aggregated_experiments_plots,USA_US101-23_1_T-1,EVITA,Random,1.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,interactions,aggregated_experiments_plots,USA_US101-23_1_T-1,EVITA,TIAV,1.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,interactions,aggregated_experiments_plots,USA_US101-9_1_T-1,DoppelTest,EVITA,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,interactions,aggregated_experiments_plots,USA_US101-9_1_T-1,EVITA,Random,1.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,interactions,aggregated_experiments_plots,USA_US101-9_1_T-1,EVITA,TIAV,0.87,large,0.006,0.006,3,True,True
+Main-Experiments/Frenetix,unique_interactions,aggregated_experiments_plots,USA_US101-15_2_T-1,DoppelTest,EVITA,0.185,large,0.019,0.038,3,True,True
+Main-Experiments/Frenetix,unique_interactions,aggregated_experiments_plots,USA_US101-15_2_T-1,EVITA,Random,0.91,large,0.002,0.006,3,True,True
+Main-Experiments/Frenetix,unique_interactions,aggregated_experiments_plots,USA_US101-15_2_T-1,EVITA,TIAV,0.33,medium,0.21,0.21,3,False,False
+Main-Experiments/Frenetix,unique_interactions,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,DoppelTest,EVITA,0.01,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,unique_interactions,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,EVITA,Random,0.265,medium,0.08,0.16,3,False,False
+Main-Experiments/Frenetix,unique_interactions,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,EVITA,TIAV,0.44,negligible,0.677,0.677,3,False,False
+Main-Experiments/Frenetix,unique_interactions,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,DoppelTest,EVITA,0.02,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,unique_interactions,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,EVITA,Random,0.295,medium,0.129,0.129,3,False,False
+Main-Experiments/Frenetix,unique_interactions,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,EVITA,TIAV,0.185,large,0.019,0.038,3,True,True
+Main-Experiments/Frenetix,unique_interactions,aggregated_experiments_plots,USA_US101-23_1_T-1,DoppelTest,EVITA,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,unique_interactions,aggregated_experiments_plots,USA_US101-23_1_T-1,EVITA,Random,0.425,small,0.596,1.0,3,False,False
+Main-Experiments/Frenetix,unique_interactions,aggregated_experiments_plots,USA_US101-23_1_T-1,EVITA,TIAV,0.545,negligible,0.762,1.0,3,False,False
+Main-Experiments/Frenetix,unique_interactions,aggregated_experiments_plots,USA_US101-9_1_T-1,DoppelTest,EVITA,0.06,large,0.001,0.002,3,True,True
+Main-Experiments/Frenetix,unique_interactions,aggregated_experiments_plots,USA_US101-9_1_T-1,EVITA,Random,0.79,large,0.031,0.031,3,True,True
+Main-Experiments/Frenetix,unique_interactions,aggregated_experiments_plots,USA_US101-9_1_T-1,EVITA,TIAV,0.01,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,collisions,aggregated_experiments_plots,USA_US101-15_2_T-1,DoppelTest,EVITA,0.58,small,0.57,0.57,3,False,False
+Main-Experiments/Frenetix,collisions,aggregated_experiments_plots,USA_US101-15_2_T-1,EVITA,Random,0.995,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,collisions,aggregated_experiments_plots,USA_US101-15_2_T-1,EVITA,TIAV,0.045,large,0.001,0.002,3,True,True
+Main-Experiments/Frenetix,collisions,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,DoppelTest,EVITA,0.615,small,0.405,0.81,3,False,False
+Main-Experiments/Frenetix,collisions,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,EVITA,Random,0.4,small,0.472,0.81,3,False,False
+Main-Experiments/Frenetix,collisions,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,EVITA,TIAV,0.255,large,0.069,0.20700000000000002,3,False,False
+Main-Experiments/Frenetix,collisions,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,DoppelTest,EVITA,0.91,large,0.002,0.006,3,True,True
+Main-Experiments/Frenetix,collisions,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,EVITA,Random,0.255,large,0.069,0.069,3,False,False
+Main-Experiments/Frenetix,collisions,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,EVITA,TIAV,0.08,large,0.002,0.006,3,True,True
+Main-Experiments/Frenetix,collisions,aggregated_experiments_plots,USA_US101-23_1_T-1,DoppelTest,EVITA,0.735,medium,0.082,0.164,3,False,False
+Main-Experiments/Frenetix,collisions,aggregated_experiments_plots,USA_US101-23_1_T-1,EVITA,Random,0.64,small,0.306,0.306,3,False,False
+Main-Experiments/Frenetix,collisions,aggregated_experiments_plots,USA_US101-23_1_T-1,EVITA,TIAV,0.14,large,0.007,0.021,3,True,True
+Main-Experiments/Frenetix,collisions,aggregated_experiments_plots,USA_US101-9_1_T-1,DoppelTest,EVITA,0.56,negligible,0.677,0.677,3,False,False
+Main-Experiments/Frenetix,collisions,aggregated_experiments_plots,USA_US101-9_1_T-1,EVITA,Random,0.92,large,0.001,0.002,3,True,True
+Main-Experiments/Frenetix,collisions,aggregated_experiments_plots,USA_US101-9_1_T-1,EVITA,TIAV,0.025,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,unique_collisions,aggregated_experiments_plots,USA_US101-15_2_T-1,DoppelTest,EVITA,0.385,small,0.405,0.405,3,False,False
+Main-Experiments/Frenetix,unique_collisions,aggregated_experiments_plots,USA_US101-15_2_T-1,EVITA,Random,1.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,unique_collisions,aggregated_experiments_plots,USA_US101-15_2_T-1,EVITA,TIAV,0.07,large,0.001,0.002,3,True,True
+Main-Experiments/Frenetix,unique_collisions,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,DoppelTest,EVITA,0.55,negligible,0.732,0.732,3,False,False
+Main-Experiments/Frenetix,unique_collisions,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,EVITA,Random,0.365,small,0.319,0.638,3,False,False
+Main-Experiments/Frenetix,unique_collisions,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,EVITA,TIAV,0.13,large,0.006,0.018000000000000002,3,True,True
+Main-Experiments/Frenetix,unique_collisions,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,DoppelTest,EVITA,0.47,negligible,0.849,0.849,3,False,False
+Main-Experiments/Frenetix,unique_collisions,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,EVITA,Random,0.26,large,0.074,0.148,3,False,False
+Main-Experiments/Frenetix,unique_collisions,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,EVITA,TIAV,0.02,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,unique_collisions,aggregated_experiments_plots,USA_US101-23_1_T-1,DoppelTest,EVITA,0.375,small,0.362,0.502,3,False,False
+Main-Experiments/Frenetix,unique_collisions,aggregated_experiments_plots,USA_US101-23_1_T-1,EVITA,Random,0.655,small,0.251,0.502,3,False,False
+Main-Experiments/Frenetix,unique_collisions,aggregated_experiments_plots,USA_US101-23_1_T-1,EVITA,TIAV,0.1,large,0.003,0.009000000000000001,3,True,True
+Main-Experiments/Frenetix,unique_collisions,aggregated_experiments_plots,USA_US101-9_1_T-1,DoppelTest,EVITA,0.295,medium,0.129,0.129,3,False,False
+Main-Experiments/Frenetix,unique_collisions,aggregated_experiments_plots,USA_US101-9_1_T-1,EVITA,Random,0.92,large,0.001,0.002,3,True,True
+Main-Experiments/Frenetix,unique_collisions,aggregated_experiments_plots,USA_US101-9_1_T-1,EVITA,TIAV,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_generated,aggregated_experiments_plots,USA_US101-15_2_T-1,DoppelTest,EVITA,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_generated,aggregated_experiments_plots,USA_US101-15_2_T-1,EVITA,Random,0.89,large,0.004,0.004,3,True,True
+Main-Experiments/Frenetix,generation_generated,aggregated_experiments_plots,USA_US101-15_2_T-1,EVITA,TIAV,0.01,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_generated,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,DoppelTest,EVITA,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_generated,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,EVITA,Random,1.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_generated,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,EVITA,TIAV,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_generated,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,DoppelTest,EVITA,0.005,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_generated,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,EVITA,Random,0.775,large,0.04,0.04,3,True,True
+Main-Experiments/Frenetix,generation_generated,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,EVITA,TIAV,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_generated,aggregated_experiments_plots,USA_US101-23_1_T-1,DoppelTest,EVITA,0.01,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_generated,aggregated_experiments_plots,USA_US101-23_1_T-1,EVITA,Random,0.685,medium,0.171,0.171,3,False,False
+Main-Experiments/Frenetix,generation_generated,aggregated_experiments_plots,USA_US101-23_1_T-1,EVITA,TIAV,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_generated,aggregated_experiments_plots,USA_US101-9_1_T-1,DoppelTest,EVITA,0.195,large,0.023,0.046,3,True,True
+Main-Experiments/Frenetix,generation_generated,aggregated_experiments_plots,USA_US101-9_1_T-1,EVITA,Random,0.46,negligible,0.791,0.791,3,False,False
+Main-Experiments/Frenetix,generation_generated,aggregated_experiments_plots,USA_US101-9_1_T-1,EVITA,TIAV,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_valid,aggregated_experiments_plots,USA_US101-15_2_T-1,DoppelTest,EVITA,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_valid,aggregated_experiments_plots,USA_US101-15_2_T-1,EVITA,Random,0.79,large,0.031,0.062,3,True,False
+Main-Experiments/Frenetix,generation_valid,aggregated_experiments_plots,USA_US101-15_2_T-1,EVITA,TIAV,0.33,medium,0.212,0.212,3,False,False
+Main-Experiments/Frenetix,generation_valid,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,DoppelTest,EVITA,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_valid,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,EVITA,Random,0.99,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_valid,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,EVITA,TIAV,0.08,large,0.002,0.002,3,True,True
+Main-Experiments/Frenetix,generation_valid,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,DoppelTest,EVITA,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_valid,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,EVITA,Random,0.7,medium,0.14,0.14,3,False,False
+Main-Experiments/Frenetix,generation_valid,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,EVITA,TIAV,0.02,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_valid,aggregated_experiments_plots,USA_US101-23_1_T-1,DoppelTest,EVITA,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_valid,aggregated_experiments_plots,USA_US101-23_1_T-1,EVITA,Random,0.625,small,0.363,0.363,3,False,False
+Main-Experiments/Frenetix,generation_valid,aggregated_experiments_plots,USA_US101-23_1_T-1,EVITA,TIAV,0.1,large,0.003,0.006,3,True,True
+Main-Experiments/Frenetix,generation_valid,aggregated_experiments_plots,USA_US101-9_1_T-1,DoppelTest,EVITA,0.04,large,0.001,0.003,3,True,True
+Main-Experiments/Frenetix,generation_valid,aggregated_experiments_plots,USA_US101-9_1_T-1,EVITA,Random,0.38,small,0.384,0.384,3,False,False
+Main-Experiments/Frenetix,generation_valid,aggregated_experiments_plots,USA_US101-9_1_T-1,EVITA,TIAV,0.22,large,0.038,0.076,3,True,False
+Main-Experiments/Frenetix,generation_invalid,aggregated_experiments_plots,USA_US101-15_2_T-1,DoppelTest,EVITA,1.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_invalid,aggregated_experiments_plots,USA_US101-15_2_T-1,EVITA,Random,0.5,negligible,1.0,1.0,3,False,False
+Main-Experiments/Frenetix,generation_invalid,aggregated_experiments_plots,USA_US101-15_2_T-1,EVITA,TIAV,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_invalid,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,DoppelTest,EVITA,0.95,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_invalid,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,EVITA,Random,0.5,negligible,1.0,1.0,3,False,False
+Main-Experiments/Frenetix,generation_invalid,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,EVITA,TIAV,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_invalid,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,DoppelTest,EVITA,0.95,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_invalid,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,EVITA,Random,0.5,negligible,1.0,1.0,3,False,False
+Main-Experiments/Frenetix,generation_invalid,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,EVITA,TIAV,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_invalid,aggregated_experiments_plots,USA_US101-23_1_T-1,DoppelTest,EVITA,1.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_invalid,aggregated_experiments_plots,USA_US101-23_1_T-1,EVITA,Random,0.55,negligible,0.368,0.368,3,False,False
+Main-Experiments/Frenetix,generation_invalid,aggregated_experiments_plots,USA_US101-23_1_T-1,EVITA,TIAV,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_invalid,aggregated_experiments_plots,USA_US101-9_1_T-1,DoppelTest,EVITA,1.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_invalid,aggregated_experiments_plots,USA_US101-9_1_T-1,EVITA,Random,0.5,negligible,1.0,1.0,3,False,False
+Main-Experiments/Frenetix,generation_invalid,aggregated_experiments_plots,USA_US101-9_1_T-1,EVITA,TIAV,0.0,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_skipped,aggregated_experiments_plots,USA_US101-15_2_T-1,DoppelTest,EVITA,0.575,small,0.594,0.594,3,False,False
+Main-Experiments/Frenetix,generation_skipped,aggregated_experiments_plots,USA_US101-15_2_T-1,EVITA,Random,0.95,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_skipped,aggregated_experiments_plots,USA_US101-15_2_T-1,EVITA,TIAV,0.95,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_skipped,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,DoppelTest,EVITA,0.555,negligible,0.703,0.703,3,False,False
+Main-Experiments/Frenetix,generation_skipped,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,EVITA,Random,0.9,large,0.001,0.003,3,True,True
+Main-Experiments/Frenetix,generation_skipped,aggregated_experiments_plots,CHN_Cho-2_2_I-1-1,EVITA,TIAV,0.9,large,0.001,0.003,3,True,True
+Main-Experiments/Frenetix,generation_skipped,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,DoppelTest,EVITA,0.605,small,0.444,0.444,3,False,False
+Main-Experiments/Frenetix,generation_skipped,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,EVITA,Random,0.88,large,0.002,0.004,3,True,True
+Main-Experiments/Frenetix,generation_skipped,aggregated_experiments_plots,DEU_Cologne-79_2_I-1,EVITA,TIAV,0.9,large,0.001,0.003,3,True,True
+Main-Experiments/Frenetix,generation_skipped,aggregated_experiments_plots,USA_US101-23_1_T-1,DoppelTest,EVITA,0.355,small,0.286,0.286,3,False,False
+Main-Experiments/Frenetix,generation_skipped,aggregated_experiments_plots,USA_US101-23_1_T-1,EVITA,Random,0.95,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_skipped,aggregated_experiments_plots,USA_US101-23_1_T-1,EVITA,TIAV,0.95,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_skipped,aggregated_experiments_plots,USA_US101-9_1_T-1,DoppelTest,EVITA,0.335,small,0.223,0.223,3,False,False
+Main-Experiments/Frenetix,generation_skipped,aggregated_experiments_plots,USA_US101-9_1_T-1,EVITA,Random,0.95,large,0.0,0.0,3,True,True
+Main-Experiments/Frenetix,generation_skipped,aggregated_experiments_plots,USA_US101-9_1_T-1,EVITA,TIAV,0.95,large,0.0,0.0,3,True,True
+Th_ED-sensitivity-analysis,interactions,aggregated_experiments_plots,USA_US101-15_2_T-1,Th_ED = 1.25,Th_ED = 2.5,0.63,small,0.345,0.345,2,False,False
+Th_ED-sensitivity-analysis,interactions,aggregated_experiments_plots,USA_US101-15_2_T-1,Th_ED = 2.5,Th_ED = 5.0,1.0,large,0.0,0.0,2,True,True
+Th_ED-sensitivity-analysis,unique_interactions,aggregated_experiments_plots,USA_US101-15_2_T-1,Th_ED = 1.25,Th_ED = 2.5,0.28,medium,0.102,0.102,2,False,False
+Th_ED-sensitivity-analysis,unique_interactions,aggregated_experiments_plots,USA_US101-15_2_T-1,Th_ED = 2.5,Th_ED = 5.0,1.0,large,0.0,0.0,2,True,True
+Th_ED-sensitivity-analysis,collisions,aggregated_experiments_plots,USA_US101-15_2_T-1,Th_ED = 1.25,Th_ED = 2.5,0.28,medium,0.103,0.206,2,False,False
+Th_ED-sensitivity-analysis,collisions,aggregated_experiments_plots,USA_US101-15_2_T-1,Th_ED = 2.5,Th_ED = 5.0,0.68,medium,0.185,0.206,2,False,False
+Th_ED-sensitivity-analysis,unique_collisions,aggregated_experiments_plots,USA_US101-15_2_T-1,Th_ED = 1.25,Th_ED = 2.5,0.225,large,0.041,0.082,2,True,False
+Th_ED-sensitivity-analysis,unique_collisions,aggregated_experiments_plots,USA_US101-15_2_T-1,Th_ED = 2.5,Th_ED = 5.0,0.75,large,0.062,0.082,2,False,False
+Th_ED-sensitivity-analysis,generation_generated,aggregated_experiments_plots,USA_US101-15_2_T-1,Th_ED = 1.25,Th_ED = 2.5,0.01,large,0.0,0.0,2,True,True
+Th_ED-sensitivity-analysis,generation_generated,aggregated_experiments_plots,USA_US101-15_2_T-1,Th_ED = 2.5,Th_ED = 5.0,0.965,large,0.0,0.0,2,True,True
+Th_ED-sensitivity-analysis,generation_valid,aggregated_experiments_plots,USA_US101-15_2_T-1,Th_ED = 1.25,Th_ED = 2.5,0.02,large,0.0,0.0,2,True,True
+Th_ED-sensitivity-analysis,generation_valid,aggregated_experiments_plots,USA_US101-15_2_T-1,Th_ED = 2.5,Th_ED = 5.0,0.95,large,0.001,0.001,2,True,True
+Th_ED-sensitivity-analysis,generation_invalid,aggregated_experiments_plots,USA_US101-15_2_T-1,Th_ED = 1.25,Th_ED = 2.5,0.5,negligible,1.0,1.0,2,False,False
+Th_ED-sensitivity-analysis,generation_invalid,aggregated_experiments_plots,USA_US101-15_2_T-1,Th_ED = 2.5,Th_ED = 5.0,0.5,negligible,1.0,1.0,2,False,False
+Th_ED-sensitivity-analysis,generation_skipped,aggregated_experiments_plots,USA_US101-15_2_T-1,Th_ED = 1.25,Th_ED = 2.5,0.445,negligible,0.702,0.986,2,False,False
+Th_ED-sensitivity-analysis,generation_skipped,aggregated_experiments_plots,USA_US101-15_2_T-1,Th_ED = 2.5,Th_ED = 5.0,0.405,small,0.493,0.986,2,False,False
+n_bins-sensitivity-analysis,interactions,aggregated_experiments_plots,USA_US101-15_2_T-1,n_bins = 06,n_bins = 10,0.04,large,0.001,0.001,2,True,True
+n_bins-sensitivity-analysis,interactions,aggregated_experiments_plots,USA_US101-15_2_T-1,n_bins = 10,n_bins = 20,0.97,large,0.0,0.0,2,True,True
+n_bins-sensitivity-analysis,unique_interactions,aggregated_experiments_plots,USA_US101-15_2_T-1,n_bins = 06,n_bins = 10,0.21,large,0.031,0.031,2,True,True
+n_bins-sensitivity-analysis,unique_interactions,aggregated_experiments_plots,USA_US101-15_2_T-1,n_bins = 10,n_bins = 20,0.905,large,0.002,0.004,2,True,True
+n_bins-sensitivity-analysis,collisions,aggregated_experiments_plots,USA_US101-15_2_T-1,n_bins = 06,n_bins = 10,0.36,small,0.305,0.305,2,False,False
+n_bins-sensitivity-analysis,collisions,aggregated_experiments_plots,USA_US101-15_2_T-1,n_bins = 10,n_bins = 20,0.735,medium,0.081,0.162,2,False,False
+n_bins-sensitivity-analysis,unique_collisions,aggregated_experiments_plots,USA_US101-15_2_T-1,n_bins = 06,n_bins = 10,0.28,medium,0.102,0.106,2,False,False
+n_bins-sensitivity-analysis,unique_collisions,aggregated_experiments_plots,USA_US101-15_2_T-1,n_bins = 10,n_bins = 20,0.76,large,0.053,0.106,2,False,False
+n_bins-sensitivity-analysis,generation_generated,aggregated_experiments_plots,USA_US101-15_2_T-1,n_bins = 06,n_bins = 10,0.055,large,0.001,0.001,2,True,True
+n_bins-sensitivity-analysis,generation_generated,aggregated_experiments_plots,USA_US101-15_2_T-1,n_bins = 10,n_bins = 20,0.965,large,0.0,0.0,2,True,True
+n_bins-sensitivity-analysis,generation_valid,aggregated_experiments_plots,USA_US101-15_2_T-1,n_bins = 06,n_bins = 10,0.09,large,0.002,0.002,2,True,True
+n_bins-sensitivity-analysis,generation_valid,aggregated_experiments_plots,USA_US101-15_2_T-1,n_bins = 10,n_bins = 20,0.97,large,0.0,0.0,2,True,True
+n_bins-sensitivity-analysis,generation_invalid,aggregated_experiments_plots,USA_US101-15_2_T-1,n_bins = 06,n_bins = 10,0.5,negligible,1.0,1.0,2,False,False
+n_bins-sensitivity-analysis,generation_invalid,aggregated_experiments_plots,USA_US101-15_2_T-1,n_bins = 10,n_bins = 20,0.4,small,0.167,0.334,2,False,False
+n_bins-sensitivity-analysis,generation_skipped,aggregated_experiments_plots,USA_US101-15_2_T-1,n_bins = 06,n_bins = 10,0.6,small,0.469,0.938,2,False,False
+n_bins-sensitivity-analysis,generation_skipped,aggregated_experiments_plots,USA_US101-15_2_T-1,n_bins = 10,n_bins = 20,0.56,negligible,0.676,0.938,2,False,False

@@ -1,0 +1,428 @@
+{
+    "interactions": {
+        "aggregated_experiments_plots": {
+            "USA_US101-15_2_T-1": {
+                "3-Goals_TotalInts": [
+                    0.92,
+                    "large",
+                    0.002
+                ],
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.58,
+                    "small",
+                    0.571
+                ],
+                "3-Goals_UniqueInts": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "TotalInts_TotalInts-UniqueInts": [
+                    0.19,
+                    "large",
+                    0.021
+                ],
+                "TotalInts_UniqueInts": [
+                    0.65,
+                    "small",
+                    0.273
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.88,
+                    "large",
+                    0.005
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "USA_US101-15_2_T-1": {
+                "3-Goals_TotalInts": [
+                    0.3314358001265022,
+                    "medium",
+                    0.0
+                ],
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.3320977586905076,
+                    "medium",
+                    0.0
+                ],
+                "3-Goals_UniqueInts": [
+                    0.5833672214145563,
+                    "small",
+                    0.0
+                ],
+                "TotalInts_TotalInts-UniqueInts": [
+                    0.5120511005277385,
+                    "negligible",
+                    0.424
+                ],
+                "TotalInts_UniqueInts": [
+                    0.7867422018707683,
+                    "large",
+                    0.0
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.7907143044327101,
+                    "large",
+                    0.0
+                ]
+            }
+        }
+    },
+    "unique_interactions": {
+        "aggregated_experiments_plots": {
+            "USA_US101-15_2_T-1": {
+                "3-Goals_TotalInts": [
+                    0.87,
+                    "large",
+                    0.006
+                ],
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.775,
+                    "large",
+                    0.04
+                ],
+                "3-Goals_UniqueInts": [
+                    0.9,
+                    "large",
+                    0.003
+                ],
+                "TotalInts_TotalInts-UniqueInts": [
+                    0.33,
+                    "medium",
+                    0.211
+                ],
+                "TotalInts_UniqueInts": [
+                    0.435,
+                    "negligible",
+                    0.649
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.685,
+                    "medium",
+                    0.172
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "USA_US101-15_2_T-1": {
+                "3-Goals_TotalInts": [
+                    0.3551683737067738,
+                    "small",
+                    0.0
+                ],
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.3614373160260006,
+                    "small",
+                    0.0
+                ],
+                "3-Goals_UniqueInts": [
+                    0.5801376872740088,
+                    "small",
+                    0.0
+                ],
+                "TotalInts_TotalInts-UniqueInts": [
+                    0.5194496288668641,
+                    "negligible",
+                    0.196
+                ],
+                "TotalInts_UniqueInts": [
+                    0.7618038432938046,
+                    "large",
+                    0.0
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.7608197172394816,
+                    "large",
+                    0.0
+                ]
+            }
+        }
+    },
+    "collisions": {
+        "aggregated_experiments_plots": {
+            "USA_US101-15_2_T-1": {
+                "3-Goals_TotalInts": [
+                    0.725,
+                    "medium",
+                    0.095
+                ],
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.68,
+                    "medium",
+                    0.184
+                ],
+                "3-Goals_UniqueInts": [
+                    0.85,
+                    "large",
+                    0.009
+                ],
+                "TotalInts_TotalInts-UniqueInts": [
+                    0.495,
+                    "negligible",
+                    1.0
+                ],
+                "TotalInts_UniqueInts": [
+                    0.7,
+                    "medium",
+                    0.136
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.7,
+                    "medium",
+                    0.136
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "USA_US101-15_2_T-1": {
+                "3-Goals_TotalInts": [
+                    0.5044682653291462,
+                    "negligible",
+                    0.422
+                ],
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.503487224449208,
+                    "negligible",
+                    0.47
+                ],
+                "3-Goals_UniqueInts": [
+                    0.5254465601903154,
+                    "negligible",
+                    0.0
+                ],
+                "TotalInts_TotalInts-UniqueInts": [
+                    0.4990221106677536,
+                    "negligible",
+                    0.868
+                ],
+                "TotalInts_UniqueInts": [
+                    0.5205574145825995,
+                    "negligible",
+                    0.0
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.5217246033097918,
+                    "negligible",
+                    0.0
+                ]
+            }
+        }
+    },
+    "unique_collisions": {
+        "aggregated_experiments_plots": {
+            "USA_US101-15_2_T-1": {
+                "3-Goals_TotalInts": [
+                    0.71,
+                    "medium",
+                    0.12
+                ],
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.695,
+                    "medium",
+                    0.15
+                ],
+                "3-Goals_UniqueInts": [
+                    0.845,
+                    "large",
+                    0.01
+                ],
+                "TotalInts_TotalInts-UniqueInts": [
+                    0.555,
+                    "negligible",
+                    0.703
+                ],
+                "TotalInts_UniqueInts": [
+                    0.67,
+                    "medium",
+                    0.207
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.625,
+                    "small",
+                    0.358
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "USA_US101-15_2_T-1": {
+                "3-Goals_TotalInts": [
+                    0.504431276377746,
+                    "negligible",
+                    0.425
+                ],
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.5034760792006132,
+                    "negligible",
+                    0.472
+                ],
+                "3-Goals_UniqueInts": [
+                    0.5254440185842237,
+                    "negligible",
+                    0.0
+                ],
+                "TotalInts_TotalInts-UniqueInts": [
+                    0.49907037942821186,
+                    "negligible",
+                    0.875
+                ],
+                "TotalInts_UniqueInts": [
+                    0.5205627959766741,
+                    "negligible",
+                    0.0
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.521724930882218,
+                    "negligible",
+                    0.0
+                ]
+            }
+        }
+    },
+    "violations": {
+        "aggregated_experiments_plots": {
+            "USA_US101-15_2_T-1": null
+        },
+        "single_scenarios_plots": {
+            "USA_US101-15_2_T-1": null
+        }
+    },
+    "generation_statistics": {
+        "generated": {
+            "USA_US101-15_2_T-1": {
+                "3-Goals_TotalInts": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.93,
+                    "large",
+                    0.001
+                ],
+                "3-Goals_UniqueInts": [
+                    0.53,
+                    "negligible",
+                    0.849
+                ],
+                "TotalInts_TotalInts-UniqueInts": [
+                    0.17,
+                    "large",
+                    0.012
+                ],
+                "TotalInts_UniqueInts": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.09,
+                    "large",
+                    0.002
+                ]
+            }
+        },
+        "valid": {
+            "USA_US101-15_2_T-1": {
+                "3-Goals_TotalInts": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.94,
+                    "large",
+                    0.001
+                ],
+                "3-Goals_UniqueInts": [
+                    0.525,
+                    "negligible",
+                    0.88
+                ],
+                "TotalInts_TotalInts-UniqueInts": [
+                    0.18,
+                    "large",
+                    0.017
+                ],
+                "TotalInts_UniqueInts": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.08,
+                    "large",
+                    0.002
+                ]
+            }
+        },
+        "invalid": {
+            "USA_US101-15_2_T-1": {
+                "3-Goals_TotalInts": [
+                    0.45,
+                    "negligible",
+                    0.368
+                ],
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "3-Goals_UniqueInts": [
+                    0.45,
+                    "negligible",
+                    0.368
+                ],
+                "TotalInts_TotalInts-UniqueInts": [
+                    0.55,
+                    "negligible",
+                    0.368
+                ],
+                "TotalInts_UniqueInts": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.45,
+                    "negligible",
+                    0.368
+                ]
+            }
+        },
+        "skipped": {
+            "USA_US101-15_2_T-1": {
+                "3-Goals_TotalInts": [
+                    0.48,
+                    "negligible",
+                    0.909
+                ],
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.39,
+                    "small",
+                    0.424
+                ],
+                "3-Goals_UniqueInts": [
+                    0.45,
+                    "negligible",
+                    0.732
+                ],
+                "TotalInts_TotalInts-UniqueInts": [
+                    0.435,
+                    "negligible",
+                    0.647
+                ],
+                "TotalInts_UniqueInts": [
+                    0.515,
+                    "negligible",
+                    0.939
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.575,
+                    "small",
+                    0.593
+                ]
+            }
+        }
+    }
+}

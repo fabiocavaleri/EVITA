@@ -1,0 +1,248 @@
+{
+    "interactions": {
+        "aggregated_experiments_plots": {
+            "USA_US101-15_2_T-1": {
+                "Th_ED = 1.25_Th_ED = 2.5": [
+                    0.63,
+                    "small",
+                    0.345
+                ],
+                "Th_ED = 1.25_Th_ED = 5.0": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "Th_ED = 2.5_Th_ED = 5.0": [
+                    1.0,
+                    "large",
+                    0.0
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "USA_US101-15_2_T-1": {
+                "Th_ED = 1.25_Th_ED = 2.5": [
+                    0.6480772059465133,
+                    "small",
+                    0.0
+                ],
+                "Th_ED = 1.25_Th_ED = 5.0": [
+                    0.8544325223463176,
+                    "large",
+                    0.0
+                ],
+                "Th_ED = 2.5_Th_ED = 5.0": [
+                    0.7102217463079463,
+                    "medium",
+                    0.0
+                ]
+            }
+        }
+    },
+    "unique_interactions": {
+        "aggregated_experiments_plots": {
+            "USA_US101-15_2_T-1": {
+                "Th_ED = 1.25_Th_ED = 2.5": [
+                    0.28,
+                    "medium",
+                    0.102
+                ],
+                "Th_ED = 1.25_Th_ED = 5.0": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "Th_ED = 2.5_Th_ED = 5.0": [
+                    1.0,
+                    "large",
+                    0.0
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "USA_US101-15_2_T-1": {
+                "Th_ED = 1.25_Th_ED = 2.5": [
+                    0.6250375833002999,
+                    "small",
+                    0.0
+                ],
+                "Th_ED = 1.25_Th_ED = 5.0": [
+                    0.8416798581534356,
+                    "large",
+                    0.0
+                ],
+                "Th_ED = 2.5_Th_ED = 5.0": [
+                    0.7051779160120889,
+                    "medium",
+                    0.0
+                ]
+            }
+        }
+    },
+    "collisions": {
+        "aggregated_experiments_plots": {
+            "USA_US101-15_2_T-1": {
+                "Th_ED = 1.25_Th_ED = 2.5": [
+                    0.28,
+                    "medium",
+                    0.103
+                ],
+                "Th_ED = 1.25_Th_ED = 5.0": [
+                    0.44,
+                    "negligible",
+                    0.675
+                ],
+                "Th_ED = 2.5_Th_ED = 5.0": [
+                    0.68,
+                    "medium",
+                    0.185
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "USA_US101-15_2_T-1": {
+                "Th_ED = 1.25_Th_ED = 2.5": [
+                    0.48456653926987425,
+                    "negligible",
+                    0.0
+                ],
+                "Th_ED = 1.25_Th_ED = 5.0": [
+                    0.4973030873562798,
+                    "negligible",
+                    0.471
+                ],
+                "Th_ED = 2.5_Th_ED = 5.0": [
+                    0.5128053033131618,
+                    "negligible",
+                    0.002
+                ]
+            }
+        }
+    },
+    "unique_collisions": {
+        "aggregated_experiments_plots": {
+            "USA_US101-15_2_T-1": {
+                "Th_ED = 1.25_Th_ED = 2.5": [
+                    0.225,
+                    "large",
+                    0.041
+                ],
+                "Th_ED = 1.25_Th_ED = 5.0": [
+                    0.515,
+                    "negligible",
+                    0.939
+                ],
+                "Th_ED = 2.5_Th_ED = 5.0": [
+                    0.75,
+                    "large",
+                    0.062
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "USA_US101-15_2_T-1": {
+                "Th_ED = 1.25_Th_ED = 2.5": [
+                    0.4845725226808673,
+                    "negligible",
+                    0.0
+                ],
+                "Th_ED = 1.25_Th_ED = 5.0": [
+                    0.49729833476520374,
+                    "negligible",
+                    0.47
+                ],
+                "Th_ED = 2.5_Th_ED = 5.0": [
+                    0.5127898047890439,
+                    "negligible",
+                    0.002
+                ]
+            }
+        }
+    },
+    "violations": {
+        "aggregated_experiments_plots": {
+            "USA_US101-15_2_T-1": null
+        },
+        "single_scenarios_plots": {
+            "USA_US101-15_2_T-1": null
+        }
+    },
+    "generation_statistics": {
+        "generated": {
+            "USA_US101-15_2_T-1": {
+                "Th_ED = 1.25_Th_ED = 2.5": [
+                    0.01,
+                    "large",
+                    0.0
+                ],
+                "Th_ED = 1.25_Th_ED = 5.0": [
+                    0.36,
+                    "small",
+                    0.296
+                ],
+                "Th_ED = 2.5_Th_ED = 5.0": [
+                    0.965,
+                    "large",
+                    0.0
+                ]
+            }
+        },
+        "valid": {
+            "USA_US101-15_2_T-1": {
+                "Th_ED = 1.25_Th_ED = 2.5": [
+                    0.02,
+                    "large",
+                    0.0
+                ],
+                "Th_ED = 1.25_Th_ED = 5.0": [
+                    0.415,
+                    "small",
+                    0.545
+                ],
+                "Th_ED = 2.5_Th_ED = 5.0": [
+                    0.95,
+                    "large",
+                    0.001
+                ]
+            }
+        },
+        "invalid": {
+            "USA_US101-15_2_T-1": {
+                "Th_ED = 1.25_Th_ED = 2.5": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "Th_ED = 1.25_Th_ED = 5.0": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "Th_ED = 2.5_Th_ED = 5.0": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ]
+            }
+        },
+        "skipped": {
+            "USA_US101-15_2_T-1": {
+                "Th_ED = 1.25_Th_ED = 2.5": [
+                    0.445,
+                    "negligible",
+                    0.702
+                ],
+                "Th_ED = 1.25_Th_ED = 5.0": [
+                    0.25,
+                    "large",
+                    0.061
+                ],
+                "Th_ED = 2.5_Th_ED = 5.0": [
+                    0.405,
+                    "small",
+                    0.493
+                ]
+            }
+        }
+    }
+}

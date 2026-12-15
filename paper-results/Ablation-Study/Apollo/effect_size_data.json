@@ -1,0 +1,630 @@
+{
+    "interactions": {
+        "aggregated_experiments_plots": {
+            "borregas_ave": {
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.18,
+                    "large",
+                    0.017
+                ],
+                "3-Goals_TotalInts": [
+                    0.02,
+                    "large",
+                    0.0
+                ],
+                "3-Goals_UniqueInts": [
+                    0.81,
+                    "large",
+                    0.021
+                ],
+                "TotalInts-UniqueInts_TotalInts": [
+                    0.07,
+                    "large",
+                    0.001
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.95,
+                    "large",
+                    0.001
+                ],
+                "TotalInts_UniqueInts": [
+                    1.0,
+                    "large",
+                    0.0
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "borregas_ave": {
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.3472330834207882,
+                    "small",
+                    0.0
+                ],
+                "3-Goals_TotalInts": [
+                    0.21090506963862304,
+                    "large",
+                    0.0
+                ],
+                "3-Goals_UniqueInts": [
+                    0.5237790407908515,
+                    "negligible",
+                    0.059
+                ],
+                "TotalInts-UniqueInts_TotalInts": [
+                    0.3237464478107187,
+                    "medium",
+                    0.0
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.6868463724372662,
+                    "medium",
+                    0.0
+                ],
+                "TotalInts_UniqueInts": [
+                    0.8199003358817025,
+                    "large",
+                    0.0
+                ]
+            }
+        }
+    },
+    "unique_interactions": {
+        "aggregated_experiments_plots": {
+            "borregas_ave": {
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.285,
+                    "medium",
+                    0.11
+                ],
+                "3-Goals_TotalInts": [
+                    0.075,
+                    "large",
+                    0.001
+                ],
+                "3-Goals_UniqueInts": [
+                    0.48,
+                    "negligible",
+                    0.909
+                ],
+                "TotalInts-UniqueInts_TotalInts": [
+                    0.205,
+                    "large",
+                    0.027
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.73,
+                    "medium",
+                    0.088
+                ],
+                "TotalInts_UniqueInts": [
+                    0.955,
+                    "large",
+                    0.001
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "borregas_ave": {
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.38158321874566964,
+                    "small",
+                    0.0
+                ],
+                "3-Goals_TotalInts": [
+                    0.23547523058691142,
+                    "large",
+                    0.0
+                ],
+                "3-Goals_UniqueInts": [
+                    0.529743805469568,
+                    "negligible",
+                    0.017
+                ],
+                "TotalInts-UniqueInts_TotalInts": [
+                    0.31846272241785406,
+                    "medium",
+                    0.0
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.6573169361182911,
+                    "small",
+                    0.0
+                ],
+                "TotalInts_UniqueInts": [
+                    0.7990489465052059,
+                    "large",
+                    0.0
+                ]
+            }
+        }
+    },
+    "collisions": {
+        "aggregated_experiments_plots": {
+            "borregas_ave": {
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.465,
+                    "negligible",
+                    0.79
+                ],
+                "3-Goals_TotalInts": [
+                    0.365,
+                    "small",
+                    0.282
+                ],
+                "3-Goals_UniqueInts": [
+                    0.58,
+                    "small",
+                    0.456
+                ],
+                "TotalInts-UniqueInts_TotalInts": [
+                    0.38,
+                    "small",
+                    0.351
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.62,
+                    "small",
+                    0.281
+                ],
+                "TotalInts_UniqueInts": [
+                    0.74,
+                    "large",
+                    0.044
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "borregas_ave": {
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.49739476588747056,
+                    "negligible",
+                    0.322
+                ],
+                "3-Goals_TotalInts": [
+                    0.4897456309224141,
+                    "negligible",
+                    0.001
+                ],
+                "3-Goals_UniqueInts": [
+                    0.5049094425722791,
+                    "negligible",
+                    0.008
+                ],
+                "TotalInts-UniqueInts_TotalInts": [
+                    0.49234814841960195,
+                    "negligible",
+                    0.032
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.5075146766848085,
+                    "negligible",
+                    0.001
+                ],
+                "TotalInts_UniqueInts": [
+                    0.5151586923145446,
+                    "negligible",
+                    0.0
+                ]
+            }
+        }
+    },
+    "unique_collisions": {
+        "aggregated_experiments_plots": {
+            "borregas_ave": {
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.48,
+                    "negligible",
+                    0.894
+                ],
+                "3-Goals_TotalInts": [
+                    0.375,
+                    "small",
+                    0.32
+                ],
+                "3-Goals_UniqueInts": [
+                    0.58,
+                    "small",
+                    0.456
+                ],
+                "TotalInts-UniqueInts_TotalInts": [
+                    0.36,
+                    "small",
+                    0.271
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.61,
+                    "small",
+                    0.322
+                ],
+                "TotalInts_UniqueInts": [
+                    0.74,
+                    "large",
+                    0.044
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "borregas_ave": {
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.49742625932569157,
+                    "negligible",
+                    0.328
+                ],
+                "3-Goals_TotalInts": [
+                    0.48983814084469623,
+                    "negligible",
+                    0.001
+                ],
+                "3-Goals_UniqueInts": [
+                    0.5049094425722791,
+                    "negligible",
+                    0.008
+                ],
+                "TotalInts-UniqueInts_TotalInts": [
+                    0.4923981206017539,
+                    "negligible",
+                    0.033
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.5075093251133195,
+                    "negligible",
+                    0.001
+                ],
+                "TotalInts_UniqueInts": [
+                    0.5151429724220686,
+                    "negligible",
+                    0.0
+                ]
+            }
+        }
+    },
+    "stop_sign_violations": {
+        "aggregated_experiments_plots": {
+            "borregas_ave": {
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.41,
+                    "small",
+                    0.518
+                ],
+                "3-Goals_TotalInts": [
+                    0.23,
+                    "large",
+                    0.044
+                ],
+                "3-Goals_UniqueInts": [
+                    0.39,
+                    "small",
+                    0.424
+                ],
+                "TotalInts-UniqueInts_TotalInts": [
+                    0.345,
+                    "small",
+                    0.256
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.52,
+                    "negligible",
+                    0.909
+                ],
+                "TotalInts_UniqueInts": [
+                    0.68,
+                    "medium",
+                    0.183
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "borregas_ave": {
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.46694739432982446,
+                    "negligible",
+                    0.0
+                ],
+                "3-Goals_TotalInts": [
+                    0.4478367384891564,
+                    "negligible",
+                    0.0
+                ],
+                "3-Goals_UniqueInts": [
+                    0.4883000077731698,
+                    "negligible",
+                    0.027
+                ],
+                "TotalInts-UniqueInts_TotalInts": [
+                    0.48194949256025255,
+                    "negligible",
+                    0.022
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.5215882393864959,
+                    "negligible",
+                    0.001
+                ],
+                "TotalInts_UniqueInts": [
+                    0.5404598592545627,
+                    "negligible",
+                    0.0
+                ]
+            }
+        }
+    },
+    "traffic_light_violations": {
+        "aggregated_experiments_plots": {
+            "borregas_ave": {
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.725,
+                    "medium",
+                    0.089
+                ],
+                "3-Goals_TotalInts": [
+                    0.69,
+                    "medium",
+                    0.152
+                ],
+                "3-Goals_UniqueInts": [
+                    0.77,
+                    "large",
+                    0.04
+                ],
+                "TotalInts-UniqueInts_TotalInts": [
+                    0.485,
+                    "negligible",
+                    0.937
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.53,
+                    "negligible",
+                    0.842
+                ],
+                "TotalInts_UniqueInts": [
+                    0.545,
+                    "negligible",
+                    0.752
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "borregas_ave": {
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.5045292409306166,
+                    "negligible",
+                    0.122
+                ],
+                "3-Goals_TotalInts": [
+                    0.5020556179140958,
+                    "negligible",
+                    0.506
+                ],
+                "3-Goals_UniqueInts": [
+                    0.5058938916603033,
+                    "negligible",
+                    0.033
+                ],
+                "TotalInts-UniqueInts_TotalInts": [
+                    0.4975263769834792,
+                    "negligible",
+                    0.38
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.5013646507296867,
+                    "negligible",
+                    0.572
+                ],
+                "TotalInts_UniqueInts": [
+                    0.5038382737462076,
+                    "negligible",
+                    0.146
+                ]
+            }
+        }
+    },
+    "speeding_violations": {
+        "aggregated_experiments_plots": {
+            "borregas_ave": {
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "3-Goals_TotalInts": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "3-Goals_UniqueInts": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "TotalInts-UniqueInts_TotalInts": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "TotalInts_UniqueInts": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "borregas_ave": {
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "3-Goals_TotalInts": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "3-Goals_UniqueInts": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "TotalInts-UniqueInts_TotalInts": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "TotalInts_UniqueInts": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ]
+            }
+        }
+    },
+    "generation_statistics": {
+        "generated": {
+            "borregas_ave": {
+                "3-Goals_TotalInts-UniqueInts": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "3-Goals_TotalInts": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "3-Goals_UniqueInts": [
+                    0.83,
+                    "large",
+                    0.009
+                ],
+                "TotalInts-UniqueInts_TotalInts": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.25,
+                    "large",
+                    0.036
+                ],
+                "TotalInts_UniqueInts": [
+                    0.25,
+                    "large",
+                    0.036
+                ]
+            }
+        },
+        "valid": {
+            "borregas_ave": {
+                "3-Goals_TotalInts-UniqueInts": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "3-Goals_TotalInts": [
+                    0.995,
+                    "large",
+                    0.0
+                ],
+                "3-Goals_UniqueInts": [
+                    0.845,
+                    "large",
+                    0.01
+                ],
+                "TotalInts-UniqueInts_TotalInts": [
+                    0.3,
+                    "medium",
+                    0.137
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.31,
+                    "medium",
+                    0.16
+                ],
+                "TotalInts_UniqueInts": [
+                    0.435,
+                    "negligible",
+                    0.649
+                ]
+            }
+        },
+        "invalid": {
+            "borregas_ave": {
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.81,
+                    "large",
+                    0.02
+                ],
+                "3-Goals_TotalInts": [
+                    0.86,
+                    "large",
+                    0.007
+                ],
+                "3-Goals_UniqueInts": [
+                    0.63,
+                    "small",
+                    0.343
+                ],
+                "TotalInts-UniqueInts_TotalInts": [
+                    0.65,
+                    "small",
+                    0.27
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.32,
+                    "medium",
+                    0.183
+                ],
+                "TotalInts_UniqueInts": [
+                    0.215,
+                    "large",
+                    0.034
+                ]
+            }
+        },
+        "skipped": {
+            "borregas_ave": {
+                "3-Goals_TotalInts-UniqueInts": [
+                    0.61,
+                    "small",
+                    0.421
+                ],
+                "3-Goals_TotalInts": [
+                    0.58,
+                    "small",
+                    0.567
+                ],
+                "3-Goals_UniqueInts": [
+                    0.515,
+                    "negligible",
+                    0.939
+                ],
+                "TotalInts-UniqueInts_TotalInts": [
+                    0.48,
+                    "negligible",
+                    0.909
+                ],
+                "TotalInts-UniqueInts_UniqueInts": [
+                    0.4,
+                    "small",
+                    0.469
+                ],
+                "TotalInts_UniqueInts": [
+                    0.47,
+                    "negligible",
+                    0.849
+                ]
+            }
+        }
+    }
+}

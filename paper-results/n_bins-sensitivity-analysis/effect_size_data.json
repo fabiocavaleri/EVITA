@@ -1,0 +1,248 @@
+{
+    "interactions": {
+        "aggregated_experiments_plots": {
+            "USA_US101-15_2_T-1": {
+                "n_bins = 06_n_bins = 10": [
+                    0.04,
+                    "large",
+                    0.001
+                ],
+                "n_bins = 06_n_bins = 20": [
+                    0.73,
+                    "medium",
+                    0.089
+                ],
+                "n_bins = 10_n_bins = 20": [
+                    0.97,
+                    "large",
+                    0.0
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "USA_US101-15_2_T-1": {
+                "n_bins = 06_n_bins = 10": [
+                    0.4918567297249283,
+                    "negligible",
+                    0.441
+                ],
+                "n_bins = 06_n_bins = 20": [
+                    0.5225377137913175,
+                    "negligible",
+                    0.058
+                ],
+                "n_bins = 10_n_bins = 20": [
+                    0.5279251065505068,
+                    "negligible",
+                    0.011
+                ]
+            }
+        }
+    },
+    "unique_interactions": {
+        "aggregated_experiments_plots": {
+            "USA_US101-15_2_T-1": {
+                "n_bins = 06_n_bins = 10": [
+                    0.21,
+                    "large",
+                    0.031
+                ],
+                "n_bins = 06_n_bins = 20": [
+                    0.715,
+                    "medium",
+                    0.112
+                ],
+                "n_bins = 10_n_bins = 20": [
+                    0.905,
+                    "large",
+                    0.002
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "USA_US101-15_2_T-1": {
+                "n_bins = 06_n_bins = 10": [
+                    0.4944350122618374,
+                    "negligible",
+                    0.598
+                ],
+                "n_bins = 06_n_bins = 20": [
+                    0.5269067206739535,
+                    "negligible",
+                    0.023
+                ],
+                "n_bins = 10_n_bins = 20": [
+                    0.5313903211671266,
+                    "negligible",
+                    0.004
+                ]
+            }
+        }
+    },
+    "collisions": {
+        "aggregated_experiments_plots": {
+            "USA_US101-15_2_T-1": {
+                "n_bins = 06_n_bins = 10": [
+                    0.36,
+                    "small",
+                    0.305
+                ],
+                "n_bins = 06_n_bins = 20": [
+                    0.55,
+                    "negligible",
+                    0.732
+                ],
+                "n_bins = 10_n_bins = 20": [
+                    0.735,
+                    "medium",
+                    0.081
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "USA_US101-15_2_T-1": {
+                "n_bins = 06_n_bins = 10": [
+                    0.4908649769323612,
+                    "negligible",
+                    0.03
+                ],
+                "n_bins = 06_n_bins = 20": [
+                    0.4959352331683776,
+                    "negligible",
+                    0.359
+                ],
+                "n_bins = 10_n_bins = 20": [
+                    0.5050274144075236,
+                    "negligible",
+                    0.267
+                ]
+            }
+        }
+    },
+    "unique_collisions": {
+        "aggregated_experiments_plots": {
+            "USA_US101-15_2_T-1": {
+                "n_bins = 06_n_bins = 10": [
+                    0.28,
+                    "medium",
+                    0.102
+                ],
+                "n_bins = 06_n_bins = 20": [
+                    0.545,
+                    "negligible",
+                    0.76
+                ],
+                "n_bins = 10_n_bins = 20": [
+                    0.76,
+                    "large",
+                    0.053
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "USA_US101-15_2_T-1": {
+                "n_bins = 06_n_bins = 10": [
+                    0.49089222037241553,
+                    "negligible",
+                    0.031
+                ],
+                "n_bins = 06_n_bins = 20": [
+                    0.49597976522996506,
+                    "negligible",
+                    0.364
+                ],
+                "n_bins = 10_n_bins = 20": [
+                    0.505039979017102,
+                    "negligible",
+                    0.265
+                ]
+            }
+        }
+    },
+    "violations": {
+        "aggregated_experiments_plots": {
+            "USA_US101-15_2_T-1": null
+        },
+        "single_scenarios_plots": {
+            "USA_US101-15_2_T-1": null
+        }
+    },
+    "generation_statistics": {
+        "generated": {
+            "USA_US101-15_2_T-1": {
+                "n_bins = 06_n_bins = 10": [
+                    0.055,
+                    "large",
+                    0.001
+                ],
+                "n_bins = 06_n_bins = 20": [
+                    0.69,
+                    "medium",
+                    0.155
+                ],
+                "n_bins = 10_n_bins = 20": [
+                    0.965,
+                    "large",
+                    0.0
+                ]
+            }
+        },
+        "valid": {
+            "USA_US101-15_2_T-1": {
+                "n_bins = 06_n_bins = 10": [
+                    0.09,
+                    "large",
+                    0.002
+                ],
+                "n_bins = 06_n_bins = 20": [
+                    0.66,
+                    "small",
+                    0.241
+                ],
+                "n_bins = 10_n_bins = 20": [
+                    0.97,
+                    "large",
+                    0.0
+                ]
+            }
+        },
+        "invalid": {
+            "USA_US101-15_2_T-1": {
+                "n_bins = 06_n_bins = 10": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "n_bins = 06_n_bins = 20": [
+                    0.4,
+                    "small",
+                    0.167
+                ],
+                "n_bins = 10_n_bins = 20": [
+                    0.4,
+                    "small",
+                    0.167
+                ]
+            }
+        },
+        "skipped": {
+            "USA_US101-15_2_T-1": {
+                "n_bins = 06_n_bins = 10": [
+                    0.6,
+                    "small",
+                    0.469
+                ],
+                "n_bins = 06_n_bins = 20": [
+                    0.66,
+                    "small",
+                    0.238
+                ],
+                "n_bins = 10_n_bins = 20": [
+                    0.56,
+                    "negligible",
+                    0.676
+                ]
+            }
+        }
+    }
+}
