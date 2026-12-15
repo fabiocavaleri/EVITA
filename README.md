@@ -1,34 +1,29 @@
 # EVITA (EVolutionary Interaction Testing Approach)
 
 This repository contains the replication package for the paper *Automatic Testing of Interacting Autonomous Vehicles*.
-We introduce EVITA (EVolutionary Interaction Testing Approach): a scenario-generation approach to automatically generate critical testing scenarios triggering interactions among multiple autonomous vehicles in highway and urban traffic.
+We introduce EVITA (EVolutionary Interaction Testing Approach): a scenario-generation approach to automatically generate critical testing scenarios triggering interactions among multiple autonomous vehicles in highway, suburban, and urban traffic.
 
 [![ArXiv Paper](https://img.shields.io/badge/ArXiv-Paper-red?logo=arXiv&logoColor=red)](https://doi.org/10.48550/arXiv.2607.12452)
 [![Frenetix Motion Planner](https://img.shields.io/badge/Frenetix-2024.3-blue?logo=github)](https://github.com/TUM-AVS/Frenetix-Motion-Planner/)
 [![Baidu Apollo](https://img.shields.io/badge/BaiduApollo-7.0-green?logo=github)](https://github.com/ApolloAuto/apollo)
 [![DoppelTest](https://img.shields.io/badge/DoppelTest-Replication_Package-purple?logo=zenodo)](https://zenodo.org/records/7657587)
 ![Python 3.10](https://img.shields.io/badge/Python-3.10-orange?logo=python)
+![Python 3.8](https://img.shields.io/badge/Python-3.8-yellow?logo=python)
 
 # What is included
 
-- `evita`: the EVITA framework. Every generator (EVITA, Random, MaxDanger, MaxInteractions, and DoppelTest's generator
-  on FrenetiX) runs with either simulator, **FrenetiX** or **Baidu Apollo**, selected with `--simulator`, and is
-  evaluated by the same evaluator.
+- `evita`: The EVITA framework.
 - `Frenetix-Motion-Planner`: EVITA's fork of the Frenetix motion planner
-  ([alessiogambi/Evita-Frenetix-Motion-Planner](https://github.com/alessiogambi/Evita-Frenetix-Motion-Planner), a git
-  submodule; it adds, e.g., Apollo's vehicle model).
-- `EVITA_DoppelTest`: DoppelTest extended for EVITA: the Apollo runner (`apollo_scenario_runner.py`), Apollo's
-  start-up script (`apollo_runner_startup.py`), the record export (`record_export.py`), DoppelTest's HD maps and their
-  CommonRoad conversions (`data/`), and DoppelTest's own search, the DoppelTest baseline on Apollo (`main_ga.py`).
-- `DoppelTest`: the original version of the DoppelTest framework, for reference.
-- `base-scenarios`: the CommonRoad maps of the FrenetiX experiments.
-- `scripts`: the replication scripts, the analysis and plotting scripts, and Apollo tools.
-- `tests`: the test suites.
-- `equivalence_check.py`, `calibrate_threshold.py`: developer checks (see the end of this file).
+  ([fabiocavaleri/EVITA-Frenetix-Motion-Planner](https://github.com/fabiocavaleri/EVITA-Frenetix-Motion-Planner)).
+- `EVITA_DoppelTest`: DoppelTest extended for EVITA
+- `DoppelTest`: The original version of the DoppelTest framework, for reference.
+- `base-scenarios`: The CommonRoad maps of the FrenetiX experiments.
+- `scripts`: The replication scripts, the analysis and plotting scripts, the scripts of the paper's additional analyses.
+- `final_results`: The results of all the experiments presented in the paper
 
 # Requirements
 
-- Ubuntu (the paper was developed on Ubuntu 25.04), `git`, Python 3.10 (3.10.14 in the paper).
+- Ubuntu (the paper was developed on Ubuntu 25.04), Python 3.10 (3.10.14 in the paper).
 - For the Apollo experiments: Docker and Baidu Apollo 7.0 as distributed by DoppelTest (see [Baidu Apollo](#baidu-apollo)).
 - Only for DoppelTest's own baseline on Apollo: Python 3.8 (3.8.10 in the paper).
 - The system libraries OpenCV needs (`libgl1`, `libglib2.0-0`): `setup.sh` checks them and installs the missing ones.
@@ -50,11 +45,9 @@ The project uses two Python environments, each with one role:
 | `.venv38` | 3.8 | only DoppelTest's own baseline (`EVITA_DoppelTest/main_ga.py`), with DoppelTest's pinned requirements, so that it runs as published |
 
 `setup.sh`:
-- checks the system libraries OpenCV needs and installs the missing ones (`apt-get`, as root or through `sudo`);
-- with `--with-doppeltest-baseline`: creates `.venv38` with DoppelTest's requirements (without the option, an existing
-  `.venv38` is left as it is);
-- creates `.venv310` with EVITA's requirements (pinned with `constraints.txt`), including the Apollo runner's
-  packages (`docker`, `websocket-client`, `cyber_record`);
+- checks the system libraries OpenCV needs and installs the missing ones;
+- with `--with-doppeltest-baseline`: creates `.venv38` with DoppelTest's requirements;
+- creates `.venv310` with EVITA's requirements, including the Apollo runner's packages
 - installs `Frenetix-Motion-Planner` from EVITA's fork, at the latest commit of its `main` branch, and prints that
   commit: record it with your results;
 - verifies the environment by importing OpenCV, FrenetiX's prediction, and EVITA's FrenetiX and Apollo executors.
@@ -89,40 +82,29 @@ Then configure `EVITA_DoppelTest/config.py`:
 
 EVITA starts Apollo's containers itself at the beginning of every run (with `apollo_runner_startup.py`): one
 container per vehicle, `apollo_dev_ROUTE_0` to `apollo_dev_ROUTE_<MAX_ADC_COUNT - 1>`. Containers left by an earlier
-run are removed first (EVITA's and DoppelTest's runs use the same names; a left-over container, above all after an
-interrupted run, may refuse Dreamview's connection), so every run starts with fresh containers. DoppelTest's baseline
-script does the same before each repetition. Do not run EVITA and DoppelTest on the same machine at the same time.
+run are removed first, so every run starts with fresh containers.
 
 ### Apollo's infrastructure (both EVITA's runs and DoppelTest's baseline)
 
 `EVITA_DoppelTest/apollo_robustness.py` handles Apollo's containers the same way for EVITA and for DoppelTest, without
 changing any scenario, search, or DoppelTest's code:
 
-- fresh containers for every run, and Dreamview waited for at start-up (up to `EVITA_APOLLO_DREAMVIEW_WAIT`, 60 s);
-- before every scenario's clock starts, every Apollo instance must publish localization and planning (up to
-  `EVITA_APOLLO_READINESS_TIMEOUT`, 60 s; a late instance is re-initialized once). DoppelTest's container reset returns
-  before Apollo's modules are ready, and a vehicle's routing request is sent only once. In EVITA's runs, an instance
-  still not ready stops the run (retried on fresh containers); DoppelTest's runs proceed as DoppelTest would;
-- `APOLLO_CPUS=<cpu-list>` (e.g. `APOLLO_CPUS=2-15`, in every Apollo launcher) splits the cores among Apollo's
-  containers, each pinned to its share; use cores disjoint from `CPUS`;
-- EVITA's runs restart the containers before retrying a failed scenario and every 50 runs (`EVITA_APOLLO_RESTART_EVERY`,
-  0 to disable); the restarts count against the time budget, as DoppelTest's wall-clock budget counts everything (task
-  `simulation.apollo_maintenance` in `task_times.csv`); references in `apollo_robustness.py`;
-- a failed attempt keeps the tails of Apollo's logs in its `apollo_logs/` folder.
-
-Example, 16 cores: `CPUS=0-1 APOLLO_CPUS=2-15 SIMULATOR=apollo bash scripts/Random_replication_custom.sh 1 10 <map>`.
+- Fresh containers for every run, and Dreamview waited for at start-up (up to `EVITA_APOLLO_DREAMVIEW_WAIT`, 60 s);
+- Before every scenario's clock starts, every Apollo instance must publish localization and planning (up to `EVITA_APOLLO_READINESS_TIMEOUT`, 60 s; a late instance is re-initialized once);
+- `APOLLO_CPUS=<cpu-list>` splits the cores among Apollo's containers, each pinned to its share; use cores disjoint from `CPUS`;
+- EVITA's runs restart the containers before retrying a failed scenario and every 50 runs (`EVITA_APOLLO_RESTART_EVERY`, 0 to disable); the restarts count against the time budget, as DoppelTest's wall-clock budget counts everything (task `simulation.apollo_maintenance` in `task_times.csv`); references in `apollo_robustness.py`;
+- A failed attempt keeps the tails of Apollo's logs in its `apollo_logs/` folder.
 
 ### Maps
 
-EVITA works on CommonRoad maps. For Apollo, each DoppelTest HD map has a CommonRoad conversion in
-`EVITA_DoppelTest/data/converted_maps/<map>/<map>.xml` (with the id files linking CommonRoad and Apollo ids, and the
-map's feasible paths). On Apollo, **the converted map given to EVITA must be the conversion of the HD map in
-`HD_MAP_PATH`**; EVITA checks this at start-up. To convert the maps again (every map in `data/maps`):
+EVITA works on CommonRoad maps. For Apollo, each DoppelTest HD map has a CommonRoad conversion in `EVITA_DoppelTest/data/converted_maps/<map>/<map>.xml`.
+On Apollo, **the converted map given to EVITA must be the conversion of the HD map in `HD_MAP_PATH`**; EVITA checks this at start-up.
+To convert the maps again (every map in `data/maps`):
 
 ```bash
 source .venv310/bin/activate
 cd EVITA_DoppelTest/data
-PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python python map_converter.py
+python map_converter.py
 ```
 
 # Smoke Test
@@ -152,13 +134,10 @@ Commands:
   run
 ```
 
-Run the test suites (each prints its number of passed checks):
+For FrenetiX, a short run of any generator executes scenarios and writes the run's report, e.g. six minutes of EVITA:
 
 ```bash
-for t in test_vehicle_models test_step2a_part1 test_step2a_scenario_converter test_step2a_trace test_step2_plans \
-         test_step2a_generation test_step2_evaluator test_step3_simulators test_step3_generators \
-         test_step3_apollo_executor test_scenario_outcomes; do
-    printf "%-34s " $t; python tests/$t.py 2>&1 | tail -1; done
+HOURS=0.1 bash scripts/EVITA_replication_custom.sh 1 1 base-scenarios/showcase-scenario.xml
 ```
 
 For Apollo, a short run of any generator (e.g. `HOURS=0.33 SIMULATOR=apollo bash scripts/Random_replication_custom.sh 1 1 EVITA_DoppelTest/data/converted_maps/borregas_ave/borregas_ave.xml`) starts the containers, executes scenarios and writes the run's report.
@@ -168,9 +147,7 @@ For Apollo, a short run of any generator (e.g. `HOURS=0.33 SIMULATOR=apollo bash
 All of EVITA's generators run from the root of the project in `.venv310`, with either simulator:
 
 - `--simulator frenetix` (default): the maps in `base-scenarios/`.
-- `--simulator apollo`: the converted map of Apollo's HD map (see [Maps](#maps)); also export
-  `PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python`. `--delete-records` deletes each scenario's `.record` files once its
-  trace is written (by default they are kept: tens of MB per scenario).
+- `--simulator apollo`: the converted map of Apollo's HD map (see [Maps](#maps)); also export `PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python`.
 
 > Note: add `--force-max-duration N` to limit each scenario to N steps (useful for debugging).
 
@@ -179,12 +156,12 @@ All of EVITA's generators run from the root of the project in `.venv310`, with e
 `scripts/` has one replication script per generator; each runs repetitions on one or more maps and writes every run's
 results and log:
 
-| Script | Generator | Results (`<simulator folder>`: none for FrenetiX, `Apollo/` for Apollo) |
+| Script | Generator | Results |
 |---|---|---|
-| `EVITA_replication_custom.sh` | EVITA | `results/Main-Experiment/<simulator folder>EVITA/` (with `TH_ED` or `N_BINS`: `results/Ablation-Study/<Frenetix or Apollo>/TotalInts-UniqueInts/EVITA[...]/`) |
-| `Random_replication_custom.sh` | Random | `results/Main-Experiment/<simulator folder>Random/` |
-| `TIAV_replication_custom.sh` | (1+1) EA, MaxDanger | `results/Main-Experiment/<simulator folder>TIAV/` |
-| `MaxInteractions_replication_custom.sh` | (1+1) EA, MaxInteractions | `results/Main-Experiment/<simulator folder>MaxInteractions/` |
+| `EVITA_replication_custom.sh` | EVITA | `results/Main-Experiment/<simulator folder>/EVITA/` |
+| `Random_replication_custom.sh` | Random | `results/Main-Experiment/<simulator folder>/Random/` |
+| `TIAV_replication_custom.sh` | (1+1) EA, MaxDanger | `results/Main-Experiment/<simulator folder>/TIAV/` |
+| `MaxInteractions_replication_custom.sh` | (1+1) EA, MaxInteractions | `results/Main-Experiment/<simulator folder>/MaxInteractions/` |
 | `DoppelTest_replication_custom.sh` | DoppelTest's generator, FrenetiX only | `results/Main-Experiment/DoppelTest/` |
 
 ```bash
@@ -192,19 +169,16 @@ results and log:
     bash scripts/<Generator>_replication_custom.sh <start_repetition> <number_of_repetitions> <map_path1> [map_path2 ...]
 ```
 
-- `HOURS`: duration of each run (default 3; decimals allowed, e.g. `HOURS=0.33` for 20 minutes).
-- `CPUS`: pins every run to the given cores (e.g. `CPUS=0-1`) and limits the numerical libraries to that many threads;
-  give each terminal its own, disjoint list.
-- `SIMULATOR`: `frenetix` (default) or `apollo`; `DELETE_RECORDS=1` (Apollo only) as `--delete-records`.
-- `COMPRESS_RECORDS=1` (Apollo only; not with `DELETE_RECORDS`) keeps every record, compressed: after each successful
-  run, `scripts/compress_records.py` turns each scenario's records into `records.tar.xz` (about 10x, lossless; with the
-  run's cores, before the next repetition). `python scripts/compress_records.py <folder> --decompress` restores them.
-- EVITA's script also takes `TH_ED=<m>` and `N_BINS=<n>` (ablation study).
+- `HOURS`: Duration of each run (default 3; decimals allowed, e.g. `HOURS=0.33` for 20 minutes).
+- `CPUS`: Pins every run to the given cores (e.g. `CPUS=0-1`).
+- `SIMULATOR`: `frenetix` (default) or `apollo`.
+- `DELETE_RECORDS=1` (Apollo only): Deletes each scenario's `.record` files once its trace is written.
+- `COMPRESS_RECORDS=1` (Apollo only; not with `DELETE_RECORDS`): Keeps every record, compressed, after each successful run.
+- `TH_ED=<m>` (EVITA only): Trajectory-difference threshold Th_ED in metres (default 2.5), for the sensitivity analysis; the runs are stored apart, under `EVITA_ThED_<m>`.
+- `N_BINS=<n>` (EVITA only): Resolution of the interaction map (default 10; use even values), for the sensitivity analysis; the runs are stored apart, under `EVITA_NBINS_<n>`.
 
-A repetition whose completed run already exists (same hours, map and repetition) is skipped, and an interrupted one is
-moved to `_incomplete/` and repeated: a script can be restarted safely. To rerun experiments from scratch, move their
-results folder aside first. For example, the MaxDanger (TIAV) experiments on five maps, one terminal per map with two
-cores each (run each in `tmux` or `screen`):
+A repetition whose completed run already exists (same hours, map and repetition) is skipped, and an interrupted one is moved to `_incomplete/` and repeated: a script can be restarted safely.
+To rerun experiments from scratch, move their results folder aside first.
 
 ```bash
 CPUS=0-1 bash scripts/TIAV_replication_custom.sh 1 10 base-scenarios/CHN_Cho-2_2_I-1-1.cr.xml       # terminal 1
@@ -214,7 +188,37 @@ CPUS=6-7 bash scripts/TIAV_replication_custom.sh 1 10 base-scenarios/USA_US101-2
 CPUS=8-9 bash scripts/TIAV_replication_custom.sh 1 10 base-scenarios/USA_US101-9_1_T-1.xml          # terminal 5
 ```
 
-## Generators, run directly
+## Reproducing the paper's experiments
+
+All runs use 10 repetitions.
+FrenetiX runs last 3 hours on the five maps of `base-scenarios/` (except for
+`showcase-scenario.xml`).
+Apollo runs last 24 hours on `EVITA_DoppelTest/data/converted_maps/borregas_ave/borregas_ave.xml`.
+
+| Experiment (paper section) | How to run it |
+|---|---|
+| Main experiments, FrenetiX (RQ1–RQ5) | `EVITA_`, `TIAV_`, `Random_` and `DoppelTest_replication_custom.sh`, `1 10 <map>` for each map |
+| Main experiments, Apollo (RQ1–RQ5) | `HOURS=24 SIMULATOR=apollo` with `EVITA_`, `TIAV_` and `Random_replication_custom.sh`; DoppelTest with `EVITA_DoppelTest/generate_DoppelTest_dataset.sh` |
+| Th_ED sensitivity (RQ6) | `TH_ED=1.25` and `TH_ED=5.0 bash scripts/EVITA_replication_custom.sh 1 10 base-scenarios/USA_US101-15_2_T-1.xml` |
+| n_bins sensitivity (RQ7) | `N_BINS=6` and `N_BINS=20 bash scripts/EVITA_replication_custom.sh 1 10 base-scenarios/USA_US101-15_2_T-1.xml` |
+| Objectives ablation (RQ8) | EVITA with a subset of its objectives, 3 hours, on `USA_US101-15_2_T-1.xml` (FrenetiX) and `borregas_ave.xml` (Apollo) |
+| Calibration of Th_ED and safety_distance (Section 3.3) | `scripts/calibrate_threshold.py` and `scripts/calibration_figures.py` |
+| Robustness of the interaction detection (RQ6) | `scripts/false_positive_analysis.py` |
+| Behavioral patterns and criticality (RQ7) | `scripts/interactions_extraction.py` |
+
+**Objectives ablation.** The four configurations are (a) all three objectives (EVITA as is), (b) interaction count and
+diversity, (c) interaction count only, and (d) diversity only. For (b)–(d), edit `evita/generators/NSGAIIproblem.py`
+before running `EVITA_replication_custom.sh`:
+
+| Configuration | `n_obj` (line 51) | Return value of the objectives (line 332) |
+|---|---|---|
+| (b) `TotalInts-UniqueInts` | 2 | `[-fitness_num_interactions, -min_dist]` |
+| (c) `TotalInts` | 1 | `[-fitness_num_interactions]` |
+| (d) `UniqueInts` | 1 | `[-min_dist]` |
+
+Invalid scenarios must receive as many worst values as objectives (`self.worst_fitness`, line 53).
+
+## Generators
 
 ### Random Generation
 
@@ -233,7 +237,8 @@ It generates random scenarios as follows:
 --map-file base-scenarios/showcase-scenario.xml
 ```
 
-`--time-budget` is in seconds. On Apollo: `--driving-agent-name apollo --simulator apollo` and the converted map, e.g.
+`--time-budget` is in seconds.
+On Apollo: `--driving-agent-name apollo --simulator apollo` and the converted map, e.g.
 `--map-file EVITA_DoppelTest/data/converted_maps/borregas_ave/borregas_ave.xml`.
 
 ### 1+1 EA
@@ -267,6 +272,9 @@ EVITA runs on pymoo and has its own entry point; `--time-budget` is in minutes:
     --scenario-seed-file base-scenarios/showcase-scenario.xml [--simulator apollo] [--seed N] [--threshold M] [--n-bins N]
 ```
 
+The defaults are the paper's calibrated values: `--threshold` (Th_ED) 2.5 m and `--n-bins` 10 (FrenetiX only; on
+Apollo, interactions come from the planner's decisions and Th_ED plays no role).
+
 ### DoppelTest + Frenetix
 
 Please refer to the ICSE 2023 paper for the description of the algorithm.
@@ -286,7 +294,7 @@ This generator runs on FrenetiX only; on Apollo, the DoppelTest baseline is Dopp
 
 ## DoppelTest + Baidu Apollo (the DoppelTest baseline)
 
-DoppelTest's own search (`main_ga.py`, unchanged), as published, in its own environment (`bash setup.sh --with-doppeltest-baseline`).
+DoppelTest's own search (`main_ga.py`), as published, in its own environment (`bash setup.sh --with-doppeltest-baseline`).
 `generate_DoppelTest_dataset.sh` runs repetitions of it, like the replication scripts:
 
 ```bash
@@ -294,14 +302,13 @@ source .venv38/bin/activate
 [HOURS=<hours>] [MAP=<map>] bash EVITA_DoppelTest/generate_DoppelTest_dataset.sh <start_repetition> <number_of_repetitions>
 ```
 
-- `HOURS`: duration of each run (default: `RUN_FOR_HOUR` in `config.py`; decimals allowed).
+- `HOURS`: Duration of each run (default: `RUN_FOR_HOUR` in `config.py`; decimals allowed).
 - `MAP`: DoppelTest's map, a folder of `EVITA_DoppelTest/data/maps` (default: the map of `HD_MAP_PATH`). It must be the
   map Apollo loads (`--map_dir` in Apollo's `modules/common/data/global_flagfile.txt`): checked before every run.
 - `MAX_ADC_COUNT` and `SCENARIO_UPPER_LIMIT` stay as in `config.py` (EVITA takes them from there too, on Apollo).
 - After each successful run, with all cores and EVITA's environment, the run is converted for EVITA's analysis
   (`scripts/convert_doppeltest_runs.py`, below; `CONVERT=0` skips it) and its records are compressed
   (`scripts/compress_records.py`; `COMPRESS_RECORDS=0` skips it; only converted runs are compressed).
-  `POSTPROCESS_WORKERS` sets their parallelism (default: all cores).
 - `MAX_PD_COUNT = 0` in `config.py`: no pedestrians, as in EVITA's scenarios (DoppelTest's original setting is 5).
 
 Each repetition gets `results/Main-Experiment/Apollo/DoppelTest/<map>/DoppelTest_RUN_FOR_<h>_HOURS_SCENARIO_MAP_<map>_REPETITION_<k>_<time>/`
@@ -337,15 +344,6 @@ python scripts/convert_doppeltest_runs.py results [--workers N] [--force]     # 
 
 `scripts/analysis.sh results/Main-Experiment/Apollo <analysis|plot|both>` then analyses DoppelTest next to EVITA's
 generators, and `scripts/scenario_outcomes_analysis.py` counts its scenarios by outcome.
-
-## How Apollo runs a scenario
-
-On Apollo, every scenario runs in `<run folder>/<scenario id>/`: DoppelTest's JSON (`c.json`), the scenario
-(`scenario.xml`), the runner's log (`runner.log`), the trace (`trace.json.gz`) and the records (`records/`). Each run
-is health-checked: a run where a vehicle did not run, lost its planning or never moved is retried once (the failed
-attempt is kept in `failed_attempt_1/`); a scenario that stays unusable, or that DoppelTest rejects, is invalid and
-its folder is moved to `<run folder>/debug/`. A progress bar shows each scenario's execution (setting up, running,
-saving records and trace).
 
 # Outputs
 
@@ -395,12 +393,25 @@ with their causes), per generator and simulator:
 (.venv310) python scripts/generate_plots.py --experiments <folder> [<folder> ...] --labels <label> [<label> ...] --output <output_folder>
 ```
 
-## Interactions and false positives
+## Calibration of the interaction detection (Section 3.3)
 
-- `scripts/interactions_extraction.py` (`extract`, `criticality`, `maneuvers`): the interactions of the experiments,
-  their criticality and maneuvers.
-- `scripts/false_positive_analysis.py` (`sample`, `execute`, `analyze`): interacting vehicles removed from scenarios,
-  to measure false positives of the interaction detection.
+```bash
+(.venv310) python scripts/calibrate_threshold.py generate --maps <map files> --singles-per-map 100 --seed 1 --output calibration/
+(.venv310) python scripts/calibrate_threshold.py execute  --input calibration/ --workers 6
+(.venv310) python scripts/calibrate_threshold.py analyze  --input calibration/ [--percentiles 90 95 99]
+(.venv310) python scripts/calibration_figures.py calibration/ [--th-ed 2.5] [--d-safe 12.5]
+```
+
+`calibrate_threshold.py` runs each AV of multi-AV scenarios also alone, and compares their replanning;
+`calibration_figures.py` draws the paper's two calibration figures and prints the numbers the paper quotes.
+
+## Interactions and false positives (RQ6, RQ7)
+
+- `scripts/false_positive_analysis.py` (`sample`, `execute`, `analyze`): reruns sampled scenarios without the vehicles
+  each interaction is attributed to, and with the AV alone, to estimate precision, confirmed attribution and recall of
+  the interaction detection.
+- `scripts/interactions_extraction.py` (`extract`, `criticality`, `maneuvers`): the interaction maps of collision and
+  non-collision scenarios per number of vehicles, and the planned trajectories behind each interaction map cell.
 
 ## Apollo tools
 
@@ -408,9 +419,3 @@ with their causes), per generator and simulator:
   again (e.g. after a change of the evaluator) and writes the report, without running Apollo.
 - `scripts/apollo_check.py trace|convert|spec`: inspects a trace, converts it into the executed scenario, or builds a
   scenario's DoppelTest JSON.
-
-# Developer checks
-
-- `equivalence_check.py` (`generate`, `execute`, `compare`): executes a fixed set of scenarios with FrenetiX and
-  compares the evaluation tables between code versions (`compare --labels <before> <after>`: identical expected).
-- `calibrate_threshold.py` (`generate`, `execute`, `analyze`): calibrates the trajectory difference threshold Th_ED.
