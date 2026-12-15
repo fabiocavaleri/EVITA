@@ -96,7 +96,7 @@ git submodule update --quiet --init --remote --recursive --force
 cd Frenetix-Motion-Planner/
 
 # EVITA needs its own FrenetiX fork (e.g. Apollo's vehicle model 101): the remote must be the fork from .gitmodules
-FRENETIX_FORK="alessiogambi/Evita-Frenetix-Motion-Planner"
+FRENETIX_FORK="fabiocavaleri/EVITA-Frenetix-Motion-Planner"
 if ! git remote get-url origin | grep -q "$FRENETIX_FORK"; then
     echo "Error: Frenetix-Motion-Planner's remote is $(git remote get-url origin), not EVITA's fork $FRENETIX_FORK" >&2
     echo "       (check the submodule's url in .gitmodules)" >&2

@@ -1,4 +1,4 @@
 [submodule "Frenetix-Motion-Planner"]
 	path = Frenetix-Motion-Planner
-	url = https://github.com/alessiogambi/Evita-Frenetix-Motion-Planner
+	url = https://github.com/fabiocavaleri/EVITA-Frenetix-Motion-Planner
 	branch = main
