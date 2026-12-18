@@ -9,6 +9,21 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from evita.config import ScenarioGeneratorConfig
 
 
+def violation_counts(scenario_path: str):
+    """
+    (stop sign, traffic light, speeding) violations of a scenario, from its scenario_violations.csv (written by
+    scripts/apollo_violations.py with DoppelTest's oracles); None if the scenario has none (not analysed)
+    """
+    path = os.path.join(scenario_path, "scenario_violations.csv")
+    if not os.path.exists(path):
+        return None
+    violations = pd.read_csv(path)
+    if violations.empty:
+        return 0, 0, 0
+    kinds = violations["violation"].value_counts()
+    return int(kinds.get("stop_sign", 0)), int(kinds.get("traffic_light", 0)), int(kinds.get("speeding", 0))
+
+
 def main(experiments_folder_path: str, max_workers: int = 5):
     # Initialize the scenario generator configuration and define the bins for interactions
     scenario_generator_config = ScenarioGeneratorConfig()
@@ -54,6 +69,10 @@ def main(experiments_folder_path: str, max_workers: int = 5):
     total_unique_scenarios_collisions_POI = {exp_id: [] for exp_id in experiments_ids}
     total_unique_scenarios_collisions_POI_RIV = {exp_id: [] for exp_id in experiments_ids}
     vehicles_number = {exp_id: [] for exp_id in experiments_ids}
+    # Traffic-rule violations per scenario (Apollo: scenario_violations.csv by scripts/apollo_violations.py, DoppelTest's
+    # oracles), in the format of generate_plots.py's violations plots
+    scenario_violations = {exp_id: {"stop_sign": [], "traffic_light": [], "speeding": []} for exp_id in experiments_ids}
+    scenarios_without_violations_file = 0
 
     # Initialize aggregated lists for generation metrics
     total_generated_scenarios = {exp_id: -1 for exp_id in experiments_ids}
@@ -298,6 +317,15 @@ def main(experiments_folder_path: str, max_workers: int = 5):
             for scenario_path in scenario_paths:
                 analysis_results = results[scenario_path]
 
+                # Violations of an analysed scenario, if detected (scenario_violations.csv)
+                if analysis_results is not None:
+                    counts = violation_counts(scenario_path)
+                    if counts is None:
+                        scenarios_without_violations_file += 1
+                    else:
+                        for kind, count in zip(("stop_sign", "traffic_light", "speeding"), counts):
+                            scenario_violations[experiment_id][kind].append(count)
+
                 if analysis_results is None:
                     tqdm.write(f"Skipping scenario: {scenario_path}")
                     continue
@@ -394,6 +422,10 @@ def main(experiments_folder_path: str, max_workers: int = 5):
     save_list(collision_map_impact_location_and_riv, "collision_map_impact_location_and_riv.json")
     #
     save_list(vehicles_number, "vehicles_number.json")
+    save_list(scenario_violations, "scenario_violations.json")
+    if scenarios_without_violations_file:
+        print(f"Note: {scenarios_without_violations_file} analysed scenario(s) without scenario_violations.csv: their violations are not "
+              f"counted (Apollo runs: python scripts/apollo_violations.py <runs> with DoppelTest's environment, .venv38)")
 
     # ================================================================
     # SAVE AGGREGATED GENERATION METRICS

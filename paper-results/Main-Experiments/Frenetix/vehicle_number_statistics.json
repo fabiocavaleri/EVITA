@@ -1,0 +1,92 @@
+{
+    "USA_US101-15_2_T-1": {
+        "DoppelTest": {
+            "Mean": 5.26,
+            "Median": 5
+        },
+        "EVITA": {
+            "Mean": 4.36,
+            "Median": 4
+        },
+        "Random": {
+            "Mean": 5.08,
+            "Median": 5.0
+        },
+        "TIAV": {
+            "Mean": 4.28,
+            "Median": 4
+        }
+    },
+    "CHN_Cho-2_2_I-1-1": {
+        "DoppelTest": {
+            "Mean": 5.16,
+            "Median": 5.0
+        },
+        "EVITA": {
+            "Mean": 4.23,
+            "Median": 4
+        },
+        "Random": {
+            "Mean": 5.11,
+            "Median": 5
+        },
+        "TIAV": {
+            "Mean": 3.55,
+            "Median": 3
+        }
+    },
+    "DEU_Cologne-79_2_I-1": {
+        "DoppelTest": {
+            "Mean": 5.36,
+            "Median": 6.0
+        },
+        "EVITA": {
+            "Mean": 4.25,
+            "Median": 3
+        },
+        "Random": {
+            "Mean": 5.04,
+            "Median": 5
+        },
+        "TIAV": {
+            "Mean": 3.48,
+            "Median": 3
+        }
+    },
+    "USA_US101-23_1_T-1": {
+        "DoppelTest": {
+            "Mean": 5.25,
+            "Median": 5.0
+        },
+        "EVITA": {
+            "Mean": 4.5,
+            "Median": 4.0
+        },
+        "Random": {
+            "Mean": 5.0,
+            "Median": 5.0
+        },
+        "TIAV": {
+            "Mean": 3.8,
+            "Median": 4.0
+        }
+    },
+    "USA_US101-9_1_T-1": {
+        "DoppelTest": {
+            "Mean": 4.09,
+            "Median": 4
+        },
+        "EVITA": {
+            "Mean": 4.42,
+            "Median": 4
+        },
+        "Random": {
+            "Mean": 4.97,
+            "Median": 5.0
+        },
+        "TIAV": {
+            "Mean": 4.27,
+            "Median": 4
+        }
+    }
+}

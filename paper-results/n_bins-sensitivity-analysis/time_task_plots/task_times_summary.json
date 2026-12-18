@@ -1,0 +1,176 @@
+{
+    "tasks": {
+        "absolute_minutes": {
+            "US101-15 | n_bins = 06": {
+                "generation": 0.061,
+                "validation": 2.767,
+                "debug_plots": 0.0,
+                "execution_preparation": 0.017,
+                "simulation": 118.424,
+                "evaluation": 0.069,
+                "evaluation.planned_trajectories": 0.789,
+                "evaluation.frenetix_metrics": 58.139,
+                "evaluation.danger": 0.072,
+                "evaluation.interactions": 2.62,
+                "evaluation.collisions": 0.349,
+                "evaluation.missed_goals": 0.015,
+                "evaluation.emergencies": 0.015,
+                "evaluation.database": 0.19,
+                "fitness": 0.004,
+                "checkpoints": 0.0,
+                "report": 0.004,
+                "unmeasured": 1.141
+            },
+            "US101-15 | n_bins = 10": {
+                "generation": 0.042,
+                "validation": 3.649,
+                "debug_plots": 0.0,
+                "execution_preparation": 0.018,
+                "simulation": 118.85,
+                "evaluation": 0.073,
+                "evaluation.planned_trajectories": 0.787,
+                "evaluation.frenetix_metrics": 55.84,
+                "evaluation.danger": 0.071,
+                "evaluation.interactions": 2.979,
+                "evaluation.collisions": 0.493,
+                "evaluation.missed_goals": 0.015,
+                "evaluation.emergencies": 0.014,
+                "evaluation.database": 0.183,
+                "fitness": 0.005,
+                "checkpoints": 0.01,
+                "report": 0.005,
+                "unmeasured": 1.274
+            },
+            "US101-15 | n_bins = 20": {
+                "generation": 0.058,
+                "validation": 3.043,
+                "debug_plots": 0.0,
+                "execution_preparation": 0.018,
+                "simulation": 111.641,
+                "evaluation": 0.067,
+                "evaluation.planned_trajectories": 0.75,
+                "evaluation.frenetix_metrics": 64.965,
+                "evaluation.danger": 0.076,
+                "evaluation.interactions": 2.861,
+                "evaluation.collisions": 0.417,
+                "evaluation.missed_goals": 0.014,
+                "evaluation.emergencies": 0.015,
+                "evaluation.database": 0.195,
+                "fitness": 0.004,
+                "checkpoints": 0.0,
+                "report": 0.005,
+                "unmeasured": 1.256
+            }
+        },
+        "percentage_of_wall_clock": {
+            "US101-15 | n_bins = 06": {
+                "generation": 0.033,
+                "validation": 1.498,
+                "debug_plots": 0.0,
+                "execution_preparation": 0.009,
+                "simulation": 64.126,
+                "evaluation": 0.037,
+                "evaluation.planned_trajectories": 0.427,
+                "evaluation.frenetix_metrics": 31.482,
+                "evaluation.danger": 0.039,
+                "evaluation.interactions": 1.419,
+                "evaluation.collisions": 0.189,
+                "evaluation.missed_goals": 0.008,
+                "evaluation.emergencies": 0.008,
+                "evaluation.database": 0.103,
+                "fitness": 0.002,
+                "checkpoints": 0.0,
+                "report": 0.002,
+                "unmeasured": 0.618
+            },
+            "US101-15 | n_bins = 10": {
+                "generation": 0.023,
+                "validation": 1.98,
+                "debug_plots": 0.0,
+                "execution_preparation": 0.01,
+                "simulation": 64.485,
+                "evaluation": 0.039,
+                "evaluation.planned_trajectories": 0.427,
+                "evaluation.frenetix_metrics": 30.297,
+                "evaluation.danger": 0.039,
+                "evaluation.interactions": 1.616,
+                "evaluation.collisions": 0.268,
+                "evaluation.missed_goals": 0.008,
+                "evaluation.emergencies": 0.008,
+                "evaluation.database": 0.099,
+                "fitness": 0.002,
+                "checkpoints": 0.005,
+                "report": 0.003,
+                "unmeasured": 0.691
+            },
+            "US101-15 | n_bins = 20": {
+                "generation": 0.031,
+                "validation": 1.642,
+                "debug_plots": 0.0,
+                "execution_preparation": 0.01,
+                "simulation": 60.221,
+                "evaluation": 0.036,
+                "evaluation.planned_trajectories": 0.404,
+                "evaluation.frenetix_metrics": 35.043,
+                "evaluation.danger": 0.041,
+                "evaluation.interactions": 1.543,
+                "evaluation.collisions": 0.225,
+                "evaluation.missed_goals": 0.008,
+                "evaluation.emergencies": 0.008,
+                "evaluation.database": 0.105,
+                "fitness": 0.002,
+                "checkpoints": 0.0,
+                "report": 0.003,
+                "unmeasured": 0.677
+            }
+        }
+    },
+    "groups": {
+        "absolute_minutes": {
+            "US101-15 | n_bins = 06": {
+                "Generation": 0.061,
+                "Validation": 2.767,
+                "Simulation": 118.441,
+                "Evaluation": 62.261,
+                "Other": 1.145
+            },
+            "US101-15 | n_bins = 10": {
+                "Generation": 0.042,
+                "Validation": 3.649,
+                "Simulation": 118.868,
+                "Evaluation": 60.46,
+                "Other": 1.288
+            },
+            "US101-15 | n_bins = 20": {
+                "Generation": 0.058,
+                "Validation": 3.043,
+                "Simulation": 111.66,
+                "Evaluation": 69.365,
+                "Other": 1.261
+            }
+        },
+        "percentage_of_wall_clock": {
+            "US101-15 | n_bins = 06": {
+                "Generation": 0.033,
+                "Validation": 1.498,
+                "Simulation": 64.135,
+                "Evaluation": 33.714,
+                "Other": 0.62
+            },
+            "US101-15 | n_bins = 10": {
+                "Generation": 0.023,
+                "Validation": 1.98,
+                "Simulation": 64.495,
+                "Evaluation": 32.804,
+                "Other": 0.699
+            },
+            "US101-15 | n_bins = 20": {
+                "Generation": 0.031,
+                "Validation": 1.642,
+                "Simulation": 60.231,
+                "Evaluation": 37.416,
+                "Other": 0.68
+            }
+        }
+    }
+}

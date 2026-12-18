@@ -2,9 +2,12 @@
 set -Eeuo pipefail
 
 # Usage:
-#   [HOURS=<hours>] [CPUS=<cpu-list>] [SIMULATOR=frenetix|apollo] [DELETE_RECORDS=1] ./run_TIAV.sh <start_repetition> <number_of_repetitions> <map_path1> [map_path2 ...]
+#   [HOURS=<hours>] [CPUS=<cpu-list>] [APOLLO_CPUS=<cpu-list>] [SIMULATOR=frenetix|apollo] [DELETE_RECORDS=1 | COMPRESS_RECORDS=1] ./run_TIAV.sh <start_repetition> <number_of_repetitions> <map_path1> [map_path2 ...]
 #
 # HOURS (optional) is the duration of each run in hours (default 3; decimals allowed, e.g. HOURS=0.33 for 20 minutes).
+#
+# APOLLO_CPUS (optional, SIMULATOR=apollo only) gives Apollo's containers their own cores, e.g. APOLLO_CPUS=2-15: the
+# cores are split among the containers (one share each, contiguous), each pinned to its share; use cores disjoint from CPUS.
 #
 # CPUS (optional) pins every run of this script to the given cores, e.g. CPUS=0-3 or CPUS=0,2,4,6,
 # and limits the numerical libraries to that many threads. Give each terminal its own, disjoint list.
@@ -13,6 +16,11 @@ set -Eeuo pipefail
 # converted map of the HD map Apollo runs (EVITA_DoppelTest/data/converted_maps/<map>/<map>.xml; HD_MAP_PATH in
 # EVITA_DoppelTest/config.py), and the results go to a separate Apollo folder.
 # DELETE_RECORDS=1 (optional, apollo only) deletes each scenario's .record files once its trace is written.
+# DETECT_VIOLATIONS (apollo only; default 1, 0 to skip): after each successful run, scripts/apollo_violations.py
+# detects the traffic-rule violations (stop sign, traffic light, speeding: DoppelTest's oracles, with .venv38) of every
+# usable scenario (scenario_violations.csv; scripts/analysis.py counts them).
+# COMPRESS_RECORDS=1 (optional, apollo only) keeps them, compressed (about 10x, lossless): after each successful run,
+# scripts/compress_records.py turns every scenario's records into records.tar.xz (--decompress restores them).
 #
 # Examples:
 #   ./run_TIAV.sh 1 10 ../base-scenarios/CHN_Cho-2_2_I-1-1.cr.xml
@@ -69,6 +77,18 @@ case "$simulator" in
     *) echo "Error: SIMULATOR must be frenetix or apollo, not: $simulator" >&2; exit 2 ;;
 esac
 simulator_args=(--simulator "$simulator")
+# Optional cores for Apollo's containers (see APOLLO_CPUS above), read by EVITA's Apollo executor
+if [[ -n "${APOLLO_CPUS:-}" ]]; then
+    if [[ "$simulator" != "apollo" ]]; then
+        echo "Error: APOLLO_CPUS applies only with SIMULATOR=apollo" >&2
+        exit 2
+    fi
+    if ! taskset -c "$APOLLO_CPUS" true 2>/dev/null; then
+        echo "Error: invalid CPU list in APOLLO_CPUS: $APOLLO_CPUS" >&2
+        exit 2
+    fi
+    export APOLLO_CPUS
+fi
 if [[ -n "${DELETE_RECORDS:-}" ]]; then
     if [[ "$DELETE_RECORDS" != "1" || "$simulator" != "apollo" ]]; then
         echo "Error: DELETE_RECORDS=1 applies only with SIMULATOR=apollo" >&2
@@ -76,6 +96,37 @@ if [[ -n "${DELETE_RECORDS:-}" ]]; then
     fi
     simulator_args+=(--delete-records)
 fi
+# Optional compression of the records after each run (see COMPRESS_RECORDS above)
+compress_records=0
+compress_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/compress_records.py"
+if [[ -n "${COMPRESS_RECORDS:-}" ]]; then
+    if [[ "$COMPRESS_RECORDS" != "1" || "$simulator" != "apollo" ]]; then
+        echo "Error: COMPRESS_RECORDS=1 applies only with SIMULATOR=apollo" >&2
+        exit 2
+    fi
+    if [[ -n "${DELETE_RECORDS:-}" ]]; then
+        echo "Error: COMPRESS_RECORDS=1 and DELETE_RECORDS=1 exclude each other (one keeps the records compressed, the other deletes them)" >&2
+        exit 2
+    fi
+    if [[ ! -f "$compress_script" ]]; then
+        echo "Error: $compress_script not found" >&2
+        exit 2
+    fi
+    compress_records=1
+fi
+overall_compression_failures=0
+# Violation detection after each Apollo run (see DETECT_VIOLATIONS above), with DoppelTest's environment
+detect_violations=0
+violations_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/apollo_violations.py"
+python38="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/.venv38/bin/python"
+if [[ "$simulator" == "apollo" && "${DETECT_VIOLATIONS:-1}" != "0" ]]; then
+    if [[ ! -x "$python38" || ! -f "$violations_script" ]]; then
+        echo "Error: violation detection needs DoppelTest's environment ($python38) and $violations_script (DETECT_VIOLATIONS=0 skips it)" >&2
+        exit 2
+    fi
+    detect_violations=1
+fi
+overall_violation_failures=0
 
 # Run duration in hours (HOURS, optional; decimals allowed, e.g. HOURS=0.33 for 20 minutes); default 3
 time_budget_hours="${HOURS:-3}"
@@ -177,6 +228,9 @@ for map_path in "${maps_paths[@]}"; do
         echo "  Output name: ${output_folder}"
         echo "  Log file:    ${log_file}"
         echo "  CPUs:        ${cpus:-all}"
+        if [[ "$simulator" == "apollo" ]]; then
+            echo "  Apollo CPUs: ${APOLLO_CPUS:-not pinned}"
+        fi
         echo "=================================================================="
 
         # Run the experiment from the repository root.
@@ -208,6 +262,33 @@ for map_path in "${maps_paths[@]}"; do
         else
             completed_runs=$((completed_runs + 1))
             echo "[$(date +"%Y-%m-%d %H:%M:%S")] DONE: ${experiment_name}"
+
+            # The run is over: detect its violations (before compression), with the run's cores (CPUS, or all)
+            if (( detect_violations == 1 )); then
+                echo "[$(date +"%Y-%m-%d %H:%M:%S")] Detecting the violations of ${experiment_name}" | tee -a "$log_file"
+                set +e
+                "${pin[@]}" env -u PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION "$python38" "$violations_script" "$output_folder" \
+                    --workers "${n_threads:-$(nproc)}" 2>&1 | tee -a "$log_file"
+                violation_status=${PIPESTATUS[0]}
+                set -e
+                if (( violation_status != 0 )); then
+                    overall_violation_failures=$((overall_violation_failures + 1))
+                    echo "[$(date +"%Y-%m-%d %H:%M:%S")] WARNING: violation detection failed (exit ${violation_status})" | tee -a "$log_file"
+                fi
+            fi
+
+            # The run is over: compress its records with the run's cores (CPUS, or all), before the next repetition
+            if (( compress_records == 1 )); then
+                echo "[$(date +"%Y-%m-%d %H:%M:%S")] Compressing the records of ${experiment_name}" | tee -a "$log_file"
+                set +e
+                "${pin[@]}" python "$compress_script" "$output_folder" --workers "${n_threads:-$(nproc)}" 2>&1 | tee -a "$log_file"
+                compression_status=${PIPESTATUS[0]}
+                set -e
+                if (( compression_status != 0 )); then
+                    overall_compression_failures=$((overall_compression_failures + 1))
+                    echo "[$(date +"%Y-%m-%d %H:%M:%S")] WARNING: compressing the records failed (exit ${compression_status}); they stay uncompressed" | tee -a "$log_file"
+                fi
+            fi
         fi
 
         echo
@@ -227,16 +308,22 @@ for map_path in "${maps_paths[@]}"; do
 done
 
 echo "##################################################################"
-echo "Overall DoppelTest experiment summary"
+echo "Overall TIAV experiment summary"
 echo "  Maps processed:    ${#maps_paths[@]}"
 echo "  Successful runs:   ${overall_completed_runs}"
 echo "  Skipped runs:      ${overall_skipped_runs}"
 echo "  Failed runs:       ${overall_failed_runs}"
 echo "  Analysis failures: ${overall_analysis_failures}"
+if (( compress_records == 1 )); then
+    echo "  Compression failures: ${overall_compression_failures}"
+fi
+if (( detect_violations == 1 )); then
+    echo "  Violation detection failures: ${overall_violation_failures}"
+fi
 echo "  Planned runs:      ${total_runs}"
 echo "##################################################################"
 
-if (( overall_failed_runs > 0 || overall_analysis_failures > 0 )); then
+if (( overall_failed_runs > 0 || overall_analysis_failures > 0 || overall_compression_failures > 0 || overall_violation_failures > 0 )); then
     echo "Finished with errors. Logs saved under: ${log_parent_dir}/" >&2
     exit 1
 fi

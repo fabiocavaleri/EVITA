@@ -1,0 +1,20 @@
+{
+    "borregas_ave": {
+        "DoppelTest": {
+            "Mean": 3.99,
+            "Median": 4.0
+        },
+        "EVITA": {
+            "Mean": 3.49,
+            "Median": 3.0
+        },
+        "Random": {
+            "Mean": 3.41,
+            "Median": 3
+        },
+        "TIAV": {
+            "Mean": 4.1,
+            "Median": 4.0
+        }
+    }
+}

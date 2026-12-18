@@ -2,9 +2,12 @@
 set -Eeuo pipefail
 
 # Usage:
-#   [HOURS=<hours>] [CPUS=<cpu-list>] [SIMULATOR=frenetix|apollo] [DELETE_RECORDS=1] [TH_ED=<m>] [N_BINS=<n>] ./run_EVITA.sh <start_repetition> <number_of_repetitions> <map_path1> [map_path2 ...]
+#   [HOURS=<hours>] [CPUS=<cpu-list>] [APOLLO_CPUS=<cpu-list>] [SIMULATOR=frenetix|apollo] [DELETE_RECORDS=1 | COMPRESS_RECORDS=1] [TH_ED=<m>] [N_BINS=<n>] ./run_EVITA.sh <start_repetition> <number_of_repetitions> <map_path1> [map_path2 ...]
 #
 # HOURS (optional) is the duration of each run in hours (default 3; decimals allowed, e.g. HOURS=0.33 for 20 minutes).
+#
+# APOLLO_CPUS (optional, SIMULATOR=apollo only) gives Apollo's containers their own cores, e.g. APOLLO_CPUS=2-15: the
+# cores are split among the containers (one share each, contiguous), each pinned to its share; use cores disjoint from CPUS.
 #
 # CPUS (optional) pins every run of this script to the given cores, e.g. CPUS=0-3 or CPUS=0,2,4,6,
 # and limits the numerical libraries to that many threads. Give each terminal its own, disjoint list.
@@ -14,6 +17,11 @@ set -Eeuo pipefail
 # EVITA_DoppelTest/config.py), the results go to the Apollo branch of the folders, and TH_ED plays no role (Apollo's
 # interactions come from its decisions).
 # DELETE_RECORDS=1 (optional, apollo only) deletes each scenario's .record files once its trace is written.
+# DETECT_VIOLATIONS (apollo only; default 1, 0 to skip): after each successful run, scripts/apollo_violations.py
+# detects the traffic-rule violations (stop sign, traffic light, speeding: DoppelTest's oracles, with .venv38) of every
+# usable scenario (scenario_violations.csv; scripts/analysis.py counts them).
+# COMPRESS_RECORDS=1 (optional, apollo only) keeps them, compressed (about 10x, lossless): after each successful run,
+# scripts/compress_records.py turns every scenario's records into records.tar.xz (--decompress restores them).
 #
 # TH_ED (optional) sets the trajectory difference threshold Th_ED in metres, e.g. TH_ED=1.25, for the
 # sensitivity analysis. Without it, EVITA uses its default (2.5 m). With it, runs are stored apart, under
@@ -22,6 +30,12 @@ set -Eeuo pipefail
 # N_BINS (optional) sets the number of bin edges per axis of the interaction map, e.g. N_BINS=20, for the
 # sensitivity analysis (use even values: an odd number of edges puts 0 on an edge and removes the centre cell).
 # Without it, EVITA uses its default (10). With it, runs are stored under EVITA[_ThED_<value>]_NBINS_<value>.
+#
+# Results and logs, as for the other generators:
+#   results/Main-Experiment/EVITA/<map>/...          (FrenetiX)     results/Main-Experiment/Apollo/EVITA/<map>/...  (Apollo)
+#   logs/Main-Experiment/EVITA/<map>/...                            logs/Main-Experiment/Apollo/EVITA/<map>/...
+# With TH_ED or N_BINS (the sensitivity analysis), they go apart, to the ablation study's folders:
+#   results/Ablation-Study/<Frenetix|Apollo>/TotalInts-UniqueInts/EVITA[_ThED_<value>][_NBINS_<value>]/<map>/...
 #
 # Examples:
 #   ./run_EVITA.sh 1 5 ../base-scenarios/DEU_Cologne-79_2_I-1.cr.xml
@@ -79,6 +93,18 @@ case "$simulator" in
     *) echo "Error: SIMULATOR must be frenetix or apollo, not: $simulator" >&2; exit 2 ;;
 esac
 simulator_args=(--simulator "$simulator")
+# Optional cores for Apollo's containers (see APOLLO_CPUS above), read by EVITA's Apollo executor
+if [[ -n "${APOLLO_CPUS:-}" ]]; then
+    if [[ "$simulator" != "apollo" ]]; then
+        echo "Error: APOLLO_CPUS applies only with SIMULATOR=apollo" >&2
+        exit 2
+    fi
+    if ! taskset -c "$APOLLO_CPUS" true 2>/dev/null; then
+        echo "Error: invalid CPU list in APOLLO_CPUS: $APOLLO_CPUS" >&2
+        exit 2
+    fi
+    export APOLLO_CPUS
+fi
 if [[ -n "${DELETE_RECORDS:-}" ]]; then
     if [[ "$DELETE_RECORDS" != "1" || "$simulator" != "apollo" ]]; then
         echo "Error: DELETE_RECORDS=1 applies only with SIMULATOR=apollo" >&2
@@ -86,6 +112,37 @@ if [[ -n "${DELETE_RECORDS:-}" ]]; then
     fi
     simulator_args+=(--delete-records)
 fi
+# Optional compression of the records after each run (see COMPRESS_RECORDS above)
+compress_records=0
+compress_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/compress_records.py"
+if [[ -n "${COMPRESS_RECORDS:-}" ]]; then
+    if [[ "$COMPRESS_RECORDS" != "1" || "$simulator" != "apollo" ]]; then
+        echo "Error: COMPRESS_RECORDS=1 applies only with SIMULATOR=apollo" >&2
+        exit 2
+    fi
+    if [[ -n "${DELETE_RECORDS:-}" ]]; then
+        echo "Error: COMPRESS_RECORDS=1 and DELETE_RECORDS=1 exclude each other (one keeps the records compressed, the other deletes them)" >&2
+        exit 2
+    fi
+    if [[ ! -f "$compress_script" ]]; then
+        echo "Error: $compress_script not found" >&2
+        exit 2
+    fi
+    compress_records=1
+fi
+overall_compression_failures=0
+# Violation detection after each Apollo run (see DETECT_VIOLATIONS above), with DoppelTest's environment
+detect_violations=0
+violations_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/apollo_violations.py"
+python38="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/.venv38/bin/python"
+if [[ "$simulator" == "apollo" && "${DETECT_VIOLATIONS:-1}" != "0" ]]; then
+    if [[ ! -x "$python38" || ! -f "$violations_script" ]]; then
+        echo "Error: violation detection needs DoppelTest's environment ($python38) and $violations_script (DETECT_VIOLATIONS=0 skips it)" >&2
+        exit 2
+    fi
+    detect_violations=1
+fi
+overall_violation_failures=0
 
 # Run duration in hours (HOURS, optional; decimals allowed, e.g. HOURS=0.33 for 20 minutes); default 3
 time_budget_hours="${HOURS:-3}"
@@ -139,8 +196,17 @@ if [[ -n "$n_bins" ]]; then
     generator_label="${generator_label}_NBINS_${n_bins}"
 fi
 
-log_parent_dir="./logs/Ablation-Study/${simulator_folder}/TotalInts-UniqueInts/${generator_label}/"
-output_parent_dir="./results/Ablation-Study/${simulator_folder}/TotalInts-UniqueInts/${generator_label}/"
+# Folders: the main experiment's by default (as the other generators); the ablation study's with TH_ED or N_BINS
+if [[ -n "$th_ed" || -n "$n_bins" ]]; then
+    log_parent_dir="./logs/Ablation-Study/${simulator_folder}/TotalInts-UniqueInts/${generator_label}"
+    output_parent_dir="./results/Ablation-Study/${simulator_folder}/TotalInts-UniqueInts/${generator_label}"
+elif [[ "$simulator" == "apollo" ]]; then
+    log_parent_dir="./logs/Main-Experiment/Apollo/EVITA"
+    output_parent_dir="./results/Main-Experiment/Apollo/EVITA"
+else
+    log_parent_dir="./logs/Main-Experiment/EVITA"
+    output_parent_dir="./results/Main-Experiment/EVITA"
+fi
 
 mkdir -p "$log_parent_dir" "$output_parent_dir"
 
@@ -217,6 +283,9 @@ for map_path in "${maps_paths[@]}"; do
         echo "  Output name: ${output_folder}"
         echo "  Log file:    ${log_file}"
         echo "  CPUs:        ${cpus:-all}"
+        if [[ "$simulator" == "apollo" ]]; then
+            echo "  Apollo CPUs: ${APOLLO_CPUS:-not pinned}"
+        fi
         echo "  Th_ED:       ${th_ed:-default (2.5 m)}"
         echo "  n_bins:      ${n_bins:-default (10)}"
         echo "=================================================================="
@@ -250,6 +319,33 @@ for map_path in "${maps_paths[@]}"; do
         else
             completed_runs=$((completed_runs + 1))
             echo "[$(date +"%Y-%m-%d %H:%M:%S")] DONE: ${experiment_name}"
+
+            # The run is over: detect its violations (before compression), with the run's cores (CPUS, or all)
+            if (( detect_violations == 1 )); then
+                echo "[$(date +"%Y-%m-%d %H:%M:%S")] Detecting the violations of ${experiment_name}" | tee -a "$log_file"
+                set +e
+                "${pin[@]}" env -u PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION "$python38" "$violations_script" "$output_folder" \
+                    --workers "${n_threads:-$(nproc)}" 2>&1 | tee -a "$log_file"
+                violation_status=${PIPESTATUS[0]}
+                set -e
+                if (( violation_status != 0 )); then
+                    overall_violation_failures=$((overall_violation_failures + 1))
+                    echo "[$(date +"%Y-%m-%d %H:%M:%S")] WARNING: violation detection failed (exit ${violation_status})" | tee -a "$log_file"
+                fi
+            fi
+
+            # The run is over: compress its records with the run's cores (CPUS, or all), before the next repetition
+            if (( compress_records == 1 )); then
+                echo "[$(date +"%Y-%m-%d %H:%M:%S")] Compressing the records of ${experiment_name}" | tee -a "$log_file"
+                set +e
+                "${pin[@]}" python "$compress_script" "$output_folder" --workers "${n_threads:-$(nproc)}" 2>&1 | tee -a "$log_file"
+                compression_status=${PIPESTATUS[0]}
+                set -e
+                if (( compression_status != 0 )); then
+                    overall_compression_failures=$((overall_compression_failures + 1))
+                    echo "[$(date +"%Y-%m-%d %H:%M:%S")] WARNING: compressing the records failed (exit ${compression_status}); they stay uncompressed" | tee -a "$log_file"
+                fi
+            fi
         fi
 
         echo
@@ -275,10 +371,16 @@ echo "  Successful runs:   ${overall_completed_runs}"
 echo "  Skipped runs:      ${overall_skipped_runs}"
 echo "  Failed runs:       ${overall_failed_runs}"
 echo "  Analysis failures: ${overall_analysis_failures}"
+if (( compress_records == 1 )); then
+    echo "  Compression failures: ${overall_compression_failures}"
+fi
+if (( detect_violations == 1 )); then
+    echo "  Violation detection failures: ${overall_violation_failures}"
+fi
 echo "  Planned runs:      ${total_runs}"
 echo "##################################################################"
 
-if (( overall_failed_runs > 0 || overall_analysis_failures > 0 )); then
+if (( overall_failed_runs > 0 || overall_analysis_failures > 0 || overall_compression_failures > 0 || overall_violation_failures > 0 )); then
     echo "Finished with errors. Logs saved under: ${log_parent_dir}" >&2
     exit 1
 fi

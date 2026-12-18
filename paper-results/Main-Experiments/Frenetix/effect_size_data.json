@@ -1,0 +1,1972 @@
+{
+    "interactions": {
+        "aggregated_experiments_plots": {
+            "USA_US101-15_2_T-1": {
+                "DoppelTest_EVITA": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.42,
+                    "small",
+                    0.571
+                ],
+                "DoppelTest_TIAV": [
+                    0.03,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.83,
+                    "large",
+                    0.014
+                ],
+                "Random_TIAV": [
+                    0.02,
+                    "large",
+                    0.0
+                ]
+            },
+            "CHN_Cho-2_2_I-1-1": {
+                "DoppelTest_EVITA": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.97,
+                    "large",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.91,
+                    "large",
+                    0.002
+                ],
+                "Random_TIAV": [
+                    0.62,
+                    "small",
+                    0.385
+                ]
+            },
+            "DEU_Cologne-79_2_I-1": {
+                "DoppelTest_EVITA": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.66,
+                    "small",
+                    0.241
+                ],
+                "EVITA_TIAV": [
+                    0.33,
+                    "medium",
+                    0.212
+                ],
+                "Random_TIAV": [
+                    0.28,
+                    "medium",
+                    0.104
+                ]
+            },
+            "USA_US101-23_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.04,
+                    "large",
+                    0.001
+                ],
+                "EVITA_Random": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.91,
+                    "large",
+                    0.002
+                ]
+            },
+            "USA_US101-9_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.05,
+                    "large",
+                    0.001
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.87,
+                    "large",
+                    0.006
+                ],
+                "Random_TIAV": [
+                    0.11,
+                    "large",
+                    0.004
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "USA_US101-15_2_T-1": {
+                "DoppelTest_EVITA": [
+                    0.6958419622256634,
+                    "medium",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.7850437946566118,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.7849901572350552,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.5490217856972851,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.5336677587465849,
+                    "negligible",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.484684643772952,
+                    "negligible",
+                    0.11
+                ]
+            },
+            "CHN_Cho-2_2_I-1-1": {
+                "DoppelTest_EVITA": [
+                    0.41976391666129137,
+                    "small",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.3816527507054956,
+                    "small",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.6116186629275635,
+                    "small",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.468222303860491,
+                    "negligible",
+                    0.011
+                ],
+                "EVITA_TIAV": [
+                    0.672233588051604,
+                    "medium",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.7046577850826071,
+                    "medium",
+                    0.0
+                ]
+            },
+            "DEU_Cologne-79_2_I-1": {
+                "DoppelTest_EVITA": [
+                    0.6110489005700748,
+                    "small",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.5731665714648387,
+                    "negligible",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.795533469228328,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.4630081391199755,
+                    "negligible",
+                    0.004
+                ],
+                "EVITA_TIAV": [
+                    0.6089381771953783,
+                    "small",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.6689670871244535,
+                    "medium",
+                    0.0
+                ]
+            },
+            "USA_US101-23_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.4755485839545399,
+                    "negligible",
+                    0.14
+                ],
+                "DoppelTest_Random": [
+                    0.5438295635843914,
+                    "negligible",
+                    0.009
+                ],
+                "DoppelTest_TIAV": [
+                    0.7421200221661698,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.5585386637149155,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.6910748376841822,
+                    "medium",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.6499419750149447,
+                    "small",
+                    0.0
+                ]
+            },
+            "USA_US101-9_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.5271937386808115,
+                    "negligible",
+                    0.042
+                ],
+                "DoppelTest_Random": [
+                    0.6716155993924677,
+                    "medium",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.6706349680005897,
+                    "medium",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.6001825466059255,
+                    "small",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.5891237682689736,
+                    "small",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.48234868586062596,
+                    "negligible",
+                    0.056
+                ]
+            }
+        }
+    },
+    "unique_interactions": {
+        "aggregated_experiments_plots": {
+            "USA_US101-15_2_T-1": {
+                "DoppelTest_EVITA": [
+                    0.185,
+                    "large",
+                    0.019
+                ],
+                "DoppelTest_Random": [
+                    0.76,
+                    "large",
+                    0.053
+                ],
+                "DoppelTest_TIAV": [
+                    0.03,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.91,
+                    "large",
+                    0.002
+                ],
+                "EVITA_TIAV": [
+                    0.33,
+                    "medium",
+                    0.21
+                ],
+                "Random_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ]
+            },
+            "CHN_Cho-2_2_I-1-1": {
+                "DoppelTest_EVITA": [
+                    0.01,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.265,
+                    "medium",
+                    0.08
+                ],
+                "EVITA_TIAV": [
+                    0.44,
+                    "negligible",
+                    0.677
+                ],
+                "Random_TIAV": [
+                    0.63,
+                    "small",
+                    0.342
+                ]
+            },
+            "DEU_Cologne-79_2_I-1": {
+                "DoppelTest_EVITA": [
+                    0.02,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.295,
+                    "medium",
+                    0.129
+                ],
+                "EVITA_TIAV": [
+                    0.185,
+                    "large",
+                    0.019
+                ],
+                "Random_TIAV": [
+                    0.235,
+                    "large",
+                    0.048
+                ]
+            },
+            "USA_US101-23_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.425,
+                    "small",
+                    0.596
+                ],
+                "EVITA_TIAV": [
+                    0.545,
+                    "negligible",
+                    0.762
+                ],
+                "Random_TIAV": [
+                    0.6,
+                    "small",
+                    0.472
+                ]
+            },
+            "USA_US101-9_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.06,
+                    "large",
+                    0.001
+                ],
+                "DoppelTest_Random": [
+                    0.04,
+                    "large",
+                    0.001
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.79,
+                    "large",
+                    0.031
+                ],
+                "EVITA_TIAV": [
+                    0.01,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "USA_US101-15_2_T-1": {
+                "DoppelTest_EVITA": [
+                    0.7523996094454498,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.8266259774938013,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.770820064289452,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.5598453096866375,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.4943281141922908,
+                    "negligible",
+                    0.534
+                ],
+                "Random_TIAV": [
+                    0.4306358591500686,
+                    "negligible",
+                    0.0
+                ]
+            },
+            "CHN_Cho-2_2_I-1-1": {
+                "DoppelTest_EVITA": [
+                    0.5284428820228343,
+                    "negligible",
+                    0.095
+                ],
+                "DoppelTest_Random": [
+                    0.4878640211794141,
+                    "negligible",
+                    0.493
+                ],
+                "DoppelTest_TIAV": [
+                    0.6189176325301979,
+                    "small",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.4578348332224366,
+                    "negligible",
+                    0.001
+                ],
+                "EVITA_TIAV": [
+                    0.5986038394415357,
+                    "small",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.6338585501086417,
+                    "small",
+                    0.0
+                ]
+            },
+            "DEU_Cologne-79_2_I-1": {
+                "DoppelTest_EVITA": [
+                    0.6452846209372918,
+                    "small",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.6195867182872133,
+                    "small",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.7809955783267827,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.4665673497089844,
+                    "negligible",
+                    0.01
+                ],
+                "EVITA_TIAV": [
+                    0.5849999801459366,
+                    "small",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.6355554787468591,
+                    "small",
+                    0.0
+                ]
+            },
+            "USA_US101-23_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.5499807145912257,
+                    "negligible",
+                    0.003
+                ],
+                "DoppelTest_Random": [
+                    0.5958304942498172,
+                    "small",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.7342107840327142,
+                    "medium",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.5422175803116893,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.6584828937630357,
+                    "small",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.622127915736437,
+                    "small",
+                    0.0
+                ]
+            },
+            "USA_US101-9_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.6394796109015539,
+                    "small",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.7411857793784618,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.6643579580760333,
+                    "small",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.5803095574007661,
+                    "small",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.515560516429778,
+                    "negligible",
+                    0.096
+                ],
+                "Random_TIAV": [
+                    0.43275764656185234,
+                    "negligible",
+                    0.0
+                ]
+            }
+        }
+    },
+    "collisions": {
+        "aggregated_experiments_plots": {
+            "USA_US101-15_2_T-1": {
+                "DoppelTest_EVITA": [
+                    0.58,
+                    "small",
+                    0.57
+                ],
+                "DoppelTest_Random": [
+                    0.89,
+                    "large",
+                    0.001
+                ],
+                "DoppelTest_TIAV": [
+                    0.115,
+                    "large",
+                    0.004
+                ],
+                "EVITA_Random": [
+                    0.995,
+                    "large",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.045,
+                    "large",
+                    0.001
+                ],
+                "Random_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ]
+            },
+            "CHN_Cho-2_2_I-1-1": {
+                "DoppelTest_EVITA": [
+                    0.615,
+                    "small",
+                    0.405
+                ],
+                "DoppelTest_Random": [
+                    0.505,
+                    "negligible",
+                    1.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.315,
+                    "medium",
+                    0.172
+                ],
+                "EVITA_Random": [
+                    0.4,
+                    "small",
+                    0.472
+                ],
+                "EVITA_TIAV": [
+                    0.255,
+                    "large",
+                    0.069
+                ],
+                "Random_TIAV": [
+                    0.315,
+                    "medium",
+                    0.173
+                ]
+            },
+            "DEU_Cologne-79_2_I-1": {
+                "DoppelTest_EVITA": [
+                    0.91,
+                    "large",
+                    0.002
+                ],
+                "DoppelTest_Random": [
+                    0.795,
+                    "large",
+                    0.028
+                ],
+                "DoppelTest_TIAV": [
+                    0.295,
+                    "medium",
+                    0.13
+                ],
+                "EVITA_Random": [
+                    0.255,
+                    "large",
+                    0.069
+                ],
+                "EVITA_TIAV": [
+                    0.08,
+                    "large",
+                    0.002
+                ],
+                "Random_TIAV": [
+                    0.115,
+                    "large",
+                    0.004
+                ]
+            },
+            "USA_US101-23_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.735,
+                    "medium",
+                    0.082
+                ],
+                "DoppelTest_Random": [
+                    0.86,
+                    "large",
+                    0.007
+                ],
+                "DoppelTest_TIAV": [
+                    0.225,
+                    "large",
+                    0.041
+                ],
+                "EVITA_Random": [
+                    0.64,
+                    "small",
+                    0.306
+                ],
+                "EVITA_TIAV": [
+                    0.14,
+                    "large",
+                    0.007
+                ],
+                "Random_TIAV": [
+                    0.08,
+                    "large",
+                    0.002
+                ]
+            },
+            "USA_US101-9_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.56,
+                    "negligible",
+                    0.677
+                ],
+                "DoppelTest_Random": [
+                    0.805,
+                    "large",
+                    0.02
+                ],
+                "DoppelTest_TIAV": [
+                    0.2,
+                    "large",
+                    0.026
+                ],
+                "EVITA_Random": [
+                    0.92,
+                    "large",
+                    0.001
+                ],
+                "EVITA_TIAV": [
+                    0.025,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "USA_US101-15_2_T-1": {
+                "DoppelTest_EVITA": [
+                    0.5895762980652625,
+                    "small",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.6172354347921771,
+                    "small",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.5049821833495303,
+                    "negligible",
+                    0.657
+                ],
+                "EVITA_Random": [
+                    0.5307767459045564,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.4053133345396261,
+                    "small",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.37454958841569563,
+                    "small",
+                    0.0
+                ]
+            },
+            "CHN_Cho-2_2_I-1-1": {
+                "DoppelTest_EVITA": [
+                    0.6597443505558064,
+                    "small",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.6232348063887353,
+                    "small",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.6436117936117937,
+                    "small",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.45873656500989507,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.48272860936395406,
+                    "negligible",
+                    0.016
+                ],
+                "Random_TIAV": [
+                    0.5237605343500891,
+                    "negligible",
+                    0.004
+                ]
+            },
+            "DEU_Cologne-79_2_I-1": {
+                "DoppelTest_EVITA": [
+                    0.7523228696231583,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.7070441419141914,
+                    "medium",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.7307177361277251,
+                    "medium",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.4597146913921421,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.4623930438692332,
+                    "negligible",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.5057117739701612,
+                    "negligible",
+                    0.452
+                ]
+            },
+            "USA_US101-23_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.6951463781620433,
+                    "medium",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.7064945074120853,
+                    "medium",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.6545379738974242,
+                    "small",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.5120878966822057,
+                    "negligible",
+                    0.066
+                ],
+                "EVITA_TIAV": [
+                    0.44876924521743033,
+                    "negligible",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.4361254330905586,
+                    "negligible",
+                    0.0
+                ]
+            },
+            "USA_US101-9_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.6019960914490184,
+                    "small",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.6262625849226487,
+                    "small",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.5511478011156788,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.5241114090731227,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.4502177657497364,
+                    "negligible",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.42630390875608887,
+                    "small",
+                    0.0
+                ]
+            }
+        }
+    },
+    "unique_collisions": {
+        "aggregated_experiments_plots": {
+            "USA_US101-15_2_T-1": {
+                "DoppelTest_EVITA": [
+                    0.385,
+                    "small",
+                    0.405
+                ],
+                "DoppelTest_Random": [
+                    0.875,
+                    "large",
+                    0.002
+                ],
+                "DoppelTest_TIAV": [
+                    0.055,
+                    "large",
+                    0.001
+                ],
+                "EVITA_Random": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.07,
+                    "large",
+                    0.001
+                ],
+                "Random_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ]
+            },
+            "CHN_Cho-2_2_I-1-1": {
+                "DoppelTest_EVITA": [
+                    0.55,
+                    "negligible",
+                    0.732
+                ],
+                "DoppelTest_Random": [
+                    0.425,
+                    "small",
+                    0.592
+                ],
+                "DoppelTest_TIAV": [
+                    0.185,
+                    "large",
+                    0.019
+                ],
+                "EVITA_Random": [
+                    0.365,
+                    "small",
+                    0.319
+                ],
+                "EVITA_TIAV": [
+                    0.13,
+                    "large",
+                    0.006
+                ],
+                "Random_TIAV": [
+                    0.15,
+                    "large",
+                    0.008
+                ]
+            },
+            "DEU_Cologne-79_2_I-1": {
+                "DoppelTest_EVITA": [
+                    0.47,
+                    "negligible",
+                    0.849
+                ],
+                "DoppelTest_Random": [
+                    0.155,
+                    "large",
+                    0.01
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.26,
+                    "large",
+                    0.074
+                ],
+                "EVITA_TIAV": [
+                    0.02,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.03,
+                    "large",
+                    0.0
+                ]
+            },
+            "USA_US101-23_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.375,
+                    "small",
+                    0.362
+                ],
+                "DoppelTest_Random": [
+                    0.475,
+                    "negligible",
+                    0.879
+                ],
+                "DoppelTest_TIAV": [
+                    0.085,
+                    "large",
+                    0.002
+                ],
+                "EVITA_Random": [
+                    0.655,
+                    "small",
+                    0.251
+                ],
+                "EVITA_TIAV": [
+                    0.1,
+                    "large",
+                    0.003
+                ],
+                "Random_TIAV": [
+                    0.095,
+                    "large",
+                    0.002
+                ]
+            },
+            "USA_US101-9_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.295,
+                    "medium",
+                    0.129
+                ],
+                "DoppelTest_Random": [
+                    0.78,
+                    "large",
+                    0.032
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.92,
+                    "large",
+                    0.001
+                ],
+                "EVITA_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ]
+            }
+        },
+        "single_scenarios_plots": {
+            "USA_US101-15_2_T-1": {
+                "DoppelTest_EVITA": [
+                    0.5895700790437632,
+                    "small",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.6172413034228789,
+                    "small",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.5057421943136229,
+                    "negligible",
+                    0.609
+                ],
+                "EVITA_Random": [
+                    0.5307767459045564,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.4056593095642332,
+                    "small",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.3745503452827504,
+                    "small",
+                    0.0
+                ]
+            },
+            "CHN_Cho-2_2_I-1-1": {
+                "DoppelTest_EVITA": [
+                    0.6593465780816616,
+                    "small",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.6220536467576295,
+                    "small",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.6437069863771434,
+                    "small",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.458591414451515,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.48274583796707027,
+                    "negligible",
+                    0.016
+                ],
+                "Random_TIAV": [
+                    0.5240676821586318,
+                    "negligible",
+                    0.004
+                ]
+            },
+            "DEU_Cologne-79_2_I-1": {
+                "DoppelTest_EVITA": [
+                    0.7520047475383135,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.7061172463400186,
+                    "medium",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.7399146791006518,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.4595526925166049,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.4643011720922731,
+                    "negligible",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.5086493574777979,
+                    "negligible",
+                    0.256
+                ]
+            },
+            "USA_US101-23_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.6902763350849321,
+                    "medium",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.7028185867180748,
+                    "medium",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.6470431571505006,
+                    "small",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.5121113635920341,
+                    "negligible",
+                    0.066
+                ],
+                "EVITA_TIAV": [
+                    0.44895234110430826,
+                    "negligible",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.43621349992070174,
+                    "negligible",
+                    0.0
+                ]
+            },
+            "USA_US101-9_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.6020471680190024,
+                    "small",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.6262844124307658,
+                    "small",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.5517224915657067,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.5241162554431915,
+                    "negligible",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.4503075603446006,
+                    "negligible",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.42629612028566527,
+                    "small",
+                    0.0
+                ]
+            }
+        }
+    },
+    "violations": {
+        "aggregated_experiments_plots": {
+            "USA_US101-15_2_T-1": null,
+            "CHN_Cho-2_2_I-1-1": null,
+            "DEU_Cologne-79_2_I-1": null,
+            "USA_US101-23_1_T-1": null,
+            "USA_US101-9_1_T-1": null
+        },
+        "single_scenarios_plots": {
+            "USA_US101-15_2_T-1": null,
+            "CHN_Cho-2_2_I-1-1": null,
+            "DEU_Cologne-79_2_I-1": null,
+            "USA_US101-23_1_T-1": null,
+            "USA_US101-9_1_T-1": null
+        }
+    },
+    "generation_statistics": {
+        "generated": {
+            "USA_US101-15_2_T-1": {
+                "DoppelTest_EVITA": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.89,
+                    "large",
+                    0.004
+                ],
+                "EVITA_TIAV": [
+                    0.01,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ]
+            },
+            "CHN_Cho-2_2_I-1-1": {
+                "DoppelTest_EVITA": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ]
+            },
+            "DEU_Cologne-79_2_I-1": {
+                "DoppelTest_EVITA": [
+                    0.005,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.02,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.775,
+                    "large",
+                    0.04
+                ],
+                "EVITA_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ]
+            },
+            "USA_US101-23_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.01,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.685,
+                    "medium",
+                    0.171
+                ],
+                "EVITA_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ]
+            },
+            "USA_US101-9_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.195,
+                    "large",
+                    0.023
+                ],
+                "DoppelTest_Random": [
+                    0.2,
+                    "large",
+                    0.025
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.46,
+                    "negligible",
+                    0.791
+                ],
+                "EVITA_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ]
+            }
+        },
+        "valid": {
+            "USA_US101-15_2_T-1": {
+                "DoppelTest_EVITA": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.79,
+                    "large",
+                    0.031
+                ],
+                "EVITA_TIAV": [
+                    0.33,
+                    "medium",
+                    0.212
+                ],
+                "Random_TIAV": [
+                    0.28,
+                    "medium",
+                    0.104
+                ]
+            },
+            "CHN_Cho-2_2_I-1-1": {
+                "DoppelTest_EVITA": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.99,
+                    "large",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.08,
+                    "large",
+                    0.002
+                ],
+                "Random_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ]
+            },
+            "DEU_Cologne-79_2_I-1": {
+                "DoppelTest_EVITA": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.7,
+                    "medium",
+                    0.14
+                ],
+                "EVITA_TIAV": [
+                    0.02,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ]
+            },
+            "USA_US101-23_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.625,
+                    "small",
+                    0.363
+                ],
+                "EVITA_TIAV": [
+                    0.1,
+                    "large",
+                    0.003
+                ],
+                "Random_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ]
+            },
+            "USA_US101-9_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.04,
+                    "large",
+                    0.001
+                ],
+                "DoppelTest_Random": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.38,
+                    "small",
+                    0.384
+                ],
+                "EVITA_TIAV": [
+                    0.22,
+                    "large",
+                    0.038
+                ],
+                "Random_TIAV": [
+                    0.265,
+                    "medium",
+                    0.081
+                ]
+            }
+        },
+        "invalid": {
+            "USA_US101-15_2_T-1": {
+                "DoppelTest_EVITA": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "EVITA_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ]
+            },
+            "CHN_Cho-2_2_I-1-1": {
+                "DoppelTest_EVITA": [
+                    0.95,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.95,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "EVITA_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ]
+            },
+            "DEU_Cologne-79_2_I-1": {
+                "DoppelTest_EVITA": [
+                    0.95,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    0.95,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "EVITA_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ]
+            },
+            "USA_US101-23_1_T-1": {
+                "DoppelTest_EVITA": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.55,
+                    "negligible",
+                    0.368
+                ],
+                "EVITA_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ]
+            },
+            "USA_US101-9_1_T-1": {
+                "DoppelTest_EVITA": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_Random": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.09,
+                    "large",
+                    0.002
+                ],
+                "EVITA_Random": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ],
+                "EVITA_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.0,
+                    "large",
+                    0.0
+                ]
+            }
+        },
+        "skipped": {
+            "USA_US101-15_2_T-1": {
+                "DoppelTest_EVITA": [
+                    0.575,
+                    "small",
+                    0.594
+                ],
+                "DoppelTest_Random": [
+                    0.95,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.95,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.95,
+                    "large",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.95,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ]
+            },
+            "CHN_Cho-2_2_I-1-1": {
+                "DoppelTest_EVITA": [
+                    0.555,
+                    "negligible",
+                    0.703
+                ],
+                "DoppelTest_Random": [
+                    0.95,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.95,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.9,
+                    "large",
+                    0.001
+                ],
+                "EVITA_TIAV": [
+                    0.9,
+                    "large",
+                    0.001
+                ],
+                "Random_TIAV": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ]
+            },
+            "DEU_Cologne-79_2_I-1": {
+                "DoppelTest_EVITA": [
+                    0.605,
+                    "small",
+                    0.444
+                ],
+                "DoppelTest_Random": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    1.0,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.88,
+                    "large",
+                    0.002
+                ],
+                "EVITA_TIAV": [
+                    0.9,
+                    "large",
+                    0.001
+                ],
+                "Random_TIAV": [
+                    0.6,
+                    "small",
+                    0.167
+                ]
+            },
+            "USA_US101-23_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.355,
+                    "small",
+                    0.286
+                ],
+                "DoppelTest_Random": [
+                    0.95,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.95,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.95,
+                    "large",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.95,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ]
+            },
+            "USA_US101-9_1_T-1": {
+                "DoppelTest_EVITA": [
+                    0.335,
+                    "small",
+                    0.223
+                ],
+                "DoppelTest_Random": [
+                    0.95,
+                    "large",
+                    0.0
+                ],
+                "DoppelTest_TIAV": [
+                    0.95,
+                    "large",
+                    0.0
+                ],
+                "EVITA_Random": [
+                    0.95,
+                    "large",
+                    0.0
+                ],
+                "EVITA_TIAV": [
+                    0.95,
+                    "large",
+                    0.0
+                ],
+                "Random_TIAV": [
+                    0.5,
+                    "negligible",
+                    1.0
+                ]
+            }
+        }
+    }
+}

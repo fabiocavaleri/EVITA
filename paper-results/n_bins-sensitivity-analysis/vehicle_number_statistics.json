@@ -1,0 +1,16 @@
+{
+    "USA_US101-15_2_T-1": {
+        "n_bins = 06": {
+            "Mean": 4.61,
+            "Median": 4.0
+        },
+        "n_bins = 10": {
+            "Mean": 4.36,
+            "Median": 4
+        },
+        "n_bins = 20": {
+            "Mean": 4.23,
+            "Median": 3
+        }
+    }
+}

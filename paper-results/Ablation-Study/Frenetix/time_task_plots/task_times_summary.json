@@ -1,0 +1,230 @@
+{
+    "tasks": {
+        "absolute_minutes": {
+            "US101-15 | 3-Goals": {
+                "generation": 0.042,
+                "validation": 3.649,
+                "debug_plots": 0.0,
+                "execution_preparation": 0.018,
+                "simulation": 118.85,
+                "evaluation": 0.073,
+                "evaluation.planned_trajectories": 0.787,
+                "evaluation.frenetix_metrics": 55.84,
+                "evaluation.danger": 0.071,
+                "evaluation.interactions": 2.979,
+                "evaluation.collisions": 0.493,
+                "evaluation.missed_goals": 0.015,
+                "evaluation.emergencies": 0.014,
+                "evaluation.database": 0.183,
+                "fitness": 0.005,
+                "checkpoints": 0.01,
+                "report": 0.005,
+                "unmeasured": 1.274
+            },
+            "US101-15 | TotalInts": {
+                "generation": 0.05,
+                "validation": 3.353,
+                "debug_plots": 0.0,
+                "execution_preparation": 0.01,
+                "simulation": 108.526,
+                "evaluation": 0.049,
+                "evaluation.planned_trajectories": 0.587,
+                "evaluation.frenetix_metrics": 68.302,
+                "evaluation.danger": 0.077,
+                "evaluation.interactions": 2.995,
+                "evaluation.collisions": 0.543,
+                "evaluation.missed_goals": 0.011,
+                "evaluation.emergencies": 0.011,
+                "evaluation.database": 0.147,
+                "fitness": 0.002,
+                "checkpoints": 0.007,
+                "report": 0.003,
+                "unmeasured": 0.794
+            },
+            "US101-15 | TotalInts-UniqueInts": {
+                "generation": 0.051,
+                "validation": 3.341,
+                "debug_plots": 0.0,
+                "execution_preparation": 0.01,
+                "simulation": 115.515,
+                "evaluation": 0.054,
+                "evaluation.planned_trajectories": 0.681,
+                "evaluation.frenetix_metrics": 60.741,
+                "evaluation.danger": 0.07,
+                "evaluation.interactions": 2.774,
+                "evaluation.collisions": 0.35,
+                "evaluation.missed_goals": 0.012,
+                "evaluation.emergencies": 0.011,
+                "evaluation.database": 0.143,
+                "fitness": 0.003,
+                "checkpoints": 0.0,
+                "report": 0.002,
+                "unmeasured": 0.825
+            },
+            "US101-15 | UniqueInts": {
+                "generation": 0.046,
+                "validation": 2.695,
+                "debug_plots": 0.0,
+                "execution_preparation": 0.02,
+                "simulation": 118.098,
+                "evaluation": 0.078,
+                "evaluation.planned_trajectories": 0.902,
+                "evaluation.frenetix_metrics": 57.286,
+                "evaluation.danger": 0.074,
+                "evaluation.interactions": 2.387,
+                "evaluation.collisions": 0.178,
+                "evaluation.missed_goals": 0.018,
+                "evaluation.emergencies": 0.017,
+                "evaluation.database": 0.194,
+                "fitness": 0.005,
+                "checkpoints": 0.01,
+                "report": 0.004,
+                "unmeasured": 1.43
+            }
+        },
+        "percentage_of_wall_clock": {
+            "US101-15 | 3-Goals": {
+                "generation": 0.023,
+                "validation": 1.98,
+                "debug_plots": 0.0,
+                "execution_preparation": 0.01,
+                "simulation": 64.485,
+                "evaluation": 0.039,
+                "evaluation.planned_trajectories": 0.427,
+                "evaluation.frenetix_metrics": 30.297,
+                "evaluation.danger": 0.039,
+                "evaluation.interactions": 1.616,
+                "evaluation.collisions": 0.268,
+                "evaluation.missed_goals": 0.008,
+                "evaluation.emergencies": 0.008,
+                "evaluation.database": 0.099,
+                "fitness": 0.002,
+                "checkpoints": 0.005,
+                "report": 0.003,
+                "unmeasured": 0.691
+            },
+            "US101-15 | TotalInts": {
+                "generation": 0.027,
+                "validation": 1.808,
+                "debug_plots": 0.0,
+                "execution_preparation": 0.006,
+                "simulation": 58.515,
+                "evaluation": 0.026,
+                "evaluation.planned_trajectories": 0.317,
+                "evaluation.frenetix_metrics": 36.827,
+                "evaluation.danger": 0.042,
+                "evaluation.interactions": 1.615,
+                "evaluation.collisions": 0.293,
+                "evaluation.missed_goals": 0.006,
+                "evaluation.emergencies": 0.006,
+                "evaluation.database": 0.079,
+                "fitness": 0.001,
+                "checkpoints": 0.004,
+                "report": 0.002,
+                "unmeasured": 0.428
+            },
+            "US101-15 | TotalInts-UniqueInts": {
+                "generation": 0.028,
+                "validation": 1.81,
+                "debug_plots": 0.0,
+                "execution_preparation": 0.006,
+                "simulation": 62.581,
+                "evaluation": 0.029,
+                "evaluation.planned_trajectories": 0.369,
+                "evaluation.frenetix_metrics": 32.907,
+                "evaluation.danger": 0.038,
+                "evaluation.interactions": 1.503,
+                "evaluation.collisions": 0.189,
+                "evaluation.missed_goals": 0.006,
+                "evaluation.emergencies": 0.006,
+                "evaluation.database": 0.078,
+                "fitness": 0.001,
+                "checkpoints": 0.0,
+                "report": 0.001,
+                "unmeasured": 0.447
+            },
+            "US101-15 | UniqueInts": {
+                "generation": 0.025,
+                "validation": 1.469,
+                "debug_plots": 0.0,
+                "execution_preparation": 0.011,
+                "simulation": 64.379,
+                "evaluation": 0.042,
+                "evaluation.planned_trajectories": 0.492,
+                "evaluation.frenetix_metrics": 31.228,
+                "evaluation.danger": 0.041,
+                "evaluation.interactions": 1.301,
+                "evaluation.collisions": 0.097,
+                "evaluation.missed_goals": 0.01,
+                "evaluation.emergencies": 0.009,
+                "evaluation.database": 0.106,
+                "fitness": 0.003,
+                "checkpoints": 0.006,
+                "report": 0.002,
+                "unmeasured": 0.78
+            }
+        }
+    },
+    "groups": {
+        "absolute_minutes": {
+            "US101-15 | 3-Goals": {
+                "Generation": 0.042,
+                "Validation": 3.649,
+                "Simulation": 118.868,
+                "Evaluation": 60.46,
+                "Other": 1.288
+            },
+            "US101-15 | TotalInts": {
+                "Generation": 0.05,
+                "Validation": 3.353,
+                "Simulation": 108.537,
+                "Evaluation": 72.725,
+                "Other": 0.804
+            },
+            "US101-15 | TotalInts-UniqueInts": {
+                "Generation": 0.051,
+                "Validation": 3.341,
+                "Simulation": 115.525,
+                "Evaluation": 64.838,
+                "Other": 0.828
+            },
+            "US101-15 | UniqueInts": {
+                "Generation": 0.046,
+                "Validation": 2.695,
+                "Simulation": 118.118,
+                "Evaluation": 61.138,
+                "Other": 1.445
+            }
+        },
+        "percentage_of_wall_clock": {
+            "US101-15 | 3-Goals": {
+                "Generation": 0.023,
+                "Validation": 1.98,
+                "Simulation": 64.495,
+                "Evaluation": 32.804,
+                "Other": 0.699
+            },
+            "US101-15 | TotalInts": {
+                "Generation": 0.027,
+                "Validation": 1.808,
+                "Simulation": 58.52,
+                "Evaluation": 39.212,
+                "Other": 0.434
+            },
+            "US101-15 | TotalInts-UniqueInts": {
+                "Generation": 0.028,
+                "Validation": 1.81,
+                "Simulation": 62.587,
+                "Evaluation": 35.127,
+                "Other": 0.448
+            },
+            "US101-15 | UniqueInts": {
+                "Generation": 0.025,
+                "Validation": 1.469,
+                "Simulation": 64.39,
+                "Evaluation": 33.328,
+                "Other": 0.788
+            }
+        }
+    }
+}

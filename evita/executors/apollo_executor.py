@@ -37,17 +37,20 @@ from ..utils import EVITA_MAIN_LOGGER_NAME, ROOT_DIR
 from ..apollo import trace as tr
 from ..apollo import traffic_control as tc
 from ..apollo import scenario_converter as converter
-from ..apollo.health import health_problems
+from ..apollo.health import health_problems, only_non_interesting
 from ..apollo.map_data import ApolloMapData, MapDataError
+from EVITA_DoppelTest import apollo_robustness
 
 DOPPELTEST_ROOT = os.path.join(ROOT_DIR, "EVITA_DoppelTest")
 RUNNER = os.path.join(DOPPELTEST_ROOT, "apollo_scenario_runner.py")
 STARTUP = os.path.join(DOPPELTEST_ROOT, "apollo_runner_startup.py")
 
 # Seconds one run of the runner may take (DoppelTest's 30 s scenario, plus setting the instances up and writing records)
-EXECUTION_TIMEOUT = 600
+EXECUTION_TIMEOUT = 300
 # Retries of a scenario whose run failed or was unhealthy
 RETRIES = 1
+# Apollo's containers are restarted fresh before a retry and after every RESTART_EVERY runs (0: never), long runs degrade Apollo's instances
+RESTART_EVERY = 50
 
 # The runner's exit codes (apollo_scenario_runner.py)
 EXIT_EXECUTED, EXIT_REJECTED, EXIT_UNEXPECTED_ERROR, EXIT_RECORD_ERROR = 0, 2, 3, 10
@@ -107,6 +110,20 @@ class ApolloScenarioExecution(AbstractScenarioExecutor):
         self.timeout = float(kwargs.get("timeout") or os.environ.get("EVITA_APOLLO_TIMEOUT", EXECUTION_TIMEOUT))
         self.retries = int(kwargs.get("retries", RETRIES))
 
+        # Cores for Apollo's containers (APOLLO_CPUS, e.g. "2-15"), split among them; restarts; the budget's pause
+        # (set by the entry points: the orchestrator's budget, EVITA's search's termination criterion)
+        self.apollo_cpus = kwargs.get("apollo_cpus") or os.environ.get("APOLLO_CPUS", "")
+        if self.apollo_cpus:
+            try:
+                apollo_robustness.parse_cpu_list(self.apollo_cpus)
+            except ValueError as exc:
+                raise ApolloSetupError(f"Invalid APOLLO_CPUS: {exc}")
+        
+        self.restart_every = int(kwargs.get("restart_every") if kwargs.get("restart_every") is not None else os.environ.get("EVITA_APOLLO_RESTART_EVERY", RESTART_EVERY))
+        self.manage_containers = bool(kwargs.get("start_containers", True))
+        self._runs_since_restart = 0
+
+
         self.max_time_step = simulators.generation_configuration(simulators.get_simulator(simulators.APOLLO)).max_time_step
         self.time_step = simulators.frenetix_time_step()
         
@@ -118,7 +135,18 @@ class ApolloScenarioExecution(AbstractScenarioExecutor):
     # ---------- Start of a run ----------
 
     def _environment(self):
-        return dict(os.environ, PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION = "python")
+        """
+        The runner's environment. With EVITA's own Python (.venv310), protobuf's pure-Python implementation, which its newer
+        protobuf needs for DoppelTest's messages. With another Python (EVITA_APOLLO_PYTHON, e.g. DoppelTest's .venv38), that
+        environment's own protobuf, with its fast C++ decoder: the trace export decodes every recorded message, and the
+        pure-Python decoder makes it many times slower (long enough, on slow machines, to hit the runner's timeout)
+        """
+        environment = dict(os.environ)
+        if os.path.realpath(self.python) == os.path.realpath(sys.executable):
+            environment["PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION"] = "python"
+        else:
+            environment.pop("PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION", None)
+        return environment
 
     def _check_setup(self) -> None:
         """
@@ -139,18 +167,43 @@ class ApolloScenarioExecution(AbstractScenarioExecutor):
 
     def _start_containers(self) -> None:
         """
-        Start Apollo's containers using `apollo_runner_startup.py`; its output goes to apollo_startup.log
+        Fresh Apollo containers (those left by an earlier run are removed), started with `apollo_runner_startup.py`
+        (output in apollo_startup.log; Dreamview waited for), then pinned to their cores (APOLLO_CPUS)
         """
+        from EVITA_DoppelTest.config import MAX_ADC_COUNT
+
         os.makedirs(self.output_folder, exist_ok = True)
         log_path = os.path.join(self.output_folder, "apollo_startup.log")
 
+        apollo_robustness.remove_containers(MAX_ADC_COUNT, log = self.logger.info)
         self.logger.info(f"Starting Apollo's containers (log: {log_path})")
-        
-        with open(log_path, "w") as log:
+
+        with open(log_path, "a") as log:
             result = subprocess.run([self.python, STARTUP], cwd = DOPPELTEST_ROOT, stdout = log, stderr = subprocess.STDOUT, env = self._environment())
-        
+
         if result.returncode != 0:
             raise ApolloSetupError(f"Apollo's containers did not start (exit {result.returncode}, see {log_path})")
+        
+        apollo_robustness.pin_containers(self.apollo_cpus, MAX_ADC_COUNT, log = self.logger.info)
+        self._runs_since_restart = 0
+
+    def _restart_containers(self, reason: str) -> None:
+        """
+        Fresh containers in the middle of a run, with the time budget paused (simulation.apollo_maintenance)
+        """
+        if not self.manage_containers:
+            return
+        
+        with TASK_TIMER.measure("simulation.apollo_maintenance"):
+            self.logger.warning(f"Restarting Apollo's containers ({reason})")
+            self._start_containers()
+
+    def _keep_apollo_logs(self, folder: str) -> None:
+        """
+        The tails of Apollo's logs (the scenario's) into <folder>/apollo_logs/, for the cause of a failure
+        """
+        from EVITA_DoppelTest.config import APOLLO_ROOT
+        apollo_robustness.copy_apollo_logs(APOLLO_ROOT, os.path.join(folder, "apollo_logs"))
 
     # ---------- One scenario ----------
 
@@ -177,9 +230,14 @@ class ApolloScenarioExecution(AbstractScenarioExecutor):
             CommonRoadFileWriter(scenario, planning_problem_set).write_to_file(os.path.join(folder, "scenario.xml"), OverwriteExistingFile.ALWAYS)
             converter.write_scenario_json(scenario_json, os.path.join(folder, "c.json"))
 
+        # Fresh containers every RESTART_EVERY runs
+        if self.restart_every and self._runs_since_restart >= self.restart_every:
+            self._restart_containers(f"periodic, after {self._runs_since_restart} runs")
+
         message, execution = None, None
         for attempt in range(1, self.retries + 2):
             code, message, runner_seconds = self._run(folder, generation_id)
+            self._runs_since_restart += 1
 
             if on_step is not None:
                 on_step()
@@ -216,9 +274,23 @@ class ApolloScenarioExecution(AbstractScenarioExecutor):
                 
                 message = "Apollo's run is unhealthy: " + "; ".join(problems)
 
+                # Only vehicles waiting with a working planner (e.g. at a red light for the whole scenario): Apollo's own
+                # behaviour, a non-interesting scenario; a retry would only repeat it
+                if only_non_interesting(problems):
+                    self.logger.warning(f"Scenario {generation_id}: {message}. Not retried (non-interesting)")
+                    execution.failure = message
+                    return execution
+
+            # A failed attempt: Apollo's logs kept with it
+            self._keep_apollo_logs(folder)
             if attempt <= self.retries:
                 self.logger.warning(f"Scenario {generation_id}, attempt {attempt}: {message}. Retrying")
                 self._keep_failed_attempt(folder, attempt)
+                # After a runner failure (timeout, error, unreadable records), the retry runs on fresh containers. Not after an
+                # unhealthy run (e.g. a vehicle that never moved): DoppelTest resets every container's modules at each
+                # scenario's start anyway, and fresh containers cost minutes
+                if code != EXIT_EXECUTED:
+                    self._restart_containers(f"before retrying scenario {generation_id}")
 
         self.logger.critical(f"Scenario {generation_id}: {message} (after {self.retries + 1} attempts)")
         if execution is not None:
@@ -349,7 +421,7 @@ class ApolloScenarioExecution(AbstractScenarioExecutor):
         target = os.path.join(folder, f"failed_attempt_{attempt}")
         os.makedirs(target, exist_ok = True)
 
-        for name in ("trace.json.gz", "runner.log", "records"):
+        for name in ("trace.json.gz", "runner.log", "records", "apollo_logs"):
             path = os.path.join(folder, name)
             if os.path.exists(path):
                 shutil.move(path, os.path.join(target, name))
