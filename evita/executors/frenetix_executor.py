@@ -6,6 +6,7 @@ import os
 import sys
 import time
 import copy
+import json
 import logging
 import functools
 import enlighten
@@ -82,6 +83,9 @@ class EVITASimulation(Simulation):
     """
 
     def __init__(self, config_sim, config_planner, progress_bar_manager, on_step):
+        # NPCs stopped after being hit by an agent: id -> time step of the hit
+        self.stopped_npcs = {}
+
         super().__init__(config_sim, config_planner)
         
         # Ensure the log directory exists for all batches
@@ -302,6 +306,13 @@ class EVITASimulation(Simulation):
                         center_lanelet_assignment = lanelet_assigned
                     )
 
+        # 3. Stop the NPCs hit by the colliding agents
+        if colliding_agents:
+            self.stop_hit_npcs(colliding_agents)
+
+        # 4. Stop the NPCs colliding with each other
+        self.stop_colliding_npcs()
+
     def prestep_simulation(self):
         """
         Performs all steps necessary before a trajectory planning step:
@@ -345,6 +356,118 @@ class EVITASimulation(Simulation):
         self.process_times["preprocessing"] = time.perf_counter() - preproc_time
 
         return predictions, colliding_agents
+
+    @staticmethod
+    def hold_stationary(obstacle, from_step: int, until_step: int):
+        """
+        Make an obstacle stationary from `from_step` (its state at that step, or its last one before) up to `until_step`:
+        its later states are replaced by copies of that state with zero velocity, acceleration and yaw rate.
+        """
+        # Keep the states up to from_step: the obstacle stops at the last of them
+        kept = [state for state in obstacle.prediction.trajectory.state_list if state.time_step <= from_step]
+
+        if not kept:
+            return
+        
+        last_state = kept[-1]
+
+        # Copies of the last kept state, one per time step up to until_step, with the vehicle standing still
+        for t in range(last_state.time_step + 1, until_step + 1):
+            stationary_state = copy.deepcopy(last_state)
+            stationary_state.time_step = t
+
+            for attribute in ("velocity", "acceleration", "yaw_rate"):
+                if hasattr(stationary_state, attribute):
+                    setattr(stationary_state, attribute, 0.0)
+
+            kept.append(stationary_state)
+
+        # Replace the obstacle's prediction with the stationary trajectory
+        obstacle.prediction = TrajectoryPrediction(Trajectory(initial_time_step = kept[0].time_step, state_list = kept),
+                                                   obstacle.obstacle_shape, center_lanelet_assignment = obstacle.prediction.center_lanelet_assignment)
+
+    def stop_hit_npcs(self, colliding_agents: List[int], touch_distance: float = 0.05):
+        """
+        FrenetiX's collision check reports only agents: an NPC hit by an agent would keep following its scripted trajectory.
+        Find the NPCs touching a colliding agent at the previous or the current time step, and stop them there.
+        While the simulation runs, a stopped NPC stands still up to the expected end of the scenario, so that the agents
+        still running see it in their future steps; after the simulation it is cut at the last simulated step.
+        """
+        # NPCs not yet stopped (every dynamic obstacle that is not an agent)
+        npcs = [obstacle for obstacle in self.scenario.dynamic_obstacles
+                if obstacle.obstacle_id not in self.agent_id_list and obstacle.obstacle_id not in self.stopped_npcs]
+
+        for agent_id in colliding_agents:
+            agent_obstacle = self.scenario.obstacle_by_id(agent_id)
+            if agent_obstacle is None:
+                continue
+
+            for npc in npcs:
+                if npc.obstacle_id in self.stopped_npcs:
+                    continue
+
+                # The first of the two timesteps at which the agent and the NPC touch
+                for t in (self.global_timestep - 1, self.global_timestep):
+                    agent_occupancy, npc_occupancy = agent_obstacle.occupancy_at_time(t), npc.occupancy_at_time(t)
+                    if agent_occupancy is None or npc_occupancy is None:
+                        continue
+
+                    if agent_occupancy.shape.shapely_object.distance(npc_occupancy.shape.shapely_object) <= touch_distance:
+                        # Stop the NPC where it was hit
+                        self.hold_stationary(npc, t, max(self.expected_duration, self.global_timestep))
+                        self.stopped_npcs[npc.obstacle_id] = t
+                        self.msg_logger.critical(f"NPC {npc.obstacle_id} hit by agent {agent_id} at time step {t}: stopped")
+                        break
+
+    def stop_colliding_npcs(self, touch_distance: float = 0.05):
+        """
+        FrenetiX does not check collisions between NPCs: two scripted NPCs would drive through each other.
+        Find the moving NPCs touching another NPC (moving or already stopped) at the current timestep, and stop them there.
+        """
+        # Every NPC (dynamic obstacle that is not an agent), and its shape at the current timestep (if it exists then)
+        t = self.global_timestep
+        shapes = {}
+        for obstacle in self.scenario.dynamic_obstacles:
+            if obstacle.obstacle_id in self.agent_id_list:
+                continue
+
+            occupancy = obstacle.occupancy_at_time(t)
+            if occupancy is not None:
+                shapes[obstacle.obstacle_id] = occupancy.shape.shapely_object
+
+        # The moving NPCs that touch another NPC
+        hit = set()
+        for npc_id, shape in shapes.items():
+            if npc_id in self.stopped_npcs:
+                continue
+
+            for other_id, other_shape in shapes.items():
+                if other_id != npc_id and shape.distance(other_shape) <= touch_distance:
+                    hit.add(npc_id)
+                    self.msg_logger.critical(f"NPC {npc_id} collided with NPC {other_id} at time step {t}: stopped")
+                    break
+
+        # Stop them where they collided
+        for npc_id in hit:
+            self.hold_stationary(self.scenario.obstacle_by_id(npc_id), t, max(self.expected_duration, t))
+            self.stopped_npcs[npc_id] = t
+
+    def postprocess_simulation(self):
+        """
+        As super; the stopped NPCs end at the last simulated time step, as the agents (the scenario is not extended).
+        """
+        super().postprocess_simulation()
+
+        for npc_id in self.stopped_npcs:
+            npc = self.scenario.obstacle_by_id(npc_id)
+            if npc is not None and npc.prediction is not None:
+                self.hold_stationary(npc, self.global_timestep, self.global_timestep)
+
+        # The stopped NPCs and the time step at which they stopped, for the analyses and the animations
+        # (the scenario file in scenario/ holds their scripted trajectories); only written if any NPC stopped
+        if self.stopped_npcs:
+            with open(os.path.join(self.config.simulation.log_path, "stopped_npcs.json"), "w") as handle:
+                json.dump({str(npc_id): int(step) for npc_id, step in self.stopped_npcs.items()}, handle, indent = 2)
     
 class FrenetixScenarioExecution(AbstractScenarioExecutor):
     """
